@@ -1,7 +1,39 @@
 from django.core.validators import MinLengthValidator, MinValueValidator
 from django.conf import settings
-from django.db import models
+from django.db import connections, models, router, transaction
+from django.db.models.functions import Lower, NullIf, Trim
 from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
+
+
+def _slug_base(name, fallback, max_length):
+    return (slugify(name or "", allow_unicode=False)[:max_length].rstrip("-_")
+            or fallback)
+
+
+def _slug_with_id(name, fallback, pk, max_length, separator="-"):
+    suffix = f"{separator}{pk}"
+    return _slug_base(name, fallback, max_length - len(suffix)) + suffix
+
+
+def _reserve_pk(instance, using):
+    # PostgreSQL sequences allocate distinct IDs even across concurrent inserts.
+    if instance.pk is None:
+        with connections[using].cursor() as cursor:
+            cursor.execute("SELECT nextval(pg_get_serial_sequence(%s, %s))", [
+                instance._meta.db_table, instance._meta.pk.column,
+            ])
+            instance.pk = cursor.fetchone()[0]
+
+
+def _slug_name(instance):
+    return (instance.name_en or instance.name_bg or instance.__dict__.get("name") or "")
+
+
+def _preserve_slug(instance, using):
+    instance.slug = type(instance)._base_manager.using(using).values_list(
+        "slug", flat=True
+    ).get(pk=instance.pk)
 
 
 class BaseModel(models.Model):
@@ -32,25 +64,43 @@ class ProductTypeMaterialColor(models.Model):
 
 
 class ProductType(ProductTypeMaterialColor):
-    slug = models.SlugField(
-        max_length=120,
-        unique=True,
-        null=True,
-        blank=True,
-        allow_unicode=True,
-    )
+    slug = models.SlugField(max_length=120, unique=True, editable=False)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(slug__regex=r"^[a-zA-Z0-9_-]+$"),
+                                   name="product_type_slug_ascii"),
+            models.UniqueConstraint(NullIf(Lower(Trim("name_en")), models.Value("")),
+                                    name="product_type_name_en_unique",
+                                    violation_error_message=_(
+                                        "A category with this English name already exists."
+                                    )),
+            models.UniqueConstraint(NullIf(Lower(Trim("name_bg")), models.Value("")),
+                                    name="product_type_name_bg_unique",
+                                    violation_error_message=_(
+                                        "A category with this Bulgarian name already exists."
+                                    )),
+        ]
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            base_name = getattr(self, 'name_en', None) or self.name
-            base = slugify(base_name, allow_unicode=True) or "type"
-            slug = base
-            i = 1
-            while ProductType.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-                i += 1
-                slug = f"{base}-{i}"
-            self.slug = slug
-        super().save(*args, **kwargs)
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        kwargs["using"] = using
+        if not self._state.adding:
+            _preserve_slug(self, using)
+            return super().save(*args, **kwargs)
+
+        with transaction.atomic(using=using):
+            # Serialize category slug allocation, including normalized-name collisions.
+            with connections[using].cursor() as cursor:
+                cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", [310031, 1])
+            _reserve_pk(self, using)
+            base = _slug_base(_slug_name(self), "type", 120)
+            self.slug = base
+            if type(self)._base_manager.using(using).filter(slug=base).exists():
+                self.slug = _slug_with_id(_slug_name(self), "type", self.pk, 120, "--")
+            kwargs["force_insert"] = True
+            return super().save(*args, **kwargs)
+
 
 
 class ProductMaterial(ProductTypeMaterialColor):
@@ -152,13 +202,7 @@ class Product(BaseModel):
         blank=True,
     )
 
-    slug = models.SlugField(
-        max_length=255,
-        unique=True,
-        null=True,
-        blank=True,
-        allow_unicode=True,
-    )
+    slug = models.SlugField(max_length=255, unique=True, editable=False)
 
     product_image = models.ImageField(
         verbose_name="Product Image",
@@ -170,8 +214,10 @@ class Product(BaseModel):
         verbose_name_plural = 'Products'
         ordering = ['-date_created']
         constraints = [
+            models.CheckConstraint(condition=models.Q(slug__regex=r"^[a-zA-Z0-9_-]+$"),
+                                   name="product_slug_ascii"),
             models.CheckConstraint(
-                check=~models.Q(product_image=""),
+                condition=~models.Q(product_image=""),
                 name="product_image_not_empty",
             ),
         ]
@@ -181,20 +227,15 @@ class Product(BaseModel):
         return self.likes.count()
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            base_name = getattr(self, 'name_en', None) or self.name
-            base = slugify(base_name, allow_unicode=True) or "product"
-
-            slug = base
-            i = 1
-
-            while Product.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-                i += 1
-                slug = f"{base}-{i}"
-
-            self.slug = slug
-
-        super().save(*args, **kwargs)
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        kwargs["using"] = using
+        if self._state.adding:
+            _reserve_pk(self, using)
+            self.slug = _slug_with_id(_slug_name(self), "product", self.pk, 255)
+            kwargs["force_insert"] = True
+        else:
+            _preserve_slug(self, using)
+        return super().save(*args, **kwargs)
 
     def is_liked_by(self, user):
         return self.likes.filter(user=user).exists()

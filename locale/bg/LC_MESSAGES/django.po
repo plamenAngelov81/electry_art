@@ -862,3 +862,14 @@ msgstr "Все още не сте харесали продукти."
 #: templates/users/wish_list.html
 msgid "Browse Products"
 msgstr "Разгледай продуктите"
+
+#: electry_art/products/models.py
+msgid "A category with this English name already exists."
+msgstr "Вече съществува категория с това английско име."
+
+#: electry_art/products/models.py
+msgid "A category with this Bulgarian name already exists."
+msgstr "Вече съществува категория с това българско име."
+
+msgid "Create Subcategory"
+msgstr "Създай категория"

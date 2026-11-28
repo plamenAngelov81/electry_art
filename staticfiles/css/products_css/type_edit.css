@@ -1,3 +1,63 @@
+/*.product-edit-container {*/
+/*    max-width: 900px;*/
+/*    margin: 40px auto;*/
+/*    padding: 30px;*/
+/*    background-color: #fff;*/
+/*    box-shadow: 0 2px 8px rgba(0,0,0,0.1);*/
+/*    border-radius: 12px;*/
+/*}*/
+
+/*.product-edit-form {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    gap: 20px;*/
+/*}*/
+
+/*.product-edit-container h2 {*/
+/*    text-align: center;*/
+/*    margin-bottom: 25px;*/
+/*    color: #333;*/
+/*}*/
+
+/*.product-edit-form div {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+
+/*}*/
+
+/*.product-edit-form label {*/
+/*    margin-bottom: 5px;*/
+/*    font-weight: bold;*/
+/*    color: #555;*/
+/*}*/
+
+/*.product-edit-form input,*/
+/*.product-edit-form textarea,*/
+/*.product-edit-form select {*/
+/*    padding: 10px;*/
+/*    border: 1px solid #ccc;*/
+/*    border-radius: 6px;*/
+/*    font-size: 15px;*/
+/*    background-color: #fafafa;*/
+/*}*/
+
+/*.product-edit-form button {*/
+/*    grid-column: span 2;*/
+/*    padding: 12px;*/
+/*    background-color: #007bff;*/
+/*    color: white;*/
+/*    border: none;*/
+/*    border-radius: 6px;*/
+/*    font-size: 16px;*/
+/*    cursor: pointer;*/
+/*    margin-top: 20px;*/
+/*    transition: background-color 0.3s ease;*/
+/*}*/
+
+/*.product-edit-form button:hover {*/
+/*    background-color: darkgreen;*/
+/*}*/
+
 .product-edit-container {
     max-width: 900px;
     margin: 40px auto;
@@ -56,4 +116,32 @@
 
 .product-edit-form button:hover {
     background-color: darkgreen;
+}
+
+/* ---------- Form validation ---------- */
+.product-edit-form .errorlist {
+    list-style: none;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.product-edit-form .errorlist li + li {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #fecaca;
+}
+
+.product-edit-form :is(input, textarea, select)[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.product-edit-form :is(input, textarea, select)[aria-invalid="true"]:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
 }

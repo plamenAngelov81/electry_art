@@ -2,10 +2,16 @@
 """Regression tests for issue #25: property creation redirects."""
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
+from django.db import IntegrityError, transaction, connections, close_old_connections
+from django.contrib import admin
+from django.utils.translation import override
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from electry_art.products.forms import ProductCreateForm, ProductEditForm, TypeCreateForm
 from django.urls import reverse
 
-from electry_art.products.models import ProductColor, ProductMaterial, ProductType
+from electry_art.products.models import Product, ProductColor, ProductMaterial, ProductType
 
 
 class ProductPropertyCreationRedirectTests(TestCase):
@@ -32,3 +38,170 @@ class ProductPropertyCreationRedirectTests(TestCase):
         response = self.client.post(reverse("color create"), {"name": "Test color 25", "name_en": "Test Color 25", "name_bg": "Тестов цвят 25"})
         self.assertRedirects(response, reverse("superuser_panel"), fetch_redirect_response=False)
         self.assertEqual(ProductColor.objects.filter(name_en="Test Color 25").count(), 1)
+
+
+def make_category(en='Icons', bg='Икони'):
+    return ProductType.objects.create(name=en, name_en=en, name_bg=bg)
+
+
+class ProductFixtureMixin:
+    def prepare_products(self):
+        self.category = make_category()
+        self.material = ProductMaterial.objects.create(name='Pine', name_en='Pine', name_bg='Бор')
+        self.color = ProductColor.objects.create(name='White', name_en='White', name_bg='Бял')
+
+    def make_product(self, serial='TEST31001', **changes):
+        data = dict(name='Saint George Icon', name_en='Saint George Icon',
+                    name_bg='Икона Свети Георги', serial_number=serial,
+                    type_id=self.category.pk, material_id=self.material.pk,
+                    color_id=self.color.pk, size='200x300x20', weight='0.500',
+                    price='15.00', product_image='tests/icon.png',
+                    description_en='Test description', description_bg='Описание')
+        data.update(changes)
+        return Product.objects.create(**data)
+
+
+class ProductSlugIssue31Tests(ProductFixtureMixin, TestCase):
+    def setUp(self):
+        self.prepare_products()
+
+    def test_product_slug_contains_pk(self):
+        p = self.make_product()
+        self.assertEqual(p.slug, f'saint-george-icon-{p.pk}')
+        p.refresh_from_db()
+        self.assertEqual(p.slug, f'saint-george-icon-{p.pk}')
+
+    def test_same_product_names_have_distinct_slugs(self):
+        a = self.make_product()
+        b = self.make_product('TEST31002', size='300x450x30')
+        self.assertNotEqual(a.slug, b.slug)
+        self.assertEqual(b.slug, f'saint-george-icon-{b.pk}')
+
+    def test_product_slug_survives_edits(self):
+        p = self.make_product()
+        original = p.slug
+        for field, value in [('name_en', 'New English Name'), ('name_bg', 'Ново име'),
+                             ('serial_number', 'TEST31099'), ('slug', 'manual-change')]:
+            with self.subTest(field=field):
+                setattr(p, field, value)
+                p.save()
+                p.refresh_from_db()
+                self.assertEqual(p.slug, original)
+                if field != 'slug':
+                    self.assertEqual(getattr(p, field), value)
+
+    def test_duplicate_serial_rejected(self):
+        self.make_product()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            self.make_product()
+
+    def test_cyrillic_only_name_has_ascii_fallback(self):
+        p = self.make_product(name='Икона', name_en='', name_bg='Икона')
+        self.assertEqual(p.slug, f'product-{p.pk}')
+
+    def test_long_name_slug_fits_field(self):
+        p = self.make_product(name_en='a' * 300)
+        self.assertLessEqual(len(p.slug), 255)
+        self.assertTrue(p.slug.endswith(f'-{p.pk}'))
+
+    def test_category_slug(self):
+        self.assertEqual(self.category.slug, 'icons')
+
+    def test_category_slug_survives_edits(self):
+        self.category.name_en = 'Premium Icons'
+        self.category.name_bg = 'Премиум икони'
+        self.category.slug = 'manual-change'
+        self.category.save()
+        self.category.refresh_from_db()
+        self.assertEqual(self.category.slug, 'icons')
+        self.assertEqual(self.category.name_en, 'Premium Icons')
+
+    def test_category_duplicate_names_rejected_by_db(self):
+        for en, bg in [('Icons', 'Други'), ('icons', 'Други'), (' Icons ', 'Други'),
+                       ('Other', 'Икони'), ('Other', 'икони'), ('Other', ' Икони ')]:
+            with self.subTest(en=en, bg=bg):
+                with self.assertRaises(IntegrityError), transaction.atomic():
+                    make_category(en, bg)
+
+    def test_category_duplicate_names_rejected_by_form(self):
+        for en, bg in [('icons', 'Други'), ('Other', 'икони')]:
+            with self.subTest(en=en, bg=bg):
+                form = TypeCreateForm(data=dict(name=en, name_en=en, name_bg=bg))
+                self.assertFalse(form.is_valid())
+                self.assertTrue(form.non_field_errors())
+
+    def test_category_slug_collision(self):
+        a = make_category('Wood Art', 'Дърво')
+        b = make_category('Wood-Art', 'Изкуство')
+        self.assertEqual(a.slug, 'wood-art')
+        self.assertEqual(b.slug, f'wood-art--{b.pk}')
+
+    def test_database_rejects_invalid_and_duplicate_slugs(self):
+        a = self.make_product()
+        b = self.make_product('TEST31002')
+        for model, pk, values in [(Product, b.pk, ['', 'кирилица', a.slug]),
+                                  (ProductType, self.category.pk, ['', 'кирилица'])]:
+            for value in values:
+                with self.subTest(model=model.__name__, value=value):
+                    with self.assertRaises(IntegrityError), transaction.atomic():
+                        model.objects.filter(pk=pk).update(slug=value)
+
+    def test_slug_not_editable_in_forms_or_admin(self):
+        for form in (ProductCreateForm, ProductEditForm, TypeCreateForm):
+            self.assertNotIn('slug', form().fields)
+        for model in (Product, ProductType):
+            self.assertFalse(model._meta.get_field('slug').editable)
+            self.assertIn('slug', admin.site._registry[model].readonly_fields)
+
+    def test_product_urls_survive_rename_in_both_languages(self):
+        p = self.make_product()
+        for language in ('en', 'bg'):
+            with self.subTest(language=language), override(language):
+                url = reverse('product details', kwargs={'slug': p.slug})
+                self.assertEqual(self.client.get(url).status_code, 200)
+                p.name_en = 'Renamed Icon'
+                p.name_bg = 'Преименувана икона'
+                p.save()
+                self.assertEqual(self.client.get(url).status_code, 200)
+
+
+class ProductSlugConcurrencyIssue31Tests(ProductFixtureMixin, TransactionTestCase):
+    def setUp(self):
+        self.prepare_products()
+
+    def run_pair(self, operation):
+        barrier = Barrier(2)
+
+        def worker(index):
+            close_old_connections()
+            try:
+                barrier.wait(timeout=10)
+                return operation(index)
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(worker, i) for i in range(2)]
+            return [f.result(timeout=30) for f in futures]
+
+    def test_concurrent_products_have_distinct_slugs(self):
+        slugs = self.run_pair(lambda i: self.make_product(f'RACE3100{i}').slug)
+        self.assertEqual(len(set(slugs)), 2)
+        self.assertEqual(Product.objects.filter(serial_number__startswith='RACE31').count(), 2)
+
+    def test_concurrent_duplicate_categories_only_one_succeeds(self):
+        def create(index):
+            try:
+                make_category('Race Category', 'Конкурентна категория')
+                return True
+            except IntegrityError:
+                return False
+        self.assertCountEqual(self.run_pair(create), [True, False])
+        self.assertEqual(ProductType.objects.filter(name_en='Race Category').count(), 1)
+
+    def test_concurrent_category_slug_collision(self):
+        names = [('Race Art', 'Първа'), ('Race-Art', 'Втора')]
+        slugs = self.run_pair(lambda i: make_category(*names[i]).slug)
+        self.assertEqual(len(set(slugs)), 2)
+        self.assertIn('race-art', slugs)
+        self.assertTrue(any(s.startswith('race-art--') for s in slugs))

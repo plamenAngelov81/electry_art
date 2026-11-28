@@ -5,11 +5,12 @@ from electry_art.products.models import Product, ProductType, ProductPhoto
 
 @admin.register(ProductType)
 class ProductTypeAdmin(admin.ModelAdmin):
-    pass
+    readonly_fields = ("slug",)
 
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
+    readonly_fields = ("slug",)
     list_display = (
         "serial_number",
         "name",
