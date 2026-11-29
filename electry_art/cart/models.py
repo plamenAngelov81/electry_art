@@ -41,7 +41,11 @@ class CartItem(models.Model):
     class Meta:
         """unique_together = ('cart', 'product')"""
         constraints = [
-            models.UniqueConstraint(fields=['cart', 'product'], name='unique_cart_product')
+            models.UniqueConstraint(fields=['cart', 'product'], name='unique_cart_product'),
+            models.CheckConstraint(
+                condition=models.Q(quantity__gte=1),
+                name='cartitem_quantity_gte_1',
+            ),
         ]
 
     def __str__(self):

@@ -187,8 +187,19 @@ class OrderItem(models.Model):
     class Meta:
         constraints = [
             models.CheckConstraint(
-                check=Q(cancelled_quantity__lte=F("quantity")),
+                condition=Q(cancelled_quantity__lte=F("quantity")),
                 name="orderitem_cancelled_quantity_lte_quantity",
+            ),
+            models.CheckConstraint(
+                condition=Q(quantity__gte=1),
+                name="orderitem_quantity_gte_1",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(status=OrderItemStatus.ACTIVE, cancelled_quantity__lt=F("quantity"))
+                    | Q(status=OrderItemStatus.CANCELLED, cancelled_quantity=F("quantity"))
+                ),
+                name="orderitem_status_matches_quantity",
             ),
         ]
 

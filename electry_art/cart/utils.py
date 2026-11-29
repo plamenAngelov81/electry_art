@@ -3,6 +3,21 @@ import secrets
 from django.apps import apps
 
 
+# PostgreSQL integer / Django PositiveIntegerField storage limit, not a business cap.
+MAX_QUANTITY = 2_147_483_647
+
+
+def parse_quantity(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        raise ValueError("Invalid quantity")
+    if isinstance(value, str) and not value.isdecimal():
+        raise ValueError("Invalid quantity")
+    quantity = int(value)
+    if not 1 <= quantity <= MAX_QUANTITY:
+        raise ValueError("Invalid quantity")
+    return quantity
+
+
 class SessionCart:
     SESSION_KEY = 'cart'
     GUEST_ID_KEY = 'electryart_guest_cart_id'
@@ -56,22 +71,9 @@ class SessionCart:
     def add(self, product_id, quantity=1):
         product_id = str(product_id)
 
-        try:
-            quantity = int(quantity)
-        except (TypeError, ValueError):
-            quantity = 1
-
-        if quantity == 0:
-            return
-
+        quantity = parse_quantity(quantity)
         current = int(self.cart.get(product_id, 0))
-        new_qty = current + quantity
-
-        if new_qty > 0:
-            self.cart[product_id] = new_qty
-        else:
-            self.cart.pop(product_id, None)
-
+        self.cart[product_id] = parse_quantity(current + quantity)
         self._save()
 
     def remove(self, product_id):
@@ -82,16 +84,7 @@ class SessionCart:
 
     def update(self, product_id, quantity):
         product_id = str(product_id)
-        try:
-            quantity = int(quantity)
-        except (TypeError, ValueError):
-            quantity = 1
-
-        if quantity > 0:
-            self.cart[product_id] = quantity
-        else:
-            self.cart.pop(product_id, None)
-
+        self.cart[product_id] = parse_quantity(quantity)
         self._save()
 
     def items(self):

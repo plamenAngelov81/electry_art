@@ -873,3 +873,6 @@ msgstr "Вече съществува категория с това бълга�
 
 msgid "Create Subcategory"
 msgstr "Създай категория"
+
+msgid "Quantity must be a positive whole number within the supported range."
+msgstr "Количеството трябва да бъде положително цяло число в допустимия диапазон."

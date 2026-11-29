@@ -942,3 +942,25 @@ class OrderFulfilmentPaymentGuardTests(TestCase):
         self.order.refresh_from_db()
         self.assertFalse(self.order.is_accepted)
         self.assertFalse(self.order.is_sent)
+
+
+class OrderQuantityIssue32Tests(TestCase):
+    def setUp(self):
+        self.order = Order.objects.create(order_serial_number="ORD-QTY32", full_name="Test", address="Gabrovo", phone="0888000000")
+        self.item = OrderItem.objects.create(order=self.order, product_name="Test", quantity=5, price=Decimal("10.00"))
+
+    def test_database_rejects_invalid_quantity_status_combinations(self):
+        from django.db import IntegrityError, transaction
+        for quantity, cancelled, status in ((0, 0, "active"), (-1, 0, "active"), (5, -1, "active"), (5, 6, "cancelled"), (5, 5, "active"), (5, 2, "cancelled"), (5, 0, "unknown")):
+            with self.subTest(quantity=quantity, cancelled=cancelled, status=status), self.assertRaises(IntegrityError), transaction.atomic():
+                OrderItem.objects.filter(pk=self.item.pk).update(quantity=quantity, cancelled_quantity=cancelled, status=status)
+        self.item.refresh_from_db()
+        self.assertEqual(self.item.quantity, 5)
+        self.assertEqual(self.item.cancelled_quantity, 0)
+        self.assertEqual(self.item.status, "active")
+
+    def test_database_accepts_valid_partial_and_full_cancellation(self):
+        for cancelled, status, total in ((0, "active", "50.00"), (2, "active", "30.00"), (5, "cancelled", "0.00")):
+            with self.subTest(cancelled=cancelled):
+                OrderItem.objects.filter(pk=self.item.pk).update(cancelled_quantity=cancelled, status=status)
+                self.assertEqual(self.order.total_price, Decimal(total))

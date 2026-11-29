@@ -12,8 +12,8 @@ import time
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.sessions.backends.db import SessionStore
-from django.db import close_old_connections, connection
-from django.test import Client, SimpleTestCase, TransactionTestCase
+from django.db import close_old_connections, connection, IntegrityError, transaction
+from django.test import Client, SimpleTestCase, TransactionTestCase, TestCase
 from django.urls import reverse
 
 from electry_art.cart.models import Cart, CartItem
@@ -159,3 +159,75 @@ class CartConcurrencyTests(TransactionTestCase):
         self.assertEqual(codes, [302, 302])
         final = SessionStore(session_key=key)
         self.assertEqual(final['cart'][str(self.product.pk)], 4)
+
+
+class QuantityIssue32Tests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(username="qty32user", password="testpass123")
+        self.product = Product.objects.create(
+            name_en="Quantity test", name_bg="Тест количество", serial_number="QTY32",
+            type=ProductType.objects.create(name="Type32"),
+            material=ProductMaterial.objects.create(name="Wood32"),
+            color=ProductColor.objects.create(name="Brown32"),
+            size="10x10", weight="1.000", price="1.00",
+            product_image="test_images/product.jpg", is_available=True,
+        )
+        self.cart = Cart.objects.create(user=self.user)
+        self.item = CartItem.objects.create(cart=self.cart, product=self.product, quantity=5)
+        self.url = reverse("update_cart_item", kwargs={"pk": self.product.pk})
+
+    def test_registered_invalid_updates_preserve_quantity(self):
+        self.client.force_login(self.user)
+        for data in ({}, *({"quantity": v} for v in ("-7", "0", "abc", "2.5", "", "2147483648"))):
+            with self.subTest(data=data):
+                self.assertEqual(self.client.post(self.url, data).status_code, 302)
+                self.item.refresh_from_db()
+                self.assertEqual(self.item.quantity, 5)
+
+    def test_guest_invalid_updates_preserve_quantity(self):
+        session = self.client.session
+        key = str(self.product.pk)
+        session["cart"] = {key: 5}
+        session.save()
+        for data in ({}, *({"quantity": v} for v in ("-7", "0", "abc", "2.5", "", "2147483648"))):
+            with self.subTest(data=data):
+                self.assertEqual(self.client.post(self.url, data).status_code, 302)
+                self.assertEqual(self.client.session["cart"], {key: 5})
+
+    def test_registered_valid_update_and_remove(self):
+        self.client.force_login(self.user)
+        self.client.post(self.url, {"quantity": "3"})
+        self.item.refresh_from_db()
+        self.assertEqual(self.item.quantity, 3)
+        self.client.post(reverse("remove_from_cart", kwargs={"pk": self.product.pk}))
+        self.assertFalse(CartItem.objects.filter(pk=self.item.pk).exists())
+
+    def test_guest_valid_update_and_remove(self):
+        session = self.client.session
+        key = str(self.product.pk)
+        session["cart"] = {key: 5}
+        session.save()
+        self.client.post(self.url, {"quantity": "3"})
+        self.assertEqual(self.client.session["cart"], {key: 3})
+        self.client.post(reverse("remove_from_cart", kwargs={"pk": self.product.pk}))
+        self.assertEqual(self.client.session["cart"], {})
+
+    def test_database_rejects_zero_and_negative_quantity(self):
+        for value in (0, -1):
+            with self.subTest(value=value), self.assertRaises(IntegrityError), transaction.atomic():
+                CartItem.objects.filter(pk=self.item.pk).update(quantity=value)
+        self.item.refresh_from_db()
+        self.assertEqual(self.item.quantity, 5)
+
+    def test_session_cart_methods_reject_invalid_values(self):
+        from types import SimpleNamespace
+        from electry_art.cart.utils import SessionCart
+        session = self.client.session
+        key = str(self.product.pk)
+        session["cart"] = {key: 5}
+        cart = SessionCart(SimpleNamespace(session=session))
+        for method in (cart.add, cart.update):
+            for value in (0, -7, "abc", "2.5", 2.5, True, None, 2147483648):
+                with self.subTest(method=method.__name__, value=value), self.assertRaises(ValueError):
+                    method(key, value)
+                self.assertEqual(cart.cart, {key: 5})

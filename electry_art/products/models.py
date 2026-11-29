@@ -27,7 +27,7 @@ def _reserve_pk(instance, using):
 
 
 def _slug_name(instance):
-    return (instance.name_en or instance.name_bg or instance.__dict__.get("name") or "")
+    return instance.name_en or instance.name_bg or instance.__dict__.get("name") or ""
 
 
 def _preserve_slug(instance, using):

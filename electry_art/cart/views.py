@@ -1,9 +1,10 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from electry_art.cart.models import Cart, CartItem
-from electry_art.cart.utils import SessionCart
+from electry_art.cart.utils import SessionCart, parse_quantity, MAX_QUANTITY
 from electry_art.products.models import Product
 from django.contrib import messages
+from django.utils.translation import gettext
 from django.db.models import F
 
 
@@ -119,11 +120,16 @@ class AddToCartView(View):
                 # Increment in PostgreSQL, avoiding lost updates from concurrent adds.
                 # The unique (cart, product) constraint and get_or_create()
                 # handle competing attempts to create the first row.
-                CartItem.objects.filter(pk=cart_item.pk).update(
-                    quantity=F("quantity") + 1
-                )
+                updated = CartItem.objects.filter(
+                    pk=cart_item.pk, quantity__lt=MAX_QUANTITY,
+                ).update(quantity=F("quantity") + 1)
+                if not updated:
+                    messages.error(request, gettext("Quantity must be a positive whole number within the supported range."))
         else:
-            SessionCart(request).add(pk)
+            try:
+                SessionCart(request).add(pk)
+            except ValueError:
+                messages.error(request, gettext("Quantity must be a positive whole number within the supported range."))
 
         return redirect(request.META.get("HTTP_REFERER", "product list"))
 
@@ -150,20 +156,14 @@ class UpdateCartItemView(View):
     @staticmethod
     def post(request, pk, *args, **kwargs):
         try:
-            quantity = int(request.POST.get("quantity", 1))
-        except (TypeError, ValueError):
-            quantity = 1
-
-        if quantity < 0:
-            quantity = 0
+            quantity = parse_quantity(request.POST.get("quantity"))
+        except ValueError:
+            messages.error(request, gettext("Quantity must be a positive whole number within the supported range."))
+            return redirect("cart_view")
 
         if request.user.is_authenticated:
             cart, _ = Cart.objects.get_or_create(user=request.user)
             item = get_object_or_404(CartItem, cart=cart, product_id=pk)
-
-            if quantity == 0:
-                item.delete()
-                return redirect("cart_view")
 
             product = item.product
 
@@ -175,10 +175,6 @@ class UpdateCartItemView(View):
             item.save(update_fields=["quantity"])
 
         else:
-            if quantity == 0:
-                SessionCart(request).update(pk, 0)
-                return redirect("cart_view")
-
             product = get_object_or_404(Product, pk=pk)
 
             if not product.is_available:
