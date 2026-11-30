@@ -10,7 +10,8 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils.translation import override
 from django.db import IntegrityError, transaction
-
+from smtplib import SMTPException
+from unittest.mock import patch
 from electry_art.user_profiles.models import Address
 
 User = get_user_model()
@@ -393,3 +394,146 @@ class AccountDeleteIssue28BTests(TestCase):
         self.user.is_staff = True
         self.user.save(update_fields=['is_staff'])
         self.assertEqual(self.client.post(self.url, self.payload).status_code, 403)
+
+
+class WelcomeEmailIssue33Tests(TestCase):
+
+    def setUp(self):
+        self.url = reverse("account_register")
+        self.payload = {
+            "username": "issue33customer",
+            "email": "issue33@example.com",
+            "first_name": "Ivan",
+            "last_name": "Ivanov",
+            "password1": "StrongPassword_33!",
+            "password2": "StrongPassword_33!",
+        }
+
+    def assert_registration_successful(self, response):
+        self.assertRedirects(
+            response,
+            reverse("index"),
+            fetch_redirect_response=False,
+        )
+
+        user = User.objects.get(
+            username=self.payload["username"]
+        )
+
+        self.assertTrue(user.is_active)
+        self.assertTrue(
+            user.check_password(self.payload["password1"])
+        )
+
+        self.assertEqual(
+            self.client.session.get("_auth_user_id"),
+            str(user.pk),
+        )
+
+        self.assertEqual(
+            User.objects.filter(
+                email=self.payload["email"]
+            ).count(),
+            1,
+        )
+
+    @patch(
+        "electry_art.user_profiles.receivers.send_mail",
+        return_value=1,
+    )
+    def test_registration_with_successful_email(self, mock_send):
+        with self.assertLogs(
+            "electryart.user_profiles", level="INFO"
+        ) as logs:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(
+                    self.url, self.payload
+                )
+
+        self.assert_registration_successful(response)
+        mock_send.assert_called_once()
+
+        self.assertEqual(
+            mock_send.call_args.kwargs["recipient_list"],
+            [self.payload["email"]],
+        )
+
+        self.assertTrue(
+            any("WELCOME_EMAIL_SENT" in log for log in logs.output)
+        )
+
+    @patch(
+        "electry_art.user_profiles.receivers.send_mail",
+        side_effect=SMTPException("Simulated SMTP failure"),
+    )
+    def test_registration_survives_smtp_failure(self, mock_send):
+        with self.assertLogs(
+            "electryart.errors", level="ERROR"
+        ) as logs:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(
+                    self.url, self.payload
+                )
+
+        self.assert_registration_successful(response)
+        mock_send.assert_called_once()
+
+        self.assertTrue(
+            any("WELCOME_EMAIL_FAILED" in log for log in logs.output)
+        )
+
+    @patch(
+        "electry_art.user_profiles.receivers.send_mail",
+        side_effect=TimeoutError("Simulated SMTP timeout"),
+    )
+    def test_registration_survives_timeout(self, mock_send):
+        with self.assertLogs(
+            "electryart.errors", level="ERROR"
+        ):
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(
+                    self.url, self.payload
+                )
+
+        self.assert_registration_successful(response)
+        mock_send.assert_called_once()
+
+    @patch(
+        "electry_art.user_profiles.receivers.send_mail",
+        return_value=0,
+    )
+    def test_registration_survives_zero_sent_emails(self, mock_send):
+        with self.assertLogs(
+            "electryart.errors", level="ERROR"
+        ) as logs:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(
+                    self.url, self.payload
+                )
+
+        self.assert_registration_successful(response)
+        mock_send.assert_called_once()
+
+        self.assertTrue(
+            any("reason=no_message_sent" in log for log in logs.output)
+        )
+
+    @patch("electry_art.user_profiles.receivers.send_mail")
+    def test_invalid_registration_does_not_send_email(self, mock_send):
+        self.payload["password2"] = "DifferentPassword_33!"
+
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(
+                self.url, self.payload
+            )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertFalse(
+            User.objects.filter(
+                username=self.payload["username"]
+            ).exists()
+        )
+
+        self.assertNotIn("_auth_user_id", self.client.session)
+        mock_send.assert_not_called()

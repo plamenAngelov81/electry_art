@@ -1,3 +1,6 @@
+
+import logging
+
 from django.dispatch import receiver
 from django.core.mail import send_mail
 from django.conf import settings
@@ -5,16 +8,17 @@ from django.conf import settings
 from electry_art.user_profiles.signals import user_registered
 
 
+logger = logging.getLogger("electryart.user_profiles")
+error_logger = logging.getLogger("electryart.errors")
+
+
 @receiver(user_registered)
 def send_welcome_email(sender, user=None, **kwargs):
     """
-    Send a welcome email when a user successfully registers.
-    Expects `user` to be passed with the signal.
+    Send a non-critical welcome email after registration.
+    Email delivery failures must not interrupt registration.
     """
-    if user is None:
-        return
-
-    if not user.email:
+    if user is None or not user.email:
         return
 
     protocol = getattr(settings, "SITE_PROTOCOL", "http")
@@ -29,7 +33,7 @@ def send_welcome_email(sender, user=None, **kwargs):
 
 Добре дошли в ElectryArt!
 
-Вашият акаунт беше създаден успешно и вече сте логнати в системата.
+Вашият акаунт беше създаден успешно.
 
 Можете да разгледате продуктите и да направите поръчка тук:
 {site_url}
@@ -40,10 +44,29 @@ def send_welcome_email(sender, user=None, **kwargs):
 Екипът на ElectryArt
 """
 
-    send_mail(
-        subject=subject,
-        message=message,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[user.email],
-        fail_silently=False
-    )
+    try:
+        sent_count = send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+            fail_silently=False,
+        )
+
+        if sent_count == 1:
+            logger.info(
+                "WELCOME_EMAIL_SENT user_id=%s",
+                user.pk,
+            )
+        else:
+            error_logger.error(
+                "WELCOME_EMAIL_FAILED user_id=%s reason=no_message_sent",
+                user.pk,
+            )
+
+    except Exception as exc:
+        error_logger.error(
+            "WELCOME_EMAIL_FAILED user_id=%s error_type=%s",
+            user.pk,
+            type(exc).__name__,
+        )
