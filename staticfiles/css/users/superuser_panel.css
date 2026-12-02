@@ -70,7 +70,6 @@
     box-sizing: border-box;
 }
 
-
 .serial-input {
     flex: 1;
     min-width: 0;
@@ -107,3 +106,18 @@
 .serial-btn:hover {
     background: rgba(26, 20, 11, 0.1);
 }
+
+.super-panel .failed-email-alert {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #d99b9b;
+    border-radius: 12px;
+    background: #fff2f2;
+    color: #991b1b;
+    text-decoration: none;
+}
+.super-panel .failed-email-alert:hover { background: #ffe4e4; }
+.super-panel .failed-email-alert:focus-visible { outline: 2px solid #991b1b; outline-offset: 3px; }

@@ -13,9 +13,16 @@ from .views import (
     StripePaymentCancelView,
     OrderSerialSearchView,
     CancelOrderItemView,
+    FailedOrderEmailsListView,
+    FailedOrderEmailDetailView,
+    MarkOrderEmailManuallySentView,
 )
 
 urlpatterns = [
+    path("failed-emails/", FailedOrderEmailsListView.as_view(), name="failed_order_emails"),
+    path("failed-emails/<int:pk>/", FailedOrderEmailDetailView.as_view(), name="failed_order_email_detail"),
+    path("failed-emails/<int:pk>/mark-sent/", MarkOrderEmailManuallySentView.as_view(), name="mark_order_email_manually_sent"),
+
     # checkout
     path('checkout/', CheckoutView.as_view(), name='checkout'),
     path('guest-checkout/', GuestCheckoutView.as_view(), name='guest_checkout'),

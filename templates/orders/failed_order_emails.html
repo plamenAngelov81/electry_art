@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+{% load static i18n %}
+{% block page_content %}
+    <link rel="stylesheet" href="{% static 'css/orders/failed_order_emails.css' %}">
+    <section class="email-panel">
+        <h2>{% trans "Failed order confirmation emails" %}</h2>
+        <p>{% trans "Only emails requiring manual sending are listed here." %}</p>
+        <a class="email-link" href="{% url 'superuser_panel' %}">← {% trans "Back to admin panel" %}</a>
+        {% for task in email_tasks %}
+            <article class="email-entry">
+                <div>
+                    <h3>{{ task.order.order_serial_number }}</h3>
+                    <p>{% trans "Attempts" %}: {{ task.attempts }}</p>
+                    <p>{% trans "Last error" %}: {{ task.last_error|default:"—" }}</p>
+                    <p>{% trans "Last attempt" %}: {{ task.last_attempt_at|date:"d.m.Y H:i:s"|default:"—" }}</p>
+                </div>
+                <a class="email-button" href="{% url 'failed_order_email_detail' task.pk %}">{% trans "View email" %}</a>
+            </article>
+        {% empty %}
+            <p class="email-success">{% trans "No failed emails require attention." %}</p>
+        {% endfor %}
+        {% if is_paginated %}
+            <nav class="email-pagination" aria-label="{% trans 'Pagination' %}">
+                {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+                <span>{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+                {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

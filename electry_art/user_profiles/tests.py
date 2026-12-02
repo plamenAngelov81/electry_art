@@ -537,3 +537,51 @@ class WelcomeEmailIssue33Tests(TestCase):
 
         self.assertNotIn("_auth_user_id", self.client.session)
         mock_send.assert_not_called()
+
+class SuperuserPanelEmailIssue34Tests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = User.objects.create_superuser(username="panel34admin", email="panel34admin@example.com", password="TestPassword34!")
+        cls.staff = User.objects.create_user(username="panel34staff", email="panel34staff@example.com", is_staff=True)
+
+    def setUp(self):
+        self.client.force_login(self.admin)
+        self.url = reverse("superuser_panel")
+
+    def create_task(self, status, **kwargs):
+        from electry_art.orders.models import Order, OrderEmailOutbox, OrderEmailStatus
+        from django.utils import timezone
+        order = Order.objects.create(order_serial_number=f"PANEL34-{Order.objects.count()}", full_name="Customer", address="Gabrovo", phone="0888000000", is_paid=True)
+        return OrderEmailOutbox.objects.create(order=order, recipient="buyer@example.com", subject="Subject", message="Message", status=status, sent_at=timezone.now() if status == OrderEmailStatus.SENT else None, **kwargs)
+
+    def test_no_warning_without_failed_tasks(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["failed_email_count"], 0)
+        self.assertNotContains(response, 'class="failed-email-alert"')
+
+    def test_warning_counts_only_unresolved_failed_tasks(self):
+        from electry_art.orders.models import OrderEmailStatus
+        from django.utils import timezone
+        for status in OrderEmailStatus.values:
+            self.create_task(status)
+        self.create_task(OrderEmailStatus.FAILED)
+        self.create_task(OrderEmailStatus.FAILED, manually_sent_at=timezone.now(), manually_sent_by=self.admin)
+        response = self.client.get(self.url)
+        self.assertEqual(response.context["failed_email_count"], 2)
+        self.assertContains(response, 'class="failed-email-alert"')
+        self.assertContains(response, reverse("failed_order_emails"))
+        self.assertIn("no-store", response["Cache-Control"])
+
+    def test_warning_disappears_after_confirmation(self):
+        from electry_art.orders.models import OrderEmailStatus
+        task = self.create_task(OrderEmailStatus.FAILED)
+        self.assertEqual(self.client.get(self.url).context["failed_email_count"], 1)
+        self.assertEqual(self.client.post(reverse("mark_order_email_manually_sent", args=[task.pk])).status_code, 302)
+        response = self.client.get(self.url)
+        self.assertEqual(response.context["failed_email_count"], 0)
+        self.assertNotContains(response, 'class="failed-email-alert"')
+
+    def test_staff_cannot_access_panel(self):
+        self.client.force_login(self.staff)
+        self.assertEqual(self.client.get(self.url).status_code, 403)

@@ -15,6 +15,7 @@ import os
 from dotenv import load_dotenv
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy
+from typing import Any
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -185,6 +186,7 @@ LOGOUT_REDIRECT_URL = 'index'
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
+# EMAIL_HOST = '127.0.0.1'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
@@ -196,6 +198,18 @@ EMAIL_TIMEOUT = 10
 SERVER_EMAIL = EMAIL_HOST_USER
 SITE_PROTOCOL = "http"
 SITE_DOMAIN = "127.0.0.1:8000"
+
+# Order confirmation email outbox
+ORDER_EMAIL_MAX_ATTEMPTS = 7
+ORDER_EMAIL_PROCESSING_TIMEOUT = 300  # 5 minutes
+ORDER_EMAIL_RETRY_DELAYS = (
+    60,       # 1 minute
+    300,      # 5 minutes
+    900,      # 15 minutes
+    3600,     # 1 hour
+    21600,    # 6 hours
+    86400,    # 24 hours
+)
 
 # Logging
 IS_RELOADER_CHILD = os.environ.get("RUN_MAIN") == "true"
@@ -227,7 +241,7 @@ def _file_or_timed(handler_level: str, filename: str, backup: int):
         "encoding": "utf-8",
     }
 
-LOGGING = {
+LOGGING: dict[str, Any] = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
@@ -281,7 +295,7 @@ if USE_FILE_LOGS:
         },
     })
 
-    LOGGING["loggers"].update({
+    LOGGING ["loggers"].update({
         "django.request": {"handlers": ["errors_file"], "level": "ERROR", "propagate": False},
         "django.security": {"handlers": ["security_file"], "level": "WARNING", "propagate": False},
 

@@ -5,6 +5,7 @@ from decimal import Decimal
 from electry_art.products.models import Product
 from electry_art.user_profiles.models import UserProfile
 from django.conf import settings
+from django.utils import timezone
 
 
 class OrderItemStatus(models.TextChoices):
@@ -91,17 +92,42 @@ class Order(models.Model):
     )
 
     # Stable anonymous browser-cart identity for webhook-independent reconciliation.
-    guest_cart_id = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    guest_cart_id = models.CharField(
+        max_length=64,
+        blank=True,
+        default="",
+        db_index=True
+    )
 
     checkout_attempt_key = models.CharField(
-        max_length=64, unique=True, null=True, blank=True,
+        max_length=64,
+        unique=True,
+        null=True,
+        blank=True,
     )
+
     checkout_cart_fingerprint = models.CharField(
-        max_length=64, blank=True, default="",
+        max_length=64,
+        blank=True,
+        default="",
     )
-    stripe_checkout_url = models.URLField(max_length=2048, blank=True, default="")
-    checkout_processing_claim = models.CharField(max_length=32, blank=True, default="")
-    checkout_processing_started_at = models.DateTimeField(null=True, blank=True)
+
+    stripe_checkout_url = models.URLField(
+        max_length=2048,
+        blank=True,
+        default=""
+    )
+
+    checkout_processing_claim = models.CharField(
+        max_length=32,
+        blank=True,
+        default=""
+    )
+
+    checkout_processing_started_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
 
     stripe_expected_currency = models.CharField(
         max_length=3,
@@ -224,3 +250,137 @@ class OrderItem(models.Model):
     @property
     def total_price(self):
         return self.price * self.active_quantity
+
+
+class OrderEmailStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    PROCESSING = "processing", "Processing"
+    RETRY = "retry", "Retry scheduled"
+    SENT = "sent", "Sent"
+    FAILED = "failed", "Failed"
+
+
+class OrderEmailOutbox(models.Model):
+    order = models.OneToOneField(
+        Order,
+        on_delete=models.PROTECT,
+        related_name="email_confirmation",
+    )
+
+    recipient = models.EmailField(
+        max_length=254,
+    )
+
+    subject = models.CharField(
+        max_length=255,
+    )
+
+    message = models.TextField()
+
+    status = models.CharField(
+        max_length=20,
+        choices=OrderEmailStatus.choices,
+        default=OrderEmailStatus.PENDING,
+    )
+
+    attempts = models.PositiveIntegerField(
+        default=0,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    last_attempt_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    next_attempt_at = models.DateTimeField(
+        default=timezone.now,
+        null=True,
+        blank=True,
+    )
+
+    processing_started_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    processing_claim = models.CharField(
+        max_length=32,
+        blank=True,
+        default="",
+    )
+
+    sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    last_error = models.TextField(
+        blank=True,
+        default="",
+    )
+
+    manually_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+    )
+
+    manually_sent_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="manually_sent_order_emails",
+    )
+
+    class Meta:
+        ordering = ["created_at"]
+
+        indexes = [
+            models.Index(
+                fields=["status", "next_attempt_at"],
+                name="order_email_due_idx",
+            ),
+        ]
+
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(
+                    status__in=OrderEmailStatus.values
+                ),
+                name="order_email_valid_status",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(status=OrderEmailStatus.SENT,
+                      sent_at__isnull=False)
+                    | (
+                        ~Q(status=OrderEmailStatus.SENT)
+                        & Q(sent_at__isnull=True)
+                    )
+                ),
+                name="order_email_sent_at_consistent",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(manually_sent_at__isnull=True, manually_sent_by__isnull=True)
+                    | Q(
+                        status=OrderEmailStatus.FAILED,
+                        manually_sent_at__isnull=False,
+                        manually_sent_by__isnull=False,
+                    )
+                ),
+                name="order_email_manual_sent_consistent",
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.order.order_serial_number} - "
+            f"{self.get_status_display()}"
+        )

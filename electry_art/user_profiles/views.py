@@ -16,6 +16,7 @@ from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
 from electry_art.cart.models import Cart
+from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
 from electry_art.user_profiles.forms import CreateProfileForm, AddressForm
 from electry_art.user_profiles.models import Address, UserProfile
@@ -331,11 +332,20 @@ class PasswordResetComplete(PasswordResetCompleteView):
     template_name = "user_passwords/password_reset_complete.html"
 
 
+@method_decorator(never_cache, name='dispatch')
 class SuperuserPanelView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
     template_name = 'user_profile/superuser_panel.html'
 
     def test_func(self):
-        return self.request.user.is_superuser
+        return self.request.user.is_active and self.request.user.is_superuser
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["failed_email_count"] = OrderEmailOutbox.objects.filter(
+            status=OrderEmailStatus.FAILED,
+            manually_sent_at__isnull=True,
+        ).count()
+        return context
 
 
 class AddressCreateView(LoginRequiredMixin, generic.CreateView):

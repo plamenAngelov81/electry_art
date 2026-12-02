@@ -1,0 +1,36 @@
+{% extends 'base/base.html' %}
+{% load static i18n %}
+{% block page_content %}
+    <link rel="stylesheet" href="{% static 'css/orders/failed_order_emails.css' %}">
+    <section class="email-panel">
+        <h2>{% trans "Order confirmation email" %}</h2>
+        <a class="email-link" href="{% url 'failed_order_emails' %}">← {% trans "Back to failed emails" %}</a>
+        <dl class="email-meta">
+            <dt>{% trans "Order number" %}</dt><dd><a href="{% url 'order_detail' email_task.order_id %}">{{ email_task.order.order_serial_number }}</a></dd>
+            <dt>{% trans "Automatic status" %}</dt><dd class="email-failed">{{ email_task.get_status_display }}</dd>
+            <dt>{% trans "Attempts" %}</dt><dd>{{ email_task.attempts }}</dd>
+            <dt>{% trans "Last error" %}</dt><dd>{{ email_task.last_error|default:"—" }}</dd>
+            <dt>{% trans "Last attempt" %}</dt><dd>{{ email_task.last_attempt_at|date:"d.m.Y H:i:s"|default:"—" }}</dd>
+        </dl>
+        <div class="email-original">
+            <label for="email-recipient">{% trans "Recipient" %}</label>
+            <textarea id="email-recipient" rows="2" readonly>{{ email_task.recipient }}</textarea>
+            <label for="email-subject">{% trans "Subject" %}</label>
+            <textarea id="email-subject" rows="2" readonly>{{ email_task.subject }}</textarea>
+            <label for="email-message">{% trans "Original message" %}</label>
+            <textarea id="email-message" rows="12" readonly>{{ email_task.message }}</textarea>
+        </div>
+        {% if email_task.manually_sent_at %}
+            <div class="email-success">
+                <strong>{% trans "Manually sent" %}</strong>
+                <p>{{ email_task.manually_sent_at|date:"d.m.Y H:i:s" }} — {{ email_task.manually_sent_by.username }}</p>
+            </div>
+        {% else %}
+            <form method="post" action="{% url 'mark_order_email_manually_sent' email_task.pk %}" class="email-confirm">
+                {% csrf_token %}
+                <p>{% trans "Copy the original email and send it using your email client. Confirm only after sending. This button does not send an email." %}</p>
+                <button class="email-button" type="submit">{% trans "Mark as manually sent" %}</button>
+            </form>
+        {% endif %}
+    </section>
+{% endblock %}

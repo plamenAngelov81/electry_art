@@ -7,7 +7,8 @@ import secrets
 import stripe
 from django.db.models import Q
 from django.utils.decorators import method_decorator
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import csrf_exempt, csrf_protect
+from django.views.decorators.cache import never_cache
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction, connection
@@ -18,7 +19,8 @@ from django.views import View, generic
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.contrib import messages
-from .models import Order, OrderItem, OrderItemStatus
+from .models import Order, OrderItem, OrderItemStatus, OrderEmailOutbox, OrderEmailStatus
+from .email_outbox import enqueue_order_confirmation
 from .forms import CheckoutForm, GuestCheckoutForm
 from electry_art.cart.models import Cart
 from ..cart.utils import SessionCart
@@ -27,6 +29,7 @@ from electry_art.cart.signals import checkout_completed
 import logging
 from electry_art.core.audit import audit_event, Actor, mask_email
 from ..products.product_mixins.product_mixins import SuperuserRequiredMixin
+
 
 log = logging.getLogger("electryart.orders")
 stripe.api_key = settings.STRIPE_SECRET_KEY
@@ -1481,6 +1484,8 @@ class StripeWebhookView(View):
                         ]
                     )
 
+                    enqueue_order_confirmation(order)
+
                     # Remove only the purchased quantities; preserve later additions.
                     # The order row lock makes webhook retries safe: an already-paid
                     # order returns above without deducting twice.
@@ -1613,3 +1618,56 @@ class OrderSerialSearchView(SuperuserRequiredMixin, View):
         return render(request, self.template_name, {
             'searched': False,
         })
+
+
+class OrderEmailSuperuserMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_active and self.request.user.is_superuser
+
+
+@method_decorator(never_cache, name="dispatch")
+class FailedOrderEmailsListView(OrderEmailSuperuserMixin, generic.ListView):
+    template_name = "orders/failed_order_emails.html"
+    context_object_name = "email_tasks"
+    paginate_by = 20
+
+    def get_queryset(self):
+        return OrderEmailOutbox.objects.filter(
+            status=OrderEmailStatus.FAILED,
+            manually_sent_at__isnull=True,
+        ).select_related("order").order_by("created_at", "pk")
+
+
+@method_decorator(never_cache, name="dispatch")
+class FailedOrderEmailDetailView(OrderEmailSuperuserMixin, generic.DetailView):
+    template_name = "orders/failed_order_email_detail.html"
+    context_object_name = "email_task"
+
+    def get_queryset(self):
+        return OrderEmailOutbox.objects.filter(
+            status=OrderEmailStatus.FAILED,
+        ).select_related("order", "manually_sent_by")
+
+
+@method_decorator(never_cache, name="dispatch")
+@method_decorator(csrf_protect, name="dispatch")
+class MarkOrderEmailManuallySentView(OrderEmailSuperuserMixin, View):
+    http_method_names = ["post"]
+
+    def post(self, request, pk):
+        with transaction.atomic():
+            task = get_object_or_404(
+                OrderEmailOutbox.objects.select_for_update(),
+                pk=pk, status=OrderEmailStatus.FAILED,
+            )
+            if task.manually_sent_at is None:
+                task.manually_sent_at = timezone.now()
+                task.manually_sent_by = request.user
+                task.save(update_fields=["manually_sent_at", "manually_sent_by"])
+                actor = Actor(type="staff", id=request.user.pk)
+                rid = getattr(request, "request_id", None)
+                transaction.on_commit(lambda: audit_event(
+                    "ORDER_EMAIL_MANUALLY_SENT", actor=actor, request_id=rid,
+                    order_id=task.order_id, extra={"task_id": task.pk},
+                ))
+        return redirect("failed_order_emails")

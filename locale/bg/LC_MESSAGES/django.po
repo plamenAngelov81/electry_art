@@ -876,3 +876,91 @@ msgstr "Създай категория"
 
 msgid "Quantity must be a positive whole number within the supported range."
 msgstr "Количеството трябва да бъде положително цяло число в допустимия диапазон."
+
+#: templates/user_profile/superuser_panel.html templates/orders/failed_order_emails.html
+msgid "Failed order confirmation emails"
+msgstr "Неуспешно изпратени потвърждения на поръчки"
+
+#: templates/user_profile/superuser_panel.html
+msgid "Manual sending required."
+msgstr "Необходимо е ръчно изпращане."
+
+#: templates/orders/failed_order_emails.html
+msgid "Only emails requiring manual sending are listed here."
+msgstr "Тук се показват само имейлите, които трябва да бъдат изпратени ръчно."
+
+#: templates/orders/failed_order_emails.html
+msgid "Back to admin panel"
+msgstr "Назад към административния панел"
+
+#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+msgid "Attempts"
+msgstr "Опити"
+
+#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+msgid "Last error"
+msgstr "Последна грешка"
+
+#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+msgid "Last attempt"
+msgstr "Последен опит"
+
+#: templates/orders/failed_order_emails.html
+msgid "View email"
+msgstr "Преглед на имейла"
+
+#: templates/orders/failed_order_emails.html
+msgid "No failed emails require attention."
+msgstr "Няма неуспешно изпратени имейли, изискващи внимание."
+
+#: templates/orders/failed_order_emails.html
+msgid "Pagination"
+msgstr "Странициране"
+
+#: templates/orders/failed_order_emails.html
+msgid "Previous"
+msgstr "Предишна"
+
+#: templates/orders/failed_order_emails.html
+msgid "Next"
+msgstr "Следваща"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Order confirmation email"
+msgstr "Имейл за потвърждение на поръчка"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Back to failed emails"
+msgstr "Назад към неуспешно изпратените имейли"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Order number"
+msgstr "Номер на поръчката"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Automatic status"
+msgstr "Статус на автоматичното изпращане"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Recipient"
+msgstr "Получател"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Subject"
+msgstr "Заглавие"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Original message"
+msgstr "Оригинално съобщение"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Manually sent"
+msgstr "Изпратен ръчно"
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Copy the original email and send it using your email client. Confirm only after sending. This button does not send an email."
+msgstr "Копирайте оригиналния имейл и го изпратете чрез вашата електронна поща. Потвърдете само след изпращането. Този бутон не изпраща имейл."
+
+#: templates/orders/failed_order_email_detail.html
+msgid "Mark as manually sent"
+msgstr "Отбележи като изпратен ръчно"
