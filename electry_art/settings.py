@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy
 from typing import Any
+from electry_art.core.site_url import validate_site_base_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -196,8 +197,9 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 EMAIL_TIMEOUT = 10
 SERVER_EMAIL = EMAIL_HOST_USER
-SITE_PROTOCOL = "http"
-SITE_DOMAIN = "127.0.0.1:8000"
+SITE_BASE_URL = validate_site_base_url(
+    os.getenv("SITE_BASE_URL"), debug=DEBUG
+)
 
 # Order confirmation email outbox
 ORDER_EMAIL_MAX_ATTEMPTS = 7

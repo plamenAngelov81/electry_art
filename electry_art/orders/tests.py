@@ -983,8 +983,7 @@ class OrderQuantityIssue32Tests(TestCase):
     STRIPE_WEBHOOK_SECRET="test_webhook_secret",
     STRIPE_SECRET_KEY="sk_test_example",
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-    SITE_PROTOCOL="https",
-    SITE_DOMAIN="example.com",
+    SITE_BASE_URL="https://example.com",
 )
 class OrderEmailOutboxIssue34Tests(TestCase):
 
@@ -3204,3 +3203,30 @@ class OrderEmailManualConcurrencyIssue34Tests(TransactionTestCase):
         self.assertEqual(task.manually_sent_by_id, audit.call_args.kwargs["actor"].id)
         self.assertEqual(task.status, OrderEmailStatus.FAILED)
         self.assertEqual(task.attempts, 7)
+
+
+class SiteBaseURLIssue35ATests(SimpleTestCase):
+    def test_development_origins(self):
+        from electry_art.core.site_url import validate_site_base_url
+        for url in ("http://127.0.0.1:8000", "http://localhost:8000", "http://[::1]:8000"):
+            with self.subTest(url=url):
+                self.assertEqual(validate_site_base_url(url, debug=True), url)
+
+    def test_production_origin(self):
+        from electry_art.core.site_url import validate_site_base_url
+        self.assertEqual(validate_site_base_url("https://example.com/", debug=False), "https://example.com")
+
+    def test_missing_and_malformed_origins(self):
+        from django.core.exceptions import ImproperlyConfigured
+        from electry_art.core.site_url import validate_site_base_url
+        for debug in (True, False):
+            for url in (None, "", "example.com", "ftp://example.com", "https://user@example.com", "https://example.com/path", "https://example.com?", "https://example.com#", "https://example.com:99999", "https://example.com:0", "https://exa mple.com", "https://example.com\\evil", "https://[::1", "https://example.com:"):
+                with self.subTest(url=url, debug=debug), self.assertRaises(ImproperlyConfigured):
+                    validate_site_base_url(url, debug=debug)
+
+    def test_production_rejects_http_and_local_origins(self):
+        from django.core.exceptions import ImproperlyConfigured
+        from electry_art.core.site_url import validate_site_base_url
+        for url in ("http://example.com", "https://localhost", "https://127.0.0.1", "https://192.168.1.1", "https://[::1]", "https://shop.local", "https://shop.internal", "https://shop.test", "https://2130706433", "https://127.1"):
+            with self.subTest(url=url), self.assertRaises(ImproperlyConfigured):
+                validate_site_base_url(url, debug=False)

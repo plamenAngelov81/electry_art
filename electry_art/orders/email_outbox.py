@@ -48,10 +48,7 @@ Total amount: {paid_amount:.2f} EUR
             kwargs={"pk": order.pk},
         )
 
-        order_url = (
-            f"{settings.SITE_PROTOCOL}://"
-            f"{settings.SITE_DOMAIN}{order_path}"
-        )
+        order_url = f"{settings.SITE_BASE_URL}{order_path}"
 
         message += f"""
 

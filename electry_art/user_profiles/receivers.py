@@ -21,10 +21,7 @@ def send_welcome_email(sender, user=None, **kwargs):
     if user is None or not user.email:
         return
 
-    protocol = getattr(settings, "SITE_PROTOCOL", "http")
-    domain = getattr(settings, "SITE_DOMAIN", "127.0.0.1:8000")
-
-    site_url = f"{protocol}://{domain}"
+    site_url = settings.SITE_BASE_URL
 
     subject = "Добре дошли в ElectryArt 🎉"
 

@@ -585,3 +585,17 @@ class SuperuserPanelEmailIssue34Tests(TestCase):
     def test_staff_cannot_access_panel(self):
         self.client.force_login(self.staff)
         self.assertEqual(self.client.get(self.url).status_code, 403)
+
+
+class WelcomeEmailURLIssue35ATests(TestCase):
+    @patch("electry_art.user_profiles.receivers.send_mail", return_value=1)
+    def test_welcome_email_uses_configured_origin(self, mock_send):
+        from django.test import override_settings
+        from electry_art.user_profiles.receivers import send_welcome_email
+        user = User(username="issue35buyer", email="buyer@example.com")
+        with override_settings(SITE_BASE_URL="https://shop.example.com"):
+            send_welcome_email(sender=self.__class__, user=user)
+        mock_send.assert_called_once()
+        message = mock_send.call_args.kwargs["message"]
+        self.assertIn("https://shop.example.com", message)
+        self.assertNotIn("127.0.0.1", message)
