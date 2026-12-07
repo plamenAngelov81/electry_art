@@ -4,6 +4,8 @@ import logging
 from django.dispatch import receiver
 from django.core.mail import send_mail
 from django.conf import settings
+from django.urls import reverse
+from django.utils import translation
 
 from electry_art.user_profiles.signals import user_registered
 
@@ -13,7 +15,7 @@ error_logger = logging.getLogger("electryart.errors")
 
 
 @receiver(user_registered)
-def send_welcome_email(sender, user=None, **kwargs):
+def send_welcome_email(sender, user=None, language=None, **kwargs):
     """
     Send a non-critical welcome email after registration.
     Email delivery failures must not interrupt registration.
@@ -21,11 +23,15 @@ def send_welcome_email(sender, user=None, **kwargs):
     if user is None or not user.email:
         return
 
-    site_url = settings.SITE_BASE_URL
+    try:
+        language = language if language in ("bg", "en") else settings.LANGUAGE_CODE
+        with translation.override(language):
+            site_url = f"{settings.SITE_BASE_URL}{reverse('index')}"
 
-    subject = "Добре дошли в ElectryArt 🎉"
+        if language == "bg":
+            subject = "Добре дошли в ElectryArt 🎉"
 
-    message = f"""\
+            message = f"""\
 Здравейте, {user.first_name or user.username},
 
 Добре дошли в ElectryArt!
@@ -40,8 +46,24 @@ def send_welcome_email(sender, user=None, **kwargs):
 Приятно пазаруване!
 Екипът на ElectryArt
 """
+        else:
+            subject = "Welcome to ElectryArt 🎉"
+            message = f"""\
+Hello, {user.first_name or user.username},
 
-    try:
+Welcome to ElectryArt!
+
+Your account has been created successfully.
+
+You can browse our products and place an order here:
+{site_url}
+
+If you have any questions, simply reply to this email or contact our support team.
+
+Happy shopping!
+The ElectryArt team
+"""
+
         sent_count = send_mail(
             subject=subject,
             message=message,

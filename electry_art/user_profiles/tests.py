@@ -599,3 +599,101 @@ class WelcomeEmailURLIssue35ATests(TestCase):
         message = mock_send.call_args.kwargs["message"]
         self.assertIn("https://shop.example.com", message)
         self.assertNotIn("127.0.0.1", message)
+
+
+class WelcomeEmailLanguageIssue35BTests(TestCase):
+    def setUp(self):
+        self.payload = {
+            "username": "issue35bcustomer",
+            "email": "issue35b@example.com",
+            "first_name": "Ivan",
+            "last_name": "Ivanov",
+            "password1": "StrongPassword_35B!",
+            "password2": "StrongPassword_35B!",
+        }
+
+    def assert_email_language(self, mock_send, language):
+        mock_send.assert_called_once()
+        email = mock_send.call_args.kwargs
+        self.assertEqual(email["recipient_list"], [self.payload["email"]])
+        if language == "bg":
+            self.assertEqual(email["subject"], "Добре дошли в ElectryArt 🎉")
+            self.assertIn("Здравейте, Ivan,", email["message"])
+            self.assertIn("Вашият акаунт беше създаден успешно.", email["message"])
+            self.assertNotIn("Your account has been created", email["message"])
+        else:
+            self.assertEqual(email["subject"], "Welcome to ElectryArt 🎉")
+            self.assertIn("Hello, Ivan,", email["message"])
+            self.assertIn("Your account has been created successfully.", email["message"])
+            self.assertNotIn("Вашият акаунт", email["message"])
+        self.assertIn(f"https://shop.example.com/{language}/", email["message"])
+        self.assertNotIn("127.0.0.1", email["message"])
+
+    def register_and_check(self, language, mock_send):
+        from django.test import override_settings
+        from django.utils.translation import get_language
+        other = "en" if language == "bg" else "bg"
+        with override_settings(SITE_BASE_URL="https://shop.example.com"):
+            with override(language):
+                url = reverse("account_register")
+                target = reverse("index")
+            with self.captureOnCommitCallbacks(execute=False) as callbacks:
+                response = self.client.post(url, self.payload)
+            self.assertRedirects(response, target, fetch_redirect_response=False)
+            mock_send.assert_not_called()
+            self.assertTrue(callbacks)
+            with override(other):
+                for callback in callbacks:
+                    callback()
+                self.assertEqual(get_language(), other)
+            self.assert_email_language(mock_send, language)
+        user = User.objects.get(email=self.payload["email"])
+        self.assertEqual(self.client.session.get("_auth_user_id"), str(user.pk))
+
+    @patch("electry_art.user_profiles.receivers.send_mail", return_value=1)
+    def test_bulgarian_registration_survives_language_change_before_commit(self, mock_send):
+        self.register_and_check("bg", mock_send)
+
+    @patch("electry_art.user_profiles.receivers.send_mail", return_value=1)
+    def test_english_registration_survives_language_change_before_commit(self, mock_send):
+        self.register_and_check("en", mock_send)
+
+    @patch("electry_art.user_profiles.receivers.send_mail", return_value=1)
+    def test_missing_or_unsupported_language_uses_default(self, mock_send):
+        from django.test import override_settings
+        from electry_art.user_profiles.receivers import send_welcome_email
+        user = User(username="issue35bcustomer", first_name="Ivan", email=self.payload["email"])
+        with override_settings(SITE_BASE_URL="https://shop.example.com", LANGUAGE_CODE="en"):
+            with override("bg"):
+                for language in (None, "unsupported"):
+                    with self.subTest(language=language):
+                        mock_send.reset_mock()
+                        send_welcome_email(sender=self.__class__, user=user, language=language)
+                        self.assert_email_language(mock_send, "en")
+
+    @patch("electry_art.user_profiles.receivers.send_mail", return_value=1)
+    def test_missing_first_name_uses_username(self, mock_send):
+        from electry_art.user_profiles.receivers import send_welcome_email
+        user = User(username="issue35bcustomer", email=self.payload["email"])
+        for language, greeting in (("bg", "Здравейте"), ("en", "Hello")):
+            with self.subTest(language=language):
+                mock_send.reset_mock()
+                send_welcome_email(sender=self.__class__, user=user, language=language)
+                mock_send.assert_called_once()
+                self.assertIn(f"{greeting}, {user.username},", mock_send.call_args.kwargs["message"])
+
+    @patch("electry_art.user_profiles.receivers.send_mail")
+    @patch("electry_art.user_profiles.receivers.reverse", side_effect=RuntimeError("URL error"))
+    def test_url_rendering_failure_does_not_interrupt_registration(self, mock_reverse, mock_send):
+        with override("en"):
+            url = reverse("account_register")
+            target = reverse("index")
+            with self.assertLogs("electryart.errors", level="ERROR") as logs:
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self.client.post(url, self.payload)
+        self.assertRedirects(response, target, fetch_redirect_response=False)
+        user = User.objects.get(email=self.payload["email"])
+        self.assertEqual(self.client.session.get("_auth_user_id"), str(user.pk))
+        mock_reverse.assert_called_once_with("index")
+        mock_send.assert_not_called()
+        self.assertTrue(any("WELCOME_EMAIL_FAILED" in line for line in logs.output))

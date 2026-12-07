@@ -14,7 +14,7 @@ from django.views import generic, View
 from django.views.generic import TemplateView
 from django.db import transaction
 from django.db.models import QuerySet
-from django.utils import timezone
+from django.utils import timezone, translation
 from electry_art.cart.models import Cart
 from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
@@ -42,13 +42,16 @@ class AccountRegisterView(generic.CreateView):
     success_url = reverse_lazy('index')
 
     def form_valid(self, form):
+        language = getattr(self.request, "LANGUAGE_CODE", None) or translation.get_language()
         result = super().form_valid(form)
 
         transaction.on_commit(
             lambda: (
                 logger.info("User registered. user_id=%s", self.object.pk),
                 audit_logger.info("REGISTER user_id=%s", self.object.pk),
-                user_registered.send(sender=AccountRegisterView, user=self.object),
+                user_registered.send(
+                    sender=AccountRegisterView, user=self.object, language=language
+                ),
             )
         )
 
@@ -396,6 +399,3 @@ class AddressDeleteView(LoginRequiredMixin, generic.DeleteView):
 
     def get_queryset(self):
         return Address.objects.filter(user=self.request.user)
-
-
-
