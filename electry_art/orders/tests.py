@@ -3230,3 +3230,103 @@ class SiteBaseURLIssue35ATests(SimpleTestCase):
         for url in ("http://example.com", "https://localhost", "https://127.0.0.1", "https://192.168.1.1", "https://[::1]", "https://shop.local", "https://shop.internal", "https://shop.test", "https://2130706433", "https://127.1"):
             with self.subTest(url=url), self.assertRaises(ImproperlyConfigured):
                 validate_site_base_url(url, debug=False)
+
+
+@override_settings(SITE_BASE_URL="https://example.com", STRIPE_SECRET_KEY="sk_test_example")
+class OrderLanguageIssue35CTests(TestCase):
+    def setUp(self):
+        self.product = Product.objects.create(
+            name="Language test", serial_number="LANG-35C",
+            name_en="Language test",
+            name_bg="Езиков тест",
+            product_image="test_images/product.jpg",
+            type=ProductType.objects.create(name="Language type"),
+            material=ProductMaterial.objects.create(name="Language material"),
+            color=ProductColor.objects.create(name="Language color"),
+            size="10x10", weight="0.250", price=Decimal("12.50"),
+            is_available=True,
+        )
+
+    def _checkout(self, language, registered):
+        from django.utils import translation
+        client = Client()
+        if registered:
+            user = UserProfile.objects.create_user(
+                username="buyer_" + language, email=language + "@example.com",
+                password="test-password",
+            )
+            address = Address.objects.create(user=user, country="Bulgaria",
+                town="Gabrovo", address="Test street", phone_num="0888000000")
+            CartItem.objects.create(cart=Cart.objects.create(user=user),
+                product=self.product, quantity=2)
+            client.force_login(user)
+            name, payload = "checkout", {"delivery_address": str(address.pk)}
+        else:
+            session = client.session
+            session["cart"] = {str(self.product.pk): 2}
+            session.save()
+            name, payload = "guest_checkout", {"full_name": "Test Customer",
+                "phone": "0888000000", "email": language + "@example.com",
+                "address": "Test street, Gabrovo"}
+        with translation.override(language):
+            url = reverse(name)
+        with patch("electry_art.orders.views.stripe.checkout.Session.create") as create:
+            create.return_value = SimpleNamespace(id="cs_" + language, url="https://checkout.stripe.com/test")
+            self.assertEqual(client.post(url, payload).status_code, 302)
+            order = Order.objects.get(user_email=language + "@example.com")
+            self.assertEqual(order.language, language)
+            with translation.override("en" if language == "bg" else "bg"):
+                self.assertEqual(client.post(reverse(name), payload).status_code, 302)
+            order.refresh_from_db()
+            self.assertEqual(order.language, language)
+            self.assertEqual(create.call_count, 1)
+        return order
+
+    def _confirmation(self, language, registered):
+        from django.utils import translation
+        order = self._checkout(language, registered)
+        order.is_paid = True
+        order.save(update_fields=["is_paid"])
+        other = "en" if language == "bg" else "bg"
+        with translation.override(other), transaction.atomic():
+            task, created = enqueue_order_confirmation(order)
+            self.assertEqual(translation.get_language(), other)
+        self.assertTrue(created)
+        self.assertIn("25.00 EUR", task.message)
+        self.assertIn(order.order_serial_number, task.subject)
+        self.assertIn("Потвърждение на поръчка" if language == "bg" else "Order confirmation", task.subject)
+        self.assertIn("Вашата поръчка" if language == "bg" else "Your order", task.message)
+        if registered:
+            self.assertIn(f"https://example.com/{language}/orders/details/{order.pk}/", task.message)
+        else:
+            self.assertNotIn("https://", task.message)
+        with translation.override(other), transaction.atomic():
+            repeated, created = enqueue_order_confirmation(order)
+        self.assertFalse(created)
+        self.assertEqual(repeated.message, task.message)
+        self.assertEqual(repeated.subject, task.subject)
+
+    def test_registered_bg(self):
+        self._confirmation("bg", True)
+
+    def test_registered_en(self):
+        self._confirmation("en", True)
+
+    def test_guest_bg(self):
+        self._confirmation("bg", False)
+
+    def test_guest_en(self):
+        self._confirmation("en", False)
+
+    def test_default_language(self):
+        self.assertEqual(Order().language, "en")
+
+    def test_invalid_language_rejected_by_database(self):
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Order.objects.create(order_serial_number="INVALID-LANG", full_name="Test",
+                address="Test", phone="0888000000", language="de")
+
+    def test_missing_or_unsupported_request_language(self):
+        from .views import checkout_language
+        for request in (SimpleNamespace(), SimpleNamespace(LANGUAGE_CODE="de")):
+            self.assertEqual(checkout_language(request), "en")

@@ -38,6 +38,11 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 STRIPE_CURRENCY = "eur"
 
 
+def checkout_language(request):
+    language = getattr(request, "LANGUAGE_CODE", None)
+    return language if language in ("bg", "en") else "en"
+
+
 def eur_to_cents(price):
     """Convert an EUR price to Stripe's integer minor units (cents)."""
     return int((Decimal(str(price)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
@@ -293,6 +298,7 @@ class CheckoutView(LoginRequiredMixin, View):
 
                 if previous is None:
                     order = Order.objects.create(
+                        language=checkout_language(request),
                         user=request.user,
                         full_name=request.user.get_name or request.user.username,
                         phone=selected_address.phone_num,
@@ -641,6 +647,7 @@ class GuestCheckoutView(View):
 
                 if previous is None:
                     order = Order.objects.create(
+                        language=checkout_language(request),
                         user=None,
                         full_name=form.cleaned_data["full_name"],
                         phone=form.cleaned_data["phone"],

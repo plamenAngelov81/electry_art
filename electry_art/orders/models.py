@@ -39,6 +39,13 @@ class Order(models.Model):
         blank=True
     )
 
+    language = models.CharField(
+        max_length=2,
+        choices=[("bg", "Bulgarian"), ("en", "English")],
+        default="en",
+        editable=False,
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True, db_index=True
     )
@@ -137,6 +144,12 @@ class Order(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(language__in=["bg", "en"]),
+                name="order_valid_language",
+            ),
+        ]
 
     def __str__(self):
         return f"Order #{self.order_serial_number} by {self.full_name}"
