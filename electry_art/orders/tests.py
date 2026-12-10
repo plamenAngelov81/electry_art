@@ -3586,3 +3586,155 @@ class StripePaymentSuccessIssue36Tests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("no-store", response.headers["Cache-Control"])
         self.assertIn("private", response.headers["Cache-Control"])
+
+
+class OrderEditAuditIssue39Tests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.staff = UserProfile.objects.create_user(
+            username="audit_staff_39", email="staff39@example.com",
+            password="test-password", is_staff=True,
+        )
+        cls.order = Order.objects.create(
+            order_serial_number="ORD-AUDIT-39", full_name="Original Customer",
+            user_email="original39@example.com", phone="0888111111",
+            address="Original Street 39", is_paid=True, paid_at=timezone.now(),
+        )
+
+    def setUp(self):
+        self.client.force_login(self.staff)
+        self.url = reverse("order_edit", kwargs={"pk": self.order.pk})
+
+    def _post(self, **changes):
+        data = {field: getattr(self.order, field) for field in
+                ("full_name", "user_email", "phone", "address")}
+        data.update(changes)
+        return self.client.post(self.url, data)
+
+    def _events(self, **changes):
+        with self.assertLogs("electryart.orders", level="INFO") as app:
+            with self.assertLogs("electryart.audit", level="INFO") as audit:
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self._post(**changes)
+        self.assertEqual(response.status_code, 302)
+        self.order.refresh_from_db()
+        return [r.getMessage() for r in app.records], [r.getMessage() for r in audit.records]
+
+    def _assert_events(self, logs, status=None, fields=None):
+        import re
+        for index, messages in enumerate(logs):
+            events = [m for m in messages if "ORDER_STATUS_CHANGED" in m or "ORDER_DETAILS_CHANGED" in m]
+            self.assertEqual(len(events), int(status is not None) + int(fields is not None))
+            for message in events:
+                self.assertIn(f"order_id={self.order.pk}", message)
+                self.assertIn(f"serial={self.order.order_serial_number}", message)
+                self.assertRegex(message, r"request_id=[0-9a-f]{32}\b")
+                self.assertIn(f"{'staff_id' if index == 0 else 'actor_id'}={self.staff.pk}", message)
+                if index == 1:
+                    self.assertIn("actor_type=staff", message)
+                if "ORDER_STATUS_CHANGED" in message:
+                    before, after = status
+                    self.assertIn(f"{'from' if index == 0 else 'status_from'}={before}", message)
+                    self.assertIn(f"{'to' if index == 0 else 'status_to'}={after}", message)
+                else:
+                    self.assertEqual(re.search(r"changed_fields=(\S+)", message).group(1), fields)
+
+    def test_acceptance(self):
+        self._assert_events(self._events(is_accepted="on"), status=("accepted=False,sent=False", "accepted=True,sent=False"))
+        self.assertTrue(self.order.is_accepted)
+        self.assertFalse(self.order.is_sent)
+
+    def test_shipping(self):
+        Order.objects.filter(pk=self.order.pk).update(is_accepted=True)
+        self._assert_events(self._events(is_accepted="on", is_sent="on"), status=("accepted=True,sent=False", "accepted=True,sent=True"))
+        self.assertTrue(self.order.is_sent)
+
+    def test_shipping_automatically_accepts(self):
+        self._assert_events(self._events(is_sent="on"), status=("accepted=False,sent=False", "accepted=True,sent=True"))
+        self.assertTrue(self.order.is_accepted)
+        self.assertTrue(self.order.is_sent)
+
+    def test_single_contact_field(self):
+        self._assert_events(self._events(phone="0888222222"), fields="phone")
+        self.assertEqual(self.order.phone, "0888222222")
+
+    def test_multiple_contact_fields(self):
+        self._assert_events(self._events(phone="0888222222", address="Updated Street 39"), fields="phone,address")
+        self.assertEqual(self.order.address, "Updated Street 39")
+        self.assertEqual(self.order.phone, "0888222222")
+
+    def test_status_and_details(self):
+        self._assert_events(self._events(is_accepted="on", address="Updated Street 39"), status=("accepted=False,sent=False", "accepted=True,sent=False"), fields="address")
+        self.assertTrue(self.order.is_accepted)
+        self.assertEqual(self.order.address, "Updated Street 39")
+
+    def test_no_contact_values_in_logs(self):
+        changes = dict(full_name="Updated Customer", user_email="updated39@example.com", phone="0888222222", address="Updated Street 39")
+        old = [getattr(self.order, field) for field in changes]
+        logs = self._events(**changes)
+        self._assert_events(logs, fields="full_name,user_email,phone,address")
+        for messages in logs:
+            for value in old + list(changes.values()):
+                self.assertNotIn(value, "\n".join(messages))
+        for field, value in changes.items():
+            self.assertEqual(getattr(self.order, field), value)
+
+    def _assert_no_edit_events(self, app, audit):
+        for logger in (app, audit):
+            for call in logger.call_args_list:
+                self.assertNotIn("ORDER_STATUS_CHANGED", str(call))
+                self.assertNotIn("ORDER_DETAILS_CHANGED", str(call))
+
+    def test_no_changes(self):
+        with patch("electry_art.orders.views.log.info") as app, patch("electry_art.core.audit.audit_logger.info") as audit:
+            with self.captureOnCommitCallbacks(execute=True):
+                self.assertEqual(self._post().status_code, 302)
+            self._assert_no_edit_events(app, audit)
+
+    def test_unpaid_rejection(self):
+        Order.objects.filter(pk=self.order.pk).update(is_paid=False, paid_at=None)
+        with patch("electry_art.orders.views.log.info") as app, patch("electry_art.core.audit.audit_logger.info") as audit:
+            with self.captureOnCommitCallbacks(execute=True):
+                self.assertEqual(self._post(is_sent="on", phone="0888222222").status_code, 200)
+            self._assert_no_edit_events(app, audit)
+        self.order.refresh_from_db()
+        self.assertFalse(self.order.is_accepted)
+        self.assertFalse(self.order.is_sent)
+        self.assertEqual(self.order.phone, "0888111111")
+
+    def test_events_deferred_until_commit_callback(self):
+        with patch("electry_art.orders.views.log.info") as app, patch("electry_art.core.audit.audit_logger.info") as audit:
+            with self.captureOnCommitCallbacks(execute=False) as callbacks:
+                self.assertEqual(self._post(is_accepted="on", phone="0888222222").status_code, 302)
+                self._assert_no_edit_events(app, audit)
+            self.assertTrue(callbacks)
+            for callback in callbacks:
+                callback()
+            self.assertEqual(sum("ORDER_STATUS_CHANGED" in str(c) for c in app.call_args_list), 1)
+            self.assertEqual(sum("ORDER_DETAILS_CHANGED" in str(c) for c in audit.call_args_list), 1)
+
+    def test_rollback_discards_events(self):
+        with patch("electry_art.orders.views.log.info") as app, patch("electry_art.core.audit.audit_logger.info") as audit:
+            with self.captureOnCommitCallbacks(execute=True):
+                with self.assertRaises(RuntimeError):
+                    with transaction.atomic():
+                        self.assertEqual(self._post(is_accepted="on", phone="0888222222").status_code, 302)
+                        self.assertTrue(Order.objects.get(pk=self.order.pk).is_accepted)
+                        raise RuntimeError("Simulated rollback")
+            self._assert_no_edit_events(app, audit)
+        self.order.refresh_from_db()
+        self.assertFalse(self.order.is_accepted)
+        self.assertEqual(self.order.phone, "0888111111")
+
+    def test_old_state_comes_from_locked_row(self):
+        from .views import OrdersEditView
+        original = OrdersEditView.form_valid
+
+        def changed_before_lock(view, form):
+            Order.objects.filter(pk=self.order.pk).update(is_accepted=True, phone="0888333333")
+            return original(view, form)
+
+        with patch.object(OrdersEditView, "form_valid", changed_before_lock):
+            logs = self._events(is_sent="on")
+        self._assert_events(logs, status=("accepted=True,sent=False", "accepted=True,sent=True"), fields="phone")
+        self.assertEqual(self.order.phone, "0888111111")

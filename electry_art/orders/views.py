@@ -944,43 +944,127 @@ class OrdersEditView(LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView
 
     def form_valid(self, form):
         rid = getattr(self.request, "request_id", None)
-        actor = Actor(type="staff", id=getattr(self.request.user, "pk", None))
+        actor = Actor(
+            type="staff",
+            id=getattr(self.request.user, "pk", None),
+        )
 
-        # Re-read and lock the order: the edit form may contain stale state.
         with transaction.atomic():
-            order = Order.objects.select_for_update().get(pk=self.object.pk)
-            before = f"accepted={order.is_accepted},sent={order.is_sent}"
+            order = Order.objects.select_for_update().get(
+                pk=self.object.pk
+            )
+
+            before = (
+                f"accepted={order.is_accepted},"
+                f"sent={order.is_sent}"
+            )
 
             requested_sent = form.cleaned_data["is_sent"]
-            requested_accepted = form.cleaned_data["is_accepted"] or requested_sent
+            requested_accepted = (
+                    form.cleaned_data["is_accepted"] or requested_sent
+            )
 
             # Never allow fulfilment for an unpaid Stripe order.
-            if not order.is_paid and (requested_accepted or requested_sent):
-                form.add_error(None, "Payment must be confirmed before accepting or shipping this order.")
+            if not order.is_paid and (
+                    requested_accepted or requested_sent
+            ):
+                form.add_error(
+                    None,
+                    "Payment must be confirmed before accepting "
+                    "or shipping this order.",
+                )
                 self.object = order
                 return self.form_invalid(form)
 
-            for field in ("full_name", "user_email", "phone", "address"):
+            # Detect actual changes against the locked database row.
+            detail_fields = (
+                "full_name",
+                "user_email",
+                "phone",
+                "address",
+            )
+
+            changed_fields = tuple(
+                field
+                for field in detail_fields
+                if getattr(order, field) != form.cleaned_data[field]
+            )
+
+            for field in detail_fields:
                 setattr(order, field, form.cleaned_data[field])
+
             order.is_accepted = requested_accepted
             order.is_sent = requested_sent
-            order.save(update_fields=[
-                "full_name", "user_email", "phone", "address",
-                "is_accepted", "is_sent", "updated_at",
-            ])
-            self.object = order
-            after = f"accepted={order.is_accepted},sent={order.is_sent}"
 
-            if before != after:
-                log.info(
-                    "ORDER_STATUS_CHANGED order_id=%s serial=%s from=%s to=%s staff_id=%s request_id=%s",
-                    order.pk, order.order_serial_number, before, after, actor.id, rid,
-                )
-                audit_event(
-                    "ORDER_STATUS_CHANGED", actor=actor, request_id=rid,
-                    order_id=order.pk, serial=order.order_serial_number,
-                    status_from=before, status_to=after,
-                )
+            order.save(update_fields=[
+                "full_name",
+                "user_email",
+                "phone",
+                "address",
+                "is_accepted",
+                "is_sent",
+                "updated_at",
+            ])
+
+            self.object = order
+
+            after = (
+                f"accepted={order.is_accepted},"
+                f"sent={order.is_sent}"
+            )
+
+            order_id = order.pk
+            serial = order.order_serial_number
+
+            def log_committed_changes():
+                if before != after:
+                    log.info(
+                        "ORDER_STATUS_CHANGED order_id=%s "
+                        "serial=%s from=%s to=%s "
+                        "staff_id=%s request_id=%s",
+                        order_id,
+                        serial,
+                        before,
+                        after,
+                        actor.id,
+                        rid,
+                    )
+
+                    audit_event(
+                        "ORDER_STATUS_CHANGED",
+                        actor=actor,
+                        request_id=rid,
+                        order_id=order_id,
+                        serial=serial,
+                        status_from=before,
+                        status_to=after,
+                    )
+
+                if changed_fields:
+                    fields = ",".join(changed_fields)
+
+                    log.info(
+                        "ORDER_DETAILS_CHANGED order_id=%s "
+                        "serial=%s changed_fields=%s "
+                        "staff_id=%s request_id=%s",
+                        order_id,
+                        serial,
+                        fields,
+                        actor.id,
+                        rid,
+                    )
+
+                    audit_event(
+                        "ORDER_DETAILS_CHANGED",
+                        actor=actor,
+                        request_id=rid,
+                        order_id=order_id,
+                        serial=serial,
+                        extra={"changed_fields": fields},
+                    )
+
+            if before != after or changed_fields:
+                transaction.on_commit(log_committed_changes)
 
         return redirect(self.get_success_url())
 
