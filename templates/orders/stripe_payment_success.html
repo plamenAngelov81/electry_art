@@ -1,20 +1,37 @@
 {% extends "base/base.html" %}
+{% load static i18n %}
 
 {% block page_content %}
-    <section>
-        <h1>Плащането е прието</h1>
-
-        <p>Номер на поръчка: {{ order.order_serial_number }}</p>
-        <p>Статус от Stripe: {{ payment_status }}</p>
-
-        {% if order.is_paid %}
-            <p>Поръчката е маркирана като платена.</p>
+    <link rel="stylesheet" href="{% static 'css/orders/stripe_payment_success.css' %}">
+    <section class="payment-result" aria-labelledby="payment-result-title">
+        {% if payment_confirmed %}
+            <div class="payment-result__icon payment-result__icon--success" aria-hidden="true">&#10003;</div>
+            <h1 id="payment-result-title">{% trans "Payment successful" %}</h1>
+            <p class="payment-result__intro">{% trans "Thank you for your order!" %}</p>
         {% else %}
-            <p>Плащането се обработва. Ако всичко е наред, поръчката ще бъде потвърдена автоматично.</p>
+            <div class="payment-result__icon payment-result__icon--pending" aria-hidden="true">&#8230;</div>
+            <h1 id="payment-result-title">{% trans "Payment is being processed" %}</h1>
+            <p class="payment-result__intro">{% trans "Your payment has not yet been confirmed. Please refresh this page later to check its status." %}</p>
         {% endif %}
 
-        <p>
-            <a href="{% url 'order_detail' pk=order.pk %}">Виж детайли</a>
-        </p>
+        <dl class="payment-result__summary">
+            <dt>{% trans "Order number" %}</dt>
+            <dd>{{ order.order_serial_number }}</dd>
+            {% if payment_confirmed and paid_amount != None %}
+                <dt>{% trans "Paid amount" %}</dt>
+                <dd class="payment-result__amount">{{ paid_amount|floatformat:2 }} {{ paid_currency }}</dd>
+            {% endif %}
+        </dl>
+
+        {% if payment_confirmed %}
+            <p class="payment-result__notice">{% trans "You will receive an order confirmation by email." %}</p>
+        {% endif %}
+
+        <div class="payment-result__actions">
+            {% if payment_confirmed and can_view_order %}
+                <a class="payment-result__button payment-result__button--secondary" href="{% url 'order_detail' pk=order.pk %}">{% trans "View order" %}</a>
+            {% endif %}
+            <a class="payment-result__button" href="{% url 'index' %}">{% trans "Continue shopping" %}</a>
+        </div>
     </section>
 {% endblock %}

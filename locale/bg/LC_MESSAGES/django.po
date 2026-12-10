@@ -964,3 +964,43 @@ msgstr "Копирайте оригиналния имейл и го изпра�
 #: templates/orders/failed_order_email_detail.html
 msgid "Mark as manually sent"
 msgstr "Отбележи като изпратен ръчно"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Payment successful"
+msgstr "Успешно плащане!"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Thank you for your order!"
+msgstr "Благодарим Ви за поръчката!"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Payment is being processed"
+msgstr "Плащането се обработва"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Your payment has not yet been confirmed. Please refresh this page later to check its status."
+msgstr "Плащането Ви все още не е потвърдено. Моля, презаредете страницата по-късно, за да проверите статуса му."
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Paid amount"
+msgstr "Платена сума"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "You will receive an order confirmation by email."
+msgstr "Ще получите потвърждение на поръчката по имейл."
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "View order"
+msgstr "Преглед на поръчката"
+
+
+#: templates/orders/stripe_payment_success.html
+msgid "Continue shopping"
+msgstr "Продължи пазаруването"

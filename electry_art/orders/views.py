@@ -1059,27 +1059,18 @@ def subtract_purchased_from_registered_cart(order):
 
 
 def subtract_purchased_from_guest_cart(request, order):
-    """Session-local deduction, once per paid order and browser session."""
-    marker = "paid_guest_cart_adjusted_orders"
-    adjusted = request.session.get(marker, [])
-    if str(order.pk) in adjusted:
+    """Reconcile through the single session-cart implementation."""
+    guest_id = request.session.get(SessionCart.GUEST_ID_KEY)
+    if not guest_id or order.guest_cart_id != guest_id or order.user_id is not None or not order.is_paid:
         return False
-    cart = SessionCart(request)
-    purchased = {}
-    for product_id, quantity in order.items.filter(product_id__isnull=False).values_list("product_id", "quantity"):
-        key = str(product_id)
-        purchased[key] = purchased.get(key, 0) + quantity
-    for product_id, quantity in purchased.items():
-        current = int(cart.cart.get(product_id, 0))
-        if current > quantity:
-            cart.update(product_id, current - quantity)
-        elif current:
-            cart.remove(product_id)
-    request.session[marker] = (adjusted + [str(order.pk)])[-100:]
-    request.session.modified = True
-    return True
+    marker = SessionCart.RECONCILED_KEY
+    if str(order.pk) in request.session.get(marker, []):
+        return False
+    SessionCart(request)
+    return str(order.pk) in request.session.get(marker, [])
 
 
+@method_decorator(never_cache, name="dispatch")
 class StripePaymentSuccessView(View):
     template_name = "orders/stripe_payment_success.html"
 
@@ -1129,69 +1120,25 @@ class StripePaymentSuccessView(View):
 
             order = get_object_or_404(Order, pk=order_id)
 
-            # access control:
-            # 1) logged user -> order must belong to that user
-            # 2) guest -> order must be guest order and session id must match
-            if is_authenticated:
-                if order.user_id != request.user.pk:
-                    log.warning(
-                        "STRIPE_SUCCESS_PAGE_FORBIDDEN_USER order_id=%s session_id=%s actor_id=%s request_id=%s",
-                        order.pk,
-                        session_id,
-                        actor.id,
-                        rid,
-                    )
-                    audit_event(
-                        "STRIPE_SUCCESS_PAGE_FORBIDDEN_USER",
-                        actor=actor,
-                        request_id=rid,
-                        order_id=order.pk,
-                        serial=order.order_serial_number,
-                        extra={"stripe_checkout_session_id": session_id},
-                    )
-                    return redirect("cart_view")
-            else:
-                if order.user_id is not None:
-                    log.warning(
-                        "STRIPE_SUCCESS_PAGE_GUEST_FORBIDDEN_NON_GUEST_ORDER order_id=%s session_id=%s request_id=%s",
-                        order.pk,
-                        session_id,
-                        rid,
-                    )
-                    audit_event(
-                        "STRIPE_SUCCESS_PAGE_GUEST_FORBIDDEN_NON_GUEST_ORDER",
-                        actor=actor,
-                        request_id=rid,
-                        order_id=order.pk,
-                        serial=order.order_serial_number,
-                        extra={"stripe_checkout_session_id": session_id},
-                    )
-                    return redirect("cart_view")
+            # Require both the stored Stripe session and the browser identity.
+            if order.stripe_checkout_session_id != session_id:
+                audit_event("STRIPE_SUCCESS_PAGE_SESSION_MISMATCH", actor=actor,
+                            request_id=rid, order_id=order.pk)
+                return redirect("cart_view")
 
-                if order.stripe_checkout_session_id != session_id:
-                    log.warning(
-                        "STRIPE_SUCCESS_PAGE_GUEST_SESSION_MISMATCH order_id=%s expected_session_id=%s actual_session_id=%s request_id=%s",
-                        order.pk,
-                        order.stripe_checkout_session_id,
-                        session_id,
-                        rid,
-                    )
-                    audit_event(
-                        "STRIPE_SUCCESS_PAGE_GUEST_SESSION_MISMATCH",
-                        actor=actor,
-                        request_id=rid,
-                        order_id=order.pk,
-                        serial=order.order_serial_number,
-                        extra={
-                            "expected_stripe_checkout_session_id": order.stripe_checkout_session_id,
-                            "actual_stripe_checkout_session_id": session_id,
-                        },
-                    )
-                    return redirect("cart_view")
+            if is_authenticated:
+                allowed = order.user_id == request.user.pk
+            else:
+                guest_id = request.session.get(SessionCart.GUEST_ID_KEY)
+                allowed = bool(guest_id and order.user_id is None
+                               and order.guest_cart_id == guest_id)
+            if not allowed:
+                audit_event("STRIPE_SUCCESS_PAGE_FORBIDDEN", actor=actor,
+                            request_id=rid, order_id=order.pk)
+                return redirect("cart_view")
 
             # Preserve items added after checkout began. Deduct once per guest session.
-            if not is_authenticated and order.user_id is None and order.is_paid:
-                subtract_purchased_from_guest_cart(request, order)
+            if not is_authenticated and order.is_paid and subtract_purchased_from_guest_cart(request, order):
 
                 log.info(
                     "GUEST_SESSION_CART_CLEARED_AFTER_STRIPE_SUCCESS order_id=%s serial=%s session_id=%s request_id=%s",
@@ -1250,8 +1197,13 @@ class StripePaymentSuccessView(View):
 
         context = {
             "order": order,
-            "stripe_session": session,
             "payment_status": getattr(session, "payment_status", None),
+            "payment_confirmed": order.is_paid,
+            "can_view_order": bool(is_authenticated and order.is_paid),
+            "paid_amount": (Decimal(order.stripe_expected_amount) / Decimal("100")
+                            if order.is_paid and order.stripe_expected_amount is not None
+                            else None),
+            "paid_currency": order.stripe_expected_currency.upper(),
         }
         return render(request, self.template_name, context)
 

@@ -1,0 +1,62 @@
+/* Stripe payment result — scoped to this page. */
+.payment-result {
+    max-width: 640px;
+    margin: 24px auto 40px;
+    padding: clamp(20px, 5vw, 44px);
+    background: #fff;
+    border: 1px solid #eadfce;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(43, 32, 23, .09);
+    text-align: center;
+    color: #2b2017;
+    overflow-wrap: anywhere;
+}
+.payment-result__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+}
+.payment-result__icon--success { background: #e7f4eb; color: #22653b; }
+.payment-result__icon--pending { background: #fff2d9; color: #79500e; }
+.payment-result h1 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; }
+.payment-result__intro, .payment-result__notice { margin-top: 14px; color: #62564a; }
+.payment-result__summary {
+    margin: 26px 0;
+    padding: 22px 16px;
+    border: 1px solid #eadfce;
+    border-radius: 12px;
+    background: #fffaf4;
+}
+.payment-result__summary dt { color: #62564a; font-size: .95rem; }
+.payment-result__summary dd { margin: 4px 0 0; font-weight: 700; }
+.payment-result__summary dd + dt { margin-top: 18px; }
+.payment-result__amount { font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.payment-result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.payment-result__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 1px solid #d5a05b;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #d5a05b, #ffcf8a);
+    color: #1b120b;
+    font-weight: 700;
+    text-decoration: none;
+}
+.payment-result__button:hover { background: #ffcf8a; }
+.payment-result__button--secondary { background: #fffaf4; }
+.payment-result__button--secondary:hover { background: #f2eee6; }
+.payment-result__button:focus-visible { outline: 3px solid #79500e; outline-offset: 3px; }
+@media (max-width: 520px) {
+    .payment-result { margin: 8px auto 24px; }
+    .payment-result__actions { flex-direction: column; }
+    .payment-result__button { width: 100%; }
+}

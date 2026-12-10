@@ -619,6 +619,10 @@ class PaidCartPreservationTests(StripeWebhookTests):
         middleware = SessionMiddleware(lambda r: None)
         middleware.process_request(request)
         request.session["cart"] = {str(product.pk): 5, str(added.pk): 1}
+        request.session["electryart_guest_cart_id"] = "guest-deduction-test"
+        self.order.guest_cart_id = "guest-deduction-test"
+        self.order.is_paid = True
+        self.order.save(update_fields=["guest_cart_id", "is_paid"])
         self.assertTrue(subtract_purchased_from_guest_cart(request, self.order))
         self.assertEqual(request.session["cart"], {str(product.pk): 3, str(added.pk): 1})
         self.assertFalse(subtract_purchased_from_guest_cart(request, self.order))
@@ -3330,3 +3334,255 @@ class OrderLanguageIssue35CTests(TestCase):
         from .views import checkout_language
         for request in (SimpleNamespace(), SimpleNamespace(LANGUAGE_CODE="de")):
             self.assertEqual(checkout_language(request), "en")
+
+@override_settings(STRIPE_WEBHOOK_SECRET="test_webhook_secret", STRIPE_SECRET_KEY="sk_test_example")
+class StripePaymentSuccessIssue36Tests(TestCase):
+    """Receipt rendering, browser ownership and read-only payment confirmation."""
+
+    def setUp(self):
+        self.owner = UserProfile.objects.create_user(username="owner36", email="owner36@example.com", password="test-password")
+        self.other = UserProfile.objects.create_user(username="other36", email="other36@example.com", password="test-password")
+        self.product = Product.objects.create(
+            name="Receipt product", name_en="Receipt product", name_bg="Тестов продукт",
+            serial_number="RECEIPT-36", product_image="test_images/product.jpg",
+            type=ProductType.objects.create(name="Receipt type"),
+            material=ProductMaterial.objects.create(name="Receipt material"),
+            color=ProductColor.objects.create(name="Receipt color"),
+            size="10x10", weight="0.250", price=Decimal("2.50"), is_available=True,
+        )
+        self.order = Order.objects.create(
+            user=self.owner, order_serial_number="ORD-RECEIPT-36", full_name="Receipt Customer",
+            address="Test address", phone="0888000000", user_email=self.owner.email,
+            payment_provider="stripe", stripe_checkout_session_id="cs_receipt_36",
+            stripe_expected_amount=500, stripe_expected_currency="eur", language="bg",
+        )
+        OrderItem.objects.create(order=self.order, product=self.product,
+                                 product_name=self.product.name, quantity=2, price=Decimal("2.50"))
+        self.client.force_login(self.owner)
+        self.retrieve = self.enterContext(patch("electry_art.orders.views.stripe.checkout.Session.retrieve"))
+        self.retrieve.return_value = SimpleNamespace(client_reference_id=str(self.order.pk), payment_status="paid")
+
+    def _url(self, name, language="en", **kwargs):
+        from django.utils import translation
+        with translation.override(language):
+            return reverse(name, kwargs=kwargs or None)
+
+    def _get(self, client=None, language="en", session_id="cs_receipt_36"):
+        return (client if client is not None else self.client).get(
+            self._url("stripe_payment_success", language), {"session_id": session_id})
+
+    def _paid(self):
+        self.order.is_paid = True
+        self.order.paid_at = timezone.now()
+        self.order.save(update_fields=["is_paid", "paid_at"])
+
+    def _guest(self, quantity=2):
+        from electry_art.cart.utils import SessionCart
+        client = Client()
+        session = client.session
+        session[SessionCart.GUEST_ID_KEY] = "guest-receipt-36"
+        session[SessionCart.SESSION_KEY] = {str(self.product.pk): quantity}
+        session.save()
+        self.order.user = None
+        self.order.guest_cart_id = "guest-receipt-36"
+        self.order.save(update_fields=["user", "guest_cart_id"])
+        return client
+
+    def _snapshot(self):
+        return (Order.objects.filter(pk=self.order.pk).values().get(),
+                list(self.order.items.order_by("pk").values()),
+                list(OrderEmailOutbox.objects.filter(order=self.order).order_by("pk").values()))
+
+    def _redirect_cart(self, response, language="en"):
+        self.assertRedirects(response, self._url("cart_view", language), fetch_redirect_response=False)
+        self.assertNotContains(response, self.order.order_serial_number, status_code=302)
+
+    def _receipt(self, response, language, registered, paid):
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "orders/stripe_payment_success.html")
+        self.assertEqual(response.context["payment_confirmed"], paid)
+        self.assertEqual(response.context["can_view_order"], registered and paid)
+        self.assertContains(response, self.order.order_serial_number)
+        self.assertContains(response, self._url("index", language))
+        detail = self._url("order_detail", language, pk=self.order.pk)
+        if paid:
+            self.assertEqual(response.context["paid_amount"], Decimal("5.00"))
+            self.assertEqual(response.context["paid_currency"], "EUR")
+            self.assertContains(response, "Успешно плащане!" if language == "bg" else "Payment successful")
+            self.assertContains(response, "5,00 EUR" if language == "bg" else "5.00 EUR")
+        else:
+            self.assertIsNone(response.context["paid_amount"])
+            self.assertContains(response, "Плащането се обработва" if language == "bg" else "Payment is being processed")
+            self.assertNotContains(response, 'class="payment-result__amount"')
+            self.assertNotContains(response, 'class="payment-result__notice"')
+        if registered and paid:
+            self.assertContains(response, f'href="{detail}"')
+        else:
+            self.assertNotContains(response, f'href="{detail}"')
+
+    def test_registered_paid_en(self):
+        self._paid()
+        self._receipt(self._get(), "en", True, True)
+
+    def test_registered_paid_bg(self):
+        self._paid()
+        self._receipt(self._get(language="bg"), "bg", True, True)
+
+    def test_guest_paid_en(self):
+        client = self._guest()
+        self._paid()
+        self._receipt(self._get(client), "en", False, True)
+
+    def test_guest_paid_bg(self):
+        client = self._guest()
+        self._paid()
+        self._receipt(self._get(client, "bg"), "bg", False, True)
+
+    def test_registered_pending_both_languages_no_mutation(self):
+        cart = Cart.objects.create(user=self.owner)
+        item = CartItem.objects.create(cart=cart, product=self.product, quantity=2)
+        before = self._snapshot()
+        for language in ("en", "bg"):
+            with self.subTest(language=language):
+                self._receipt(self._get(language=language), language, True, False)
+        self.assertEqual(self._snapshot(), before)
+        item.refresh_from_db()
+        self.assertEqual(item.quantity, 2)
+
+    def test_guest_pending_both_languages_no_deduction(self):
+        from electry_art.cart.utils import SessionCart
+        client = self._guest()
+        before = self._snapshot()
+        for language in ("en", "bg"):
+            self._receipt(self._get(client, language), language, False, False)
+        self.assertEqual(client.session[SessionCart.SESSION_KEY], {str(self.product.pk): 2})
+        self.assertNotIn(str(self.order.pk), client.session.get(SessionCart.RECONCILED_KEY, []))
+        self.assertEqual(self._snapshot(), before)
+
+    def test_database_confirmation_authoritative_even_if_stripe_reports_unpaid(self):
+        self._paid()
+        self.retrieve.return_value.payment_status = "unpaid"
+        self._receipt(self._get(), "en", True, True)
+
+    def test_missing_session_id(self):
+        self._redirect_cart(self.client.get(self._url("stripe_payment_success")))
+        self.retrieve.assert_not_called()
+
+    def test_empty_session_id(self):
+        self._redirect_cart(self._get(session_id=""))
+        self.retrieve.assert_not_called()
+
+    def test_missing_order_reference(self):
+        self.retrieve.return_value.client_reference_id = None
+        self._redirect_cart(self._get())
+
+    def test_unknown_order_reference(self):
+        self.retrieve.return_value.client_reference_id = str(self.order.pk + 100000)
+        self.assertEqual(self._get().status_code, 404)
+
+    def test_mismatched_stored_session(self):
+        self._redirect_cart(self._get(session_id="cs_wrong_36"))
+
+    def test_stripe_retrieval_error(self):
+        import stripe
+        self.retrieve.side_effect = stripe.error.APIConnectionError("Test failure")
+        self._redirect_cart(self._get())
+
+    def test_anonymous_cannot_view_registered_receipt(self):
+        self._paid()
+        self._redirect_cart(self._get(Client()))
+
+    def test_other_user_cannot_view_registered_receipt_or_details(self):
+        self._paid()
+        client = Client()
+        client.force_login(self.other)
+        self._redirect_cart(self._get(client))
+        self.assertEqual(client.get(self._url("order_detail", pk=self.order.pk)).status_code, 404)
+
+    def test_guest_receipt_rejects_other_browser(self):
+        self._guest()
+        self._paid()
+        self._redirect_cart(self._get(Client()))
+
+    def test_guest_receipt_rejects_different_guest_id(self):
+        from electry_art.cart.utils import SessionCart
+        self._guest()
+        self._paid()
+        client = Client()
+        session = client.session
+        session[SessionCart.GUEST_ID_KEY] = "different-guest-36"
+        session[SessionCart.SESSION_KEY] = {str(self.product.pk): 5}
+        session.save()
+        self._redirect_cart(self._get(client))
+        self.assertEqual(client.session[SessionCart.SESSION_KEY], {str(self.product.pk): 5})
+
+    def test_authenticated_user_cannot_view_guest_receipt(self):
+        self._guest()
+        self._paid()
+        self._redirect_cart(self._get())
+
+    def test_guest_refresh_preserves_new_quantities(self):
+        from electry_art.cart.utils import SessionCart
+        client = self._guest(quantity=5)
+        self._paid()
+        before = self._snapshot()
+        self._receipt(self._get(client), "en", False, True)
+        session = client.session
+        self.assertEqual(session[SessionCart.SESSION_KEY], {str(self.product.pk): 3})
+        self.assertIn(str(self.order.pk), session[SessionCart.RECONCILED_KEY])
+        session[SessionCart.SESSION_KEY] = {str(self.product.pk): 7}
+        session.save()
+        for language in ("bg", "en"):
+            self._receipt(self._get(client, language), language, False, True)
+            self.assertEqual(client.session[SessionCart.SESSION_KEY], {str(self.product.pk): 7})
+            self.assertEqual(client.session[SessionCart.RECONCILED_KEY].count(str(self.order.pk)), 1)
+        self.assertEqual(self._snapshot(), before)
+
+    def test_registered_refresh_preserves_cart_and_order(self):
+        self._paid()
+        cart = Cart.objects.create(user=self.owner)
+        item = CartItem.objects.create(cart=cart, product=self.product, quantity=3)
+        enqueue_order_confirmation(self.order)
+        before = self._snapshot()
+        for language in ("en", "bg"):
+            self._receipt(self._get(language=language), language, True, True)
+        item.refresh_from_db()
+        self.assertEqual(item.quantity, 3)
+        self.assertEqual(self._snapshot(), before)
+
+    def test_delayed_webhook_then_refresh_and_duplicate_event(self):
+        cart = Cart.objects.create(user=self.owner)
+        item = CartItem.objects.create(cart=cart, product=self.product, quantity=5)
+        self._receipt(self._get(), "en", True, False)
+        event = {"id": "evt_receipt_36", "type": "checkout.session.completed", "data": {"object": {
+            "id": self.order.stripe_checkout_session_id, "payment_intent": "pi_receipt_36",
+            "payment_status": "paid", "amount_total": 500, "currency": "eur", "mode": "payment",
+            "livemode": False, "client_reference_id": str(self.order.pk),
+            "metadata": {"order_id": str(self.order.pk), "order_serial_number": self.order.order_serial_number},
+        }}}
+        with patch("electry_art.orders.views.stripe.Webhook.construct_event", return_value=event):
+            def webhook():
+                return self.client.post(reverse("stripe_webhook"), data=b"{}", content_type="application/json", HTTP_STRIPE_SIGNATURE="test_signature")
+            self.assertEqual(webhook().status_code, 200)
+            self.order.refresh_from_db()
+            self.assertTrue(self.order.is_paid)
+            self.assertIsNotNone(self.order.paid_at)
+            self.assertEqual(self.order.stripe_payment_intent_id, "pi_receipt_36")
+            task = OrderEmailOutbox.objects.get(order=self.order)
+            self.assertEqual(task.status, OrderEmailStatus.PENDING)
+            self.assertEqual(task.attempts, 0)
+            self.assertIn("Потвърждение на поръчка", task.subject)
+            before = self._snapshot()
+            self._receipt(self._get(language="bg"), "bg", True, True)
+            self.assertEqual(webhook().status_code, 200)
+            self._receipt(self._get(), "en", True, True)
+        self.assertEqual(self._snapshot(), before)
+        item.refresh_from_db()
+        self.assertEqual(item.quantity, 3)
+
+    def test_receipt_not_cacheable(self):
+        self._paid()
+        response = self._get()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response.headers["Cache-Control"])
+        self.assertIn("private", response.headers["Cache-Control"])
