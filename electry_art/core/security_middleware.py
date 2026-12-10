@@ -23,7 +23,6 @@ class SecurityEventsMiddleware:
     def __call__(self, request):
         rid = getattr(request, "request_id", None)
         ip = request.META.get("REMOTE_ADDR")
-        user_id = getattr(getattr(request, "user", None), "pk", None)
 
         # suspicious path detection
         path_lower = (request.path or "").lower()
@@ -39,6 +38,7 @@ class SecurityEventsMiddleware:
 
         # permission denied
         if response.status_code == 403:
+            user_id = getattr(getattr(request, "user", None), "pk", None)
             sec.warning(
                 "PERMISSION_DENIED path=%s method=%s user_id=%s ip=%s request_id=%s",
                 request.path,

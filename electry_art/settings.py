@@ -62,9 +62,8 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'electry_art.core.session_lock_middleware.SessionRequestLockMiddleware',
     'electry_art.core.middleware.RequestIdMiddleware',
-    'electry_art.core.middleware.ErrorBoundaryMiddleware',
+    'electry_art.core.session_lock_middleware.SessionRequestLockMiddleware',
 
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -247,13 +246,16 @@ LOGGING: dict[str, Any] = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
+        "request_error": {"()": "electry_art.core.logging_filters.RequestErrorFormatter"},
         "simple": {"format": "{levelname} {name}: {message}", "style": "{"},
         "verbose": {"format": "{asctime} {levelname} {name} [{module}:{lineno}] {message}", "style": "{"},
     },
     "handlers": {
+        "request_error_console": {"class": "logging.StreamHandler", "level": "ERROR", "formatter": "request_error"},
         "console": {"class": "logging.StreamHandler", "level": "DEBUG", "formatter": "simple"},
     },
     "loggers": {
+        "django.request": {"handlers": ["request_error_console"], "level": "ERROR", "propagate": False},
         "django.utils.autoreload": {"handlers": ["console"], "level": "WARNING", "propagate": False},
         "django": {"handlers": ["console"], "level": "WARNING", "propagate": True},
         "django.server": {"handlers": ["console"], "level": "WARNING", "propagate": False},
@@ -282,7 +284,7 @@ if USE_FILE_LOGS:
         "errors_file": {
             "class": "logging.FileHandler" if DEBUG else "logging.handlers.TimedRotatingFileHandler",
             "level": "ERROR",
-            "formatter": "verbose",
+            "formatter": "request_error",
             "filename": str(LOGS_DIR / "errors.log"),
             **({} if DEBUG else {"when": "midnight", "backupCount": 30}),
             "encoding": "utf-8",
