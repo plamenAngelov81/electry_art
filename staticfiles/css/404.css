@@ -1,0 +1,98 @@
+/* Error page */
+.error-404 {
+    box-sizing: border-box;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: clamp(24px, 5vw, 56px);
+    text-align: center;
+    background: var(--dropdown-bg);
+    color: var(--dropdown-text);
+    border: 1px solid var(--dropdown-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.error-404-code {
+    font-size: clamp(72px, 12vw, 128px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 4px;
+    color: var(--nav-bg-top);
+    margin-bottom: 20px;
+}
+
+.error-404 h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: var(--nav-bg-top);
+}
+
+.error-404 p {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Navigation actions */
+.error-404-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.error-404 .error-404-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.error-404 .error-404-primary {
+    background: linear-gradient(90deg, var(--accent), #ffcf8a);
+    color: #1b120b;
+    box-shadow: 0 10px 18px rgba(213, 160, 91, 0.28);
+}
+
+.error-404 .error-404-primary:hover {
+    background: linear-gradient(90deg, #ffcf8a, var(--accent));
+}
+
+.error-404 .error-404-secondary {
+    background: var(--nav-bg-top);
+    color: var(--nav-text);
+    border-color: var(--nav-bg-top);
+}
+
+.error-404 .error-404-secondary:hover {
+    background: #3a2c20;
+}
+
+.error-404 .error-404-btn:focus-visible {
+    outline: 2px solid var(--nav-bg-top);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 3px var(--focus);
+}
+
+@media (max-width: 480px) {
+    .error-404 {
+        margin: 16px auto;
+    }
+
+    .error-404-actions {
+        flex-direction: column;
+    }
+
+    .error-404 .error-404-btn {
+        width: 100%;
+    }
+}

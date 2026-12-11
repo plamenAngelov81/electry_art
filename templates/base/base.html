@@ -80,7 +80,7 @@
                         <input name="next" type="hidden" value="{{ request.get_full_path }}">
                         {% get_current_language as CURRENT_LANGUAGE %}
                         {% get_available_languages as AVAILABLE_LANGUAGES %}
-                        <select name="language" onchange="this.form.submit()">
+                        <select name="language" aria-label="{% trans 'Language' %}" onchange="this.form.submit()">
                             {% for code, name in AVAILABLE_LANGUAGES %}
                                 <option value="{{ code }}" {% if code == CURRENT_LANGUAGE %}selected{% endif %}>
                                     {{ name }}
@@ -126,7 +126,7 @@
 
         <form class="search-form" method="get" action="{% url 'search' %}">
             <input type="text" name="q" placeholder="{% trans 'Search products...' %}" required>
-            <button type="submit">🔍</button>
+            <button type="submit" aria-label="{% trans 'Search products' %}">🔍</button>
         </form>
     </nav>
 </header>
@@ -151,7 +151,7 @@
             <h3>{% trans "Get in touch" %}</h3>
             <p>{% trans "Phone" %}: +359 88 123 4567</p>
             <p>{% trans "Email" %}: info@mysite.bg</p>
-            <p>{% trans "City" %}: Габрово, България</p>
+            <p>{% trans "City" %}: {% trans "Gabrovo, Bulgaria" %}</p>
 
             <div class="pre-footer-inquiry">
                 <a href="{% url 'site-support-index' %}" class="support-btn">

@@ -128,6 +128,11 @@ nav ul li button:focus,
   cursor: pointer;
 }
 
+.lang-form select option {
+  background-color: var(--dropdown-bg);
+  color: var(--dropdown-text);
+}
+
 /* =========================================================
    CART BADGE
    ========================================================= */

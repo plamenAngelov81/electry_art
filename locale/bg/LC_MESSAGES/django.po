@@ -1004,3 +1004,70 @@ msgstr "Преглед на поръчката"
 #: templates/orders/stripe_payment_success.html
 msgid "Continue shopping"
 msgstr "Продължи пазаруването"
+
+#: templates/base/base.html
+msgid "My Orders"
+msgstr "Моите поръчки"
+
+#: templates/base/base.html
+msgid "Edit Profile"
+msgstr "Редактиране на профила"
+
+#: templates/base/base.html
+msgid "Change Password"
+msgstr "Смяна на паролата"
+
+#: templates/base/base.html
+msgid "SuperUser Panel"
+msgstr "Административен панел"
+
+#: templates/base/base.html
+msgid "TikTok"
+msgstr "TikTok"
+
+#: templates/base/base.html
+msgid "Language"
+msgstr "Език"
+
+#: templates/base/base.html
+msgid "Search products"
+msgstr "Търсене на продукти"
+
+#: templates/base/base.html
+msgid "Gabrovo, Bulgaria"
+msgstr "Габрово, България"
+
+#: templates/includes/breadcrumb.html:4
+msgid "Breadcrumb"
+msgstr "Навигационна пътека"
+
+msgid "Products"
+msgstr "Продукти"
+
+#: templates/site_cookies/cookie_notice.html:5
+msgid "Cookie notice"
+msgstr "Известие за бисквитки"
+
+#: templates/site_cookies/cookie_notice.html:8
+msgid "ElectryArt uses only necessary cookies for the proper operation of the website. More information can be found in our"
+msgstr "ElectryArt използва само необходимите бисквитки за правилното функциониране на уебсайта. Повече информация можете да намерите в нашата"
+
+#: templates/site_cookies/cookie_notice.html:18
+msgid "I understand"
+msgstr "Разбирам"
+
+#: templates/404.html:5
+msgid "Page not found"
+msgstr "Страницата не е намерена"
+
+#: templates/404.html:7
+msgid "The page you’re looking for doesn’t exist or has been moved."
+msgstr "Страницата, която търсите, не съществува или е преместена."
+
+#: templates/404.html:11
+msgid "Back to home"
+msgstr "Към началната страница"
+
+#: templates/404.html:14
+msgid "Browse products"
+msgstr "Разгледайте продуктите"
