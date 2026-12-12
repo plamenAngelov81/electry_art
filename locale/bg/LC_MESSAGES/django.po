@@ -1071,3 +1071,73 @@ msgstr "Към началната страница"
 #: templates/404.html:14
 msgid "Browse products"
 msgstr "Разгледайте продуктите"
+
+
+#: templates/cart/cart.html:9
+msgid "My Shopping Cart"
+msgstr "Моята количка"
+
+#: templates/cart/cart.html:26 electry_art/cart/views.py:5 electry_art/cart/views.py:62 electry_art/cart/views.py:105 electry_art/cart/views.py:108 electry_art/cart/views.py:178
+msgid "Product"
+msgstr "Продукт"
+
+#: templates/cart/cart.html:27
+msgid "Qty"
+msgstr "Количество"
+
+#: templates/cart/cart.html:28
+msgid "Price"
+msgstr "Цена"
+
+#: templates/cart/cart.html:29 templates/cart/cart.html:87
+msgid "Total"
+msgstr "Общо"
+
+#: templates/cart/cart.html:30
+msgid "Actions"
+msgstr "Действия"
+
+#: templates/cart/cart.html:62 electry_art/cart/views.py:152
+msgid "Update"
+msgstr "Обнови"
+
+#: templates/cart/cart.html:71
+msgid "Not included"
+msgstr "Не е включен"
+
+#: templates/cart/cart.html:76
+msgid "Remove item"
+msgstr "Премахни продукта"
+
+#: templates/cart/cart.html:97 templates/cart/cart.html:99
+msgid "Place Order"
+msgstr "Направи поръчка"
+
+#: templates/cart/cart.html:106
+msgid "Your cart is empty."
+msgstr "Вашата количка е празна."
+
+#: templates/cart/cart.html:107
+msgid "Start Shopping"
+msgstr "Започни пазаруването"
+
+#: templates/cart/cart.html:48
+msgid "Currently unavailable — please remove this item before checkout."
+msgstr "В момента продуктът не е наличен. Моля, премахнете го преди поръчка."
+
+#: templates/cart/cart.html:95
+msgid "Remove unavailable products before placing an order. You may contact us about a custom request."
+msgstr "Премахнете неналичните продукти, преди да направите поръчка. Можете да се свържете с нас за индивидуална заявка."
+
+#: electry_art/cart/views.py:28 electry_art/cart/views.py:77
+msgid "A deleted product was removed from your cart."
+msgstr "Изтрит продукт беше премахнат от вашата количка."
+
+#: electry_art/cart/views.py:171 electry_art/cart/views.py:181
+msgid "This product cannot be updated while unavailable."
+msgstr "Количеството на този продукт не може да бъде променено, докато не е наличен."
+
+#: electry_art/cart/views.py:108
+#, python-format
+msgid "Product '%(product_name)s' is currently not available."
+msgstr "Продуктът „%(product_name)s“ в момента не е наличен."

@@ -25,7 +25,7 @@ class UnifiedCartView(View):
                     # A physically deleted product leaves a nullable cart reference.
                     # Only remove the broken cart row, never an unavailable product.
                     ci.delete()
-                    messages.warning(request, "A deleted product was removed from your cart.")
+                    messages.warning(request, gettext("A deleted product was removed from your cart."))
                     continue
                 available = ci.product.is_available
                 if not available:
@@ -74,7 +74,7 @@ class UnifiedCartView(View):
             product = products.get(pid_int)
             if not product:
                 session_cart.remove(pid)
-                messages.warning(request, "A deleted product was removed from your cart.")
+                messages.warning(request, gettext("A deleted product was removed from your cart."))
                 continue
 
             available = product.is_available
@@ -105,7 +105,7 @@ class AddToCartView(View):
         product = get_object_or_404(Product, pk=pk)
 
         if not product.is_available:
-            messages.error(request, f"Product '{product.name}' is currently not available.")
+            messages.error(request, gettext("Product '%(product_name)s' is currently not available.") % {"product_name": product.name})
             return redirect(request.META.get("HTTP_REFERER", "product list"))
 
         if request.user.is_authenticated:
@@ -168,7 +168,7 @@ class UpdateCartItemView(View):
             product = item.product
 
             if not product or not product.is_available:
-                messages.error(request, "This product cannot be updated while unavailable.")
+                messages.error(request, gettext("This product cannot be updated while unavailable."))
                 return redirect("cart_view")
 
             item.quantity = quantity
@@ -178,7 +178,7 @@ class UpdateCartItemView(View):
             product = get_object_or_404(Product, pk=pk)
 
             if not product.is_available:
-                messages.error(request, "This product cannot be updated while unavailable.")
+                messages.error(request, gettext("This product cannot be updated while unavailable."))
                 return redirect("cart_view")
 
             SessionCart(request).update(pk, quantity)
