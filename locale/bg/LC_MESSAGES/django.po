@@ -877,7 +877,7 @@ msgstr "Създай категория"
 msgid "Quantity must be a positive whole number within the supported range."
 msgstr "Количеството трябва да бъде положително цяло число в допустимия диапазон."
 
-#: templates/user_profile/superuser_panel.html templates/orders/failed_order_emails.html
+#: templates/user_profile/superuser_panel.html templates/orders/failed_order_emails.html:6
 msgid "Failed order confirmation emails"
 msgstr "Неуспешно изпратени потвърждения на поръчки"
 
@@ -885,83 +885,83 @@ msgstr "Неуспешно изпратени потвърждения на по
 msgid "Manual sending required."
 msgstr "Необходимо е ръчно изпращане."
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:7
 msgid "Only emails requiring manual sending are listed here."
 msgstr "Тук се показват само имейлите, които трябва да бъдат изпратени ръчно."
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:8
 msgid "Back to admin panel"
 msgstr "Назад към административния панел"
 
-#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_emails.html:13 templates/orders/failed_order_email_detail.html:11
 msgid "Attempts"
 msgstr "Опити"
 
-#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_emails.html:14 templates/orders/failed_order_email_detail.html:12
 msgid "Last error"
 msgstr "Последна грешка"
 
-#: templates/orders/failed_order_emails.html templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_emails.html:15 templates/orders/failed_order_email_detail.html:13
 msgid "Last attempt"
 msgstr "Последен опит"
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:17
 msgid "View email"
 msgstr "Преглед на имейла"
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:20
 msgid "No failed emails require attention."
 msgstr "Няма неуспешно изпратени имейли, изискващи внимание."
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:23
 msgid "Pagination"
 msgstr "Странициране"
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:24
 msgid "Previous"
 msgstr "Предишна"
 
-#: templates/orders/failed_order_emails.html
+#: templates/orders/failed_order_emails.html:26
 msgid "Next"
 msgstr "Следваща"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:6
 msgid "Order confirmation email"
 msgstr "Имейл за потвърждение на поръчка"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:7
 msgid "Back to failed emails"
 msgstr "Назад към неуспешно изпратените имейли"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:9
 msgid "Order number"
 msgstr "Номер на поръчката"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:10
 msgid "Automatic status"
 msgstr "Статус на автоматичното изпращане"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:16
 msgid "Recipient"
 msgstr "Получател"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:18
 msgid "Subject"
 msgstr "Заглавие"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:20
 msgid "Original message"
 msgstr "Оригинално съобщение"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:25
 msgid "Manually sent"
 msgstr "Изпратен ръчно"
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:31
 msgid "Copy the original email and send it using your email client. Confirm only after sending. This button does not send an email."
 msgstr "Копирайте оригиналния имейл и го изпратете чрез вашата електронна поща. Потвърдете само след изпращането. Този бутон не изпраща имейл."
 
-#: templates/orders/failed_order_email_detail.html
+#: templates/orders/failed_order_email_detail.html:32
 msgid "Mark as manually sent"
 msgstr "Отбележи като изпратен ръчно"
 
@@ -1401,7 +1401,7 @@ msgstr "Платена"
 msgid "Payment must be confirmed before accepting or shipping this order."
 msgstr "Плащането трябва да бъде потвърдено, преди поръчката да бъде приета или изпратена."
 
-#: templates/orders/order_detail.html:47
+#: templates/orders/order_detail.html:47 electry_art/orders/models.py:270
 msgid "Pending"
 msgstr "В изчакване"
 
@@ -1421,7 +1421,7 @@ msgstr "Оставащо количество"
 msgid "Save Changes"
 msgstr "Запази промените"
 
-#: templates/orders/history.html:41
+#: templates/orders/history.html:41 electry_art/orders/models.py:273
 msgid "Sent"
 msgstr "Изпратена"
 
@@ -1468,3 +1468,16 @@ msgstr "Да"
 #: templates/orders/history.html:60
 msgid "You haven’t placed any orders yet."
 msgstr "Все още нямате направени поръчки."
+
+
+#: electry_art/orders/models.py:274
+msgid "Failed"
+msgstr "Неуспешно изпращане"
+
+#: electry_art/orders/models.py:271
+msgid "Processing"
+msgstr "В обработка"
+
+#: electry_art/orders/models.py:272
+msgid "Retry scheduled"
+msgstr "Планиран повторен опит"

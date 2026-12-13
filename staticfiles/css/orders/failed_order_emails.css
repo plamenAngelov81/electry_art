@@ -5,16 +5,16 @@
     padding: 32px;
     box-sizing: border-box;
     background: #fff;
-    border: 1px solid #eee3d6;
+    border: 1px solid #eadfce;
     border-radius: 16px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
-    color: #1a140b;
+    color: #2b2017;
     overflow-wrap: anywhere;
 }
 
 .email-panel h2 {
     font-size: 2rem;
-    color: #7a5a13;
+    color: #2b2017;
     margin-bottom: 16px;
 }
 
@@ -30,7 +30,7 @@
 .email-panel .email-link {
     display: inline-block;
     margin: 12px 0;
-    color: #7a5a13;
+    color: #2b2017;
     text-decoration: underline;
 }
 
@@ -42,7 +42,7 @@
     gap: 16px;
     padding: 16px;
     margin-top: 16px;
-    border: 1px solid #eee3d6;
+    border: 1px solid #eadfce;
     border-radius: 12px;
 }
 
@@ -50,10 +50,10 @@
     display: inline-block;
     box-sizing: border-box;
     padding: 12px 16px;
-    border: 1px solid #e0b934;
+    border: 1px solid #d5a05b;
     border-radius: 12px;
-    background: #ffd84a;
-    color: #1a140b;
+    background: #d5a05b;
+    color: #2b2017;
     font: inherit;
     font-weight: 700;
     text-decoration: none;
@@ -61,11 +61,11 @@
 }
 
 .email-panel .email-button:hover {
-    background: #f1c93f;
+    background: #ffcf8a;
 }
 
 .email-panel a:focus-visible, .email-panel button:focus-visible, .email-panel textarea:focus-visible {
-    outline: 2px solid #7a5a13;
+    outline: 2px solid #2b2017;
     outline-offset: 3px;
 }
 
@@ -100,10 +100,10 @@
     width: 100%;
     box-sizing: border-box;
     padding: 12px;
-    border: 1px solid #d8cbb8;
+    border: 1px solid #eadfce;
     border-radius: 8px;
-    background: #faf8f4;
-    color: #1a140b;
+    background: #fffaf4;
+    color: #2b2017;
     font: inherit;
     resize: vertical;
 }
@@ -115,8 +115,8 @@
 }
 
 .email-panel .email-confirm {
-    background: #fff8e2;
-    border: 1px solid #e0b934;
+    background: #fffaf4;
+    border: 1px solid #d5a05b;
 }
 
 .email-panel .email-success {

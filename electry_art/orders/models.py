@@ -267,11 +267,11 @@ class OrderItem(models.Model):
 
 
 class OrderEmailStatus(models.TextChoices):
-    PENDING = "pending", "Pending"
-    PROCESSING = "processing", "Processing"
-    RETRY = "retry", "Retry scheduled"
-    SENT = "sent", "Sent"
-    FAILED = "failed", "Failed"
+    PENDING = "pending", gettext_lazy("Pending")
+    PROCESSING = "processing", gettext_lazy("Processing")
+    RETRY = "retry", gettext_lazy("Retry scheduled")
+    SENT = "sent", gettext_lazy("Sent")
+    FAILED = "failed", gettext_lazy("Failed")
 
 
 class OrderEmailOutbox(models.Model):
