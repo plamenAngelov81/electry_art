@@ -8,6 +8,10 @@
 
 .checkout__header {
     margin-bottom: 2rem;
+    background: transparent;
+    color: #2b2017;
+    box-shadow: none;
+    border: 0;
 }
 
 .checkout__title {
@@ -25,14 +29,14 @@
 /* Grid: form + cart */
 .checkout__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
 }
 
 /* Card */
 .checkout__card {
     background: #fff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #eadfce;
     border-radius: 6px;
     padding: 1.5rem;
 }
@@ -55,10 +59,12 @@
 }
 
 .form input,
-.form textarea {
+.form textarea,
+.form select {
+    box-sizing: border-box;
     width: 100%;
     padding: 0.6rem 0.7rem;
-    border: 1px solid #ccc;
+    border: 1px solid #eadfce;
     border-radius: 4px;
     font-size: 0.95rem;
 }
@@ -105,12 +111,12 @@
 }
 
 .btn--primary {
-    background: #111;
-    color: #fff;
+    background: #d5a05b;
+    color: #2b2017;
 }
 
 .btn--primary:hover {
-    background: #4747bd;
+    background: #ffcf8a;
 }
 
 /* ===== Cart summary ===== */
@@ -125,7 +131,7 @@
     display: flex;
     justify-content: space-between;
     padding: 0.75rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eadfce;
 }
 
 .cart-summary__name {
@@ -142,7 +148,7 @@
     justify-content: space-between;
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 2px solid #111;
+    border-top: 2px solid #d5a05b;
     font-size: 1.05rem;
 }
 
@@ -153,14 +159,14 @@
     margin-bottom: 12px;
     padding: 10px 16px;
     border-radius: 999px;
-    border: 1px solid var(--brand);
-    background: var(--card);
-    color: var(--brand-ink);
+    border: 1px solid  #d5a05b;
+    background: #fffaf4;
+    color: #2b2017;
     font-weight: 600;
 }
 
 .btn--secondary:hover {
-    background: color-mix(in oklab, var(--brand), transparent 80%);
+    background: color-mix(in oklab,  #d5a05b, transparent 80%);
 }
 
 /* Misc */
@@ -176,3 +182,7 @@
         grid-template-columns: 1fr;
     }
 }
+
+.checkout .form select { background: #fffaf4; color: #2b2017; }
+.checkout .btn:focus-visible, .checkout .form :is(input, textarea, select):focus-visible { outline: 2px solid #79500e; outline-offset: 2px; }
+.checkout .cart-summary__left { min-width: 0; overflow-wrap: anywhere; }

@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from datetime import timedelta, date
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
@@ -105,7 +106,7 @@ def existing_checkout_response(token, fingerprint):
         return None
     if existing.checkout_cart_fingerprint != fingerprint:
         raise ValidationError(
-            "The cart or delivery address has changed. Please start checkout again."
+            gettext("The cart or delivery address has changed. Please start checkout again.")
         )
     if existing.stripe_checkout_url and not existing.is_paid:
         return redirect(existing.stripe_checkout_url, permanent=False)
@@ -119,9 +120,9 @@ def existing_checkout_response(token, fingerprint):
     if existing.checkout_processing_claim:
         age = (timezone.now() - existing.checkout_processing_started_at) if existing.checkout_processing_started_at else timedelta.max
         if age < timedelta(minutes=5):
-            return HttpResponse("Your payment is being prepared. Please try again shortly.", status=409)
+            return HttpResponse(gettext("Your payment is being prepared. Please try again shortly."), status=409)
         if age > timedelta(minutes=20):
-            return HttpResponse("A previous payment attempt could not be completed. Please contact support.", status=409)
+            return HttpResponse(gettext("A previous payment attempt could not be completed. Please contact support."), status=409)
     return existing
 
 
@@ -279,7 +280,7 @@ class CheckoutView(LoginRequiredMixin, View):
                         request_id=rid,
                         extra={"details": missing_products},
                     )
-                    raise ValidationError("Some products are no longer available.")
+                    raise ValidationError(gettext("Some products are no longer available."))
 
                 if unavailable_products:
                     log.info(
@@ -292,7 +293,7 @@ class CheckoutView(LoginRequiredMixin, View):
                         request_id=rid,
                         extra={"details": unavailable_products},
                     )
-                    raise ValidationError("One or more products are no longer offered.")
+                    raise ValidationError(gettext("One or more products are no longer offered."))
 
                 selected_address = form.cleaned_data["delivery_address"]
 
@@ -396,7 +397,7 @@ class CheckoutView(LoginRequiredMixin, View):
             with transaction.atomic():
                 saved = Order.objects.select_for_update().get(pk=order.pk)
                 if saved.checkout_processing_claim != claim:
-                    raise ValidationError("The payment attempt has been superseded. Please try again.")
+                    raise ValidationError(gettext("The payment attempt has been superseded. Please try again."))
                 saved.stripe_checkout_url = session.url
                 saved.stripe_checkout_session_id = session.id
                 saved.checkout_processing_claim = ""
@@ -432,7 +433,7 @@ class CheckoutView(LoginRequiredMixin, View):
                 request_id=rid,
                 extra={"error": str(exc)},
             )
-            form.add_error(None, f"Stripe error: {exc}")
+            form.add_error(None, gettext("There was a problem connecting to the payment provider. Please try again."))
 
             return render(request, "orders/checkout.html", {
                 "form": form,
@@ -629,7 +630,7 @@ class GuestCheckoutView(View):
                         request_id=rid,
                         extra={"details": missing_products},
                     )
-                    raise ValidationError("Some products are no longer available.")
+                    raise ValidationError(gettext("Some products are no longer available."))
 
                 if unavailable_products:
                     log.info(
@@ -643,7 +644,7 @@ class GuestCheckoutView(View):
                         request_id=rid,
                         extra={"details": unavailable_products},
                     )
-                    raise ValidationError("One or more products are no longer offered.")
+                    raise ValidationError(gettext("One or more products are no longer offered."))
 
                 if previous is None:
                     order = Order.objects.create(
@@ -763,7 +764,7 @@ class GuestCheckoutView(View):
             with transaction.atomic():
                 saved = Order.objects.select_for_update().get(pk=order.pk)
                 if saved.checkout_processing_claim != claim:
-                    raise ValidationError("The payment attempt has been superseded. Please try again.")
+                    raise ValidationError(gettext("The payment attempt has been superseded. Please try again."))
                 saved.stripe_checkout_url = session.url
                 saved.stripe_checkout_session_id = session.id
                 saved.checkout_processing_claim = ""
@@ -799,7 +800,7 @@ class GuestCheckoutView(View):
                 request_id=rid,
                 extra={"error": str(exc)},
             )
-            form.add_error(None, "There was a problem connecting to the payment provider. Please try again.")
+            form.add_error(None, gettext("There was a problem connecting to the payment provider. Please try again."))
             return render(request, "orders/guest_checkout.html", {
                 "form": form,
                 "cart_items": ctx["cart_items"],

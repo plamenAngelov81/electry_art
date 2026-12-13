@@ -1,5 +1,5 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/orders/order_checkout.css' %}">
@@ -7,9 +7,9 @@
     <section class="checkout">
 
         <header class="checkout__header">
-            <h2 class="checkout__title">Checkout</h2>
+            <h2 class="checkout__title">{% trans "Checkout" %}</h2>
             <p class="checkout__subtitle">
-                You are ordering as <strong>{{ request.user.email }}</strong>
+                {% blocktrans with email=request.user.email %}You are ordering as <strong>{{ email }}</strong>{% endblocktrans %}
             </p>
         </header>
 
@@ -23,14 +23,14 @@
 
             <!-- LEFT: FORM -->
             <div class="checkout__card">
-                <h3 class="checkout__card-title">Delivery address</h3>
+                <h3 class="checkout__card-title">{% trans "Delivery address" %}</h3>
 
                 <form method="post" class="form">
                     {% csrf_token %}
 
                     <div class="form__row">
                         <label for="{{ form.delivery_address.id_for_label }}" class="form__label">
-                            Select delivery address
+                            {% trans "Select delivery address" %}
                         </label>
 
                         {{ form.delivery_address }}
@@ -42,23 +42,23 @@
                         {% endif %}
 
                         <p class="form__hint">
-                            The selected address will be used for this order.
+                            {% trans "The selected address will be used for this order." %}
                         </p>
                     </div>
 
                     <a href="{% url 'address_add' %}" class="btn btn--secondary">
-                        + Add new address
+                        + {% trans "Add new address" %}
                     </a>
 
                     <button type="submit" class="btn btn--primary">
-                        Place order
+                        {% trans "Place Order" %}
                     </button>
                 </form>
             </div>
 
             <!-- RIGHT: CART SUMMARY -->
             <aside class="checkout__card">
-                <h3 class="checkout__card-title">Your cart</h3>
+                <h3 class="checkout__card-title">{% trans "Your cart" %}</h3>
 
                 {% if cart and cart.items.exists %}
                     <ul class="cart-summary">
@@ -74,7 +74,7 @@
                                     </div>
 
                                     <div class="cart-summary__meta">
-                                        Qty: {{ item.quantity }}
+                                        {% trans "Qty" %}: {{ item.quantity }}
                                     </div>
                                 </div>
 
@@ -86,12 +86,12 @@
                     </ul>
 
                     <div class="cart-summary__total">
-                        <span>Total</span>
+                        <span>{% trans "Total" %}</span>
                         <strong>{{ cart.total_price|floatformat:2 }} EUR</strong>
                     </div>
 
                 {% else %}
-                    <p class="muted">Your cart is empty.</p>
+                    <p class="muted">{% trans "Your cart is empty." %}</p>
                 {% endif %}
             </aside>
 

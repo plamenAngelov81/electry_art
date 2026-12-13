@@ -1141,3 +1141,82 @@ msgstr "Количеството на този продукт не може да
 #, python-format
 msgid "Product '%(product_name)s' is currently not available."
 msgstr "Продуктът „%(product_name)s“ в момента не е наличен."
+
+
+msgid "The selected address will be used for this order."
+msgstr "Избраният адрес ще бъде използван за тази поръчка."
+
+msgid "Select delivery address"
+msgstr "Изберете адрес за доставка"
+
+msgid "Delivery address"
+msgstr "Адрес за доставка"
+
+msgid "Add new address"
+msgstr "Добави нов адрес"
+
+msgid "Your cart"
+msgstr "Вашата количка"
+
+msgid "Checkout"
+msgstr "Оформяне на поръчка"
+
+msgid "You are ordering as <strong>%(email)s</strong>"
+msgstr "Правите поръчка като <strong>%(email)s</strong>"
+
+msgid "No account needed. Enter your details and place the order."
+msgstr "Не е необходим акаунт. Въведете данните си и направете поръчката."
+
+msgid "Delivery details"
+msgstr "Данни за доставка"
+
+msgid "Guest Checkout"
+msgstr "Поръчка като гост"
+
+msgid "Full name"
+msgstr "Име и фамилия"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "The payment was cancelled and the order has not been paid."
+msgstr "Плащането е отменено и поръчката не е платена."
+
+msgid "You can return later and complete the payment."
+msgstr "Можете да се върнете по-късно и да завършите плащането."
+
+msgid "Payment Cancelled"
+msgstr "Плащането е отменено"
+
+msgid "Back to Cart"
+msgstr "Обратно към количката"
+
+msgid "Invalid phone number format"
+msgstr "Невалиден формат на телефонния номер"
+
+msgid "Delivery Address"
+msgstr "Адрес за доставка"
+
+msgid "Enter your delivery address"
+msgstr "Въведете адреса си за доставка"
+
+msgid "The cart or delivery address has changed. Please start checkout again."
+msgstr "Количката или адресът за доставка са променени. Моля, започнете оформянето на поръчката отново."
+
+msgid "Your payment is being prepared. Please try again shortly."
+msgstr "Плащането Ви се подготвя. Моля, опитайте отново след малко."
+
+msgid "A previous payment attempt could not be completed. Please contact support."
+msgstr "Предишният опит за плащане не можа да бъде завършен. Моля, свържете се с нас."
+
+msgid "Some products are no longer available."
+msgstr "Някои продукти вече не са налични."
+
+msgid "One or more products are no longer offered."
+msgstr "Един или повече продукти вече не се предлагат."
+
+msgid "The payment attempt has been superseded. Please try again."
+msgstr "Опитът за плащане е заменен от друг. Моля, опитайте отново."
+
+msgid "There was a problem connecting to the payment provider. Please try again."
+msgstr "Възникна проблем при свързването с платежния оператор. Моля, опитайте отново."
