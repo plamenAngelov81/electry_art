@@ -6,11 +6,12 @@ from electry_art.products.models import Product
 from electry_art.user_profiles.models import UserProfile
 from django.conf import settings
 from django.utils import timezone
+from django.utils.translation import gettext_lazy
 
 
 class OrderItemStatus(models.TextChoices):
-    ACTIVE = "active", "Active"
-    CANCELLED = "cancelled", "Cancelled"
+    ACTIVE = "active", gettext_lazy("Active")
+    CANCELLED = "cancelled", gettext_lazy("Cancelled")
 
 
 class Order(models.Model):

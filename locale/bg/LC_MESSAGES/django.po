@@ -1220,3 +1220,251 @@ msgstr "Опитът за плащане е заменен от друг. Мол
 
 msgid "There was a problem connecting to the payment provider. Please try again."
 msgstr "Възникна проблем при свързването с платежния оператор. Моля, опитайте отново."
+
+#: templates/orders/history.html:43 templates/orders/new_orders.html:24 templates/orders/order_detail.html:45 templates/orders/order_edit.html:63 templates/orders/previous_month_orders.html:24 templates/orders/previous_month_orders.html:40
+msgid "Accepted"
+msgstr "Приета"
+
+#: templates/orders/order_edit.html:108
+msgid "Action"
+msgstr "Действие"
+
+#: electry_art/orders/models.py:13
+msgid "Active"
+msgstr "Активен"
+
+#: templates/orders/order_detail.html:124
+msgid "Back to List"
+msgstr "Назад към списъка"
+
+#: templates/orders/order_detail.html:127
+msgid "Back to Orders"
+msgstr "Назад към поръчките"
+
+#: templates/orders/order_serial_search.html:26
+msgid "Back to panel"
+msgstr "Назад към панела"
+
+#: templates/orders/order_edit.html:90
+msgid "Cancel"
+msgstr "Отказ"
+
+#: templates/orders/order_edit.html:141
+msgid "Cancel quantity"
+msgstr "Анулирай количество"
+
+#: electry_art/orders/views.py:1099
+msgid "Cancel quantity cannot be greater than remaining quantity."
+msgstr "Количеството за анулиране не може да надвишава оставащото количество."
+
+#: electry_art/orders/views.py:1097
+msgid "Cancel quantity must be greater than zero."
+msgstr "Количеството за анулиране трябва да бъде по-голямо от нула."
+
+#: electry_art/orders/models.py:14 templates/orders/order_detail.html:85 templates/orders/order_edit.html:103 templates/orders/order_edit.html:146
+msgid "Cancelled"
+msgstr "Анулирано"
+
+#: templates/orders/order_detail.html:12 templates/orders/order_edit.html:13
+msgid "Created"
+msgstr "Създадена"
+
+#: templates/orders/new_orders.html:21 templates/orders/order_detail.html:19 templates/orders/previous_month_orders.html:21
+msgid "Customer"
+msgstr "Клиент"
+
+#: templates/orders/order_edit.html:30
+msgid "Customer Information"
+msgstr "Информация за клиента"
+
+#: templates/orders/history.html:17 templates/orders/new_orders.html:23 templates/orders/previous_month_orders.html:23
+msgid "Date"
+msgstr "Дата"
+
+#: templates/orders/order_detail.html:104
+msgid "Deleted Product"
+msgstr "Изтрит продукт"
+
+#: templates/orders/order_edit.html:10
+#, python-format
+msgid "Edit Order %(serial)s"
+msgstr "Редактиране на поръчка %(serial)s"
+
+#: electry_art/orders/views.py:1095
+msgid "Invalid cancel quantity."
+msgstr "Невалидно количество за анулиране."
+
+#: templates/orders/order_detail.html:13 templates/orders/order_edit.html:14
+msgid "Last updated"
+msgstr "Последна промяна"
+
+#: templates/orders/previous_month_orders.html:10
+msgid "Month"
+msgstr "Месец"
+
+#: templates/orders/history.html:9
+msgid "My Orders (Last 10)"
+msgstr "Моите поръчки (последните 10)"
+
+#: templates/orders/history.html:45
+msgid "New"
+msgstr "Нова"
+
+#: templates/orders/new_orders.html:42 templates/orders/new_orders.html:49
+msgid "No"
+msgstr "Не"
+
+#: templates/orders/order_serial_search.html:25
+#, python-format
+msgid "No order found for <strong>%(serial)s</strong>."
+msgstr "Няма намерена поръчка за <strong>%(serial)s</strong>."
+
+#: templates/orders/order_edit.html:153
+msgid "No order items found."
+msgstr "Няма артикули в поръчката."
+
+#: templates/orders/new_orders.html:75
+msgid "No orders from the last 7 days."
+msgstr "Няма поръчки за последните 7 дни."
+
+#: templates/orders/previous_month_orders.html:75
+msgid "No orders from the previous month."
+msgstr "Няма поръчки за предходния месец."
+
+#: templates/orders/previous_month_orders.html:42
+msgid "Not Accepted"
+msgstr "Не е приета"
+
+#: templates/orders/order_detail.html:63
+msgid "Not Paid"
+msgstr "Неплатена"
+
+#: templates/orders/order_detail.html:55 templates/orders/previous_month_orders.html:49
+msgid "Not Shipped"
+msgstr "Не е изпратена"
+
+#: templates/orders/history.html:16
+msgid "Order #"
+msgstr "Поръчка №"
+
+#: templates/orders/order_detail.html:9
+#, python-format
+msgid "Order %(serial)s"
+msgstr "Поръчка %(serial)s"
+
+#: templates/orders/order_detail.html:76 templates/orders/order_edit.html:96
+msgid "Order Items"
+msgstr "Артикули в поръчката"
+
+#: templates/orders/order_serial_search.html:8
+msgid "Order Search"
+msgstr "Търсене на поръчка"
+
+#: templates/orders/order_edit.html:58
+msgid "Order Status"
+msgstr "Статус на поръчката"
+
+#: templates/orders/new_orders.html:26 templates/orders/order_edit.html:76 templates/orders/previous_month_orders.html:26
+msgid "Order Total"
+msgstr "Обща сума на поръчката"
+
+#: electry_art/orders/views.py:1120
+msgid "Order item quantity cancelled successfully."
+msgstr "Количеството на артикула е анулирано успешно."
+
+#: templates/orders/order_serial_search.html:16
+msgid "Order serial number..."
+msgstr "Сериен номер на поръчка..."
+
+#: templates/orders/order_detail.html:84 templates/orders/order_edit.html:102
+msgid "Ordered"
+msgstr "Поръчано количество"
+
+#: templates/orders/new_orders.html:8
+msgid "Orders from the last 7 days"
+msgstr "Поръчки от последните 7 дни"
+
+#: templates/orders/previous_month_orders.html:8
+msgid "Orders from the previous month"
+msgstr "Поръчки от предходния месец"
+
+#: templates/orders/new_orders.html:67 templates/orders/previous_month_orders.html:67
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Страница %(current)s от %(total)s"
+
+#: templates/orders/order_detail.html:61
+msgid "Paid"
+msgstr "Платена"
+
+#: electry_art/orders/views.py:974
+msgid "Payment must be confirmed before accepting or shipping this order."
+msgstr "Плащането трябва да бъде потвърдено, преди поръчката да бъде приета или изпратена."
+
+#: templates/orders/order_detail.html:47
+msgid "Pending"
+msgstr "В изчакване"
+
+#: templates/orders/new_orders.html:10
+msgid "Period"
+msgstr "Период"
+
+#: templates/orders/order_detail.html:31
+msgid "Profile"
+msgstr "Профил"
+
+#: templates/orders/order_detail.html:86 templates/orders/order_edit.html:104
+msgid "Remaining"
+msgstr "Оставащо количество"
+
+#: templates/orders/order_edit.html:86
+msgid "Save Changes"
+msgstr "Запази промените"
+
+#: templates/orders/history.html:41
+msgid "Sent"
+msgstr "Изпратена"
+
+#: templates/orders/new_orders.html:25 templates/orders/order_detail.html:53 templates/orders/order_edit.html:70 templates/orders/previous_month_orders.html:25 templates/orders/previous_month_orders.html:47
+msgid "Shipped"
+msgstr "Изпратена"
+
+#: templates/orders/order_edit.html:52
+msgid "Shipping Address"
+msgstr "Адрес за доставка"
+
+#: templates/orders/history.html:19 templates/orders/order_detail.html:41 templates/orders/order_detail.html:89 templates/orders/order_edit.html:107
+msgid "Status"
+msgstr "Статус"
+
+#: templates/orders/order_detail.html:119
+msgid "There are no items in this order."
+msgstr "В тази поръчка няма артикули."
+
+#: templates/orders/order_detail.html:69
+msgid "Total Amount"
+msgstr "Обща сума"
+
+#: templates/orders/previous_month_orders.html:13
+msgid "Total amount for all orders"
+msgstr "Обща сума за всички поръчки"
+
+#: templates/orders/new_orders.html:13
+msgid "Total amount for the period"
+msgstr "Обща сума за периода"
+
+#: templates/orders/order_detail.html:87 templates/orders/order_edit.html:105
+msgid "Unit Price"
+msgstr "Единична цена"
+
+#: templates/orders/history.html:50
+msgid "View Details"
+msgstr "Преглед на детайли"
+
+#: templates/orders/new_orders.html:40 templates/orders/new_orders.html:47
+msgid "Yes"
+msgstr "Да"
+
+#: templates/orders/history.html:60
+msgid "You haven’t placed any orders yet."
+msgstr "Все още нямате направени поръчки."

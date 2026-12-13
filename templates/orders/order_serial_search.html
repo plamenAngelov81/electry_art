@@ -1,19 +1,19 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
 <link rel="stylesheet" href="{% static 'css/orders/orders_search.css' %}">
 
-<section class="super-panel">
-    <h2>Order Search</h2>
+<section class="super-panel order-serial-search">
+    <h2>{% trans "Order Search" %}</h2>
 
-    <form method="get" action="" class="action-btn serial-search-form"
-          style="width:100%;box-sizing:border-box;margin-bottom:24px;">
+    <form method="get" action="" class="serial-search-form"
+          >
         <input
             type="text"
             name="serial_number"
             value="{{ serial_number }}"
-            placeholder="Order serial number..."
+            placeholder="{% trans "Order serial number..." %}"
             class="serial-input"
             autofocus
         >
@@ -22,8 +22,8 @@
 
     {% if searched and no_results %}
         <div class="no-results">
-            <p>No order found for <strong>{{ serial_number }}</strong>.</p>
-            <a href="{% url 'superuser_panel' %}" class="action-btn">← Back to panel</a>
+            <p>{% blocktrans with serial=serial_number %}No order found for <strong>{{ serial }}</strong>.{% endblocktrans %}</p>
+            <a href="{% url 'superuser_panel' %}" class="action-btn">← {% trans "Back to panel" %}</a>
         </div>
     {% endif %}
 

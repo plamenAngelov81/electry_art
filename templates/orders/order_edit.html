@@ -1,17 +1,17 @@
 {% extends "base/base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/orders/order_detail.css' %}">
 
-    <div class="order-detail-container">
+    <div class="order-detail-container order-edit-container">
 
         <div class="order-detail-header">
-            <h1>Edit Order {{ order.order_serial_number }}</h1>
+            <h1>{% blocktrans with serial=order.order_serial_number %}Edit Order {{ serial }}{% endblocktrans %}</h1>
 
             <p class="order-detail-date">
-                Created: {{ order.created_at|date:"d.m.Y H:i" }}<br>
-                Last updated: {{ order.updated_at|date:"d.m.Y H:i" }}
+                {% trans "Created" %}: {{ order.created_at|date:"d.m.Y H:i" }}<br>
+                {% trans "Last updated" %}: {{ order.updated_at|date:"d.m.Y H:i" }}
             </p>
         </div>
 
@@ -27,53 +27,53 @@
             <div class="order-meta-grid">
 
                 <div class="order-meta-block">
-                    <h3>Customer Information</h3>
+                    <h3>{% trans "Customer Information" %}</h3>
 
                     <p>
-                        <label>Full Name</label><br>
+                        <label>{% trans "Full name" %}</label><br>
                         {{ form.full_name }}
                         {{ form.full_name.errors }}
                     </p>
 
                     <p>
-                        <label>Email</label><br>
+                        <label>{% trans "Email" %}</label><br>
                         {{ form.user_email }}
                         {{ form.user_email.errors }}
                     </p>
 
                     <p>
-                        <label>Phone</label><br>
+                        <label>{% trans "Phone" %}</label><br>
                         {{ form.phone }}
                         {{ form.phone.errors }}
                     </p>
                 </div>
 
                 <div class="order-meta-block">
-                    <h3>Shipping Address</h3>
+                    <h3>{% trans "Shipping Address" %}</h3>
                     {{ form.address }}
                     {{ form.address.errors }}
                 </div>
 
                 <div class="order-meta-block">
-                    <h3>Order Status</h3>
+                    <h3>{% trans "Order Status" %}</h3>
 
                     <div class="status-row">
                         {{ form.is_accepted }}
                         <label for="{{ form.is_accepted.id_for_label }}">
-                            Accepted
+                            {% trans "Accepted" %}
                         </label>
                     </div>
 
                     <div class="status-row">
                         {{ form.is_sent }}
                         <label for="{{ form.is_sent.id_for_label }}">
-                            Shipped
+                            {% trans "Shipped" %}
                         </label>
                     </div>
                 </div>
 
                 <div class="order-meta-block">
-                    <h3>Order Total</h3>
+                    <h3>{% trans "Order Total" %}</h3>
                     <p class="order-total-amount">
                         €{{ order.total_price|floatformat:2 }}
                     </p>
@@ -83,29 +83,29 @@
 
             <div class="order-detail-actions">
                 <button type="submit" class="btn-save">
-                    Save Changes
+                    {% trans "Save Changes" %}
                 </button>
 
                 <a href="{% url 'order_detail' order.pk %}" class="btn-cancel">
-                    Cancel
+                    {% trans "Cancel" %}
                 </a>
             </div>
         </form>
 
         <div class="order-items-section">
-            <h2 class="order-items-title">Order Items</h2>
+            <h2 class="order-items-title">{% trans "Order Items" %}</h2>
 
             <table class="order-items-table">
                 <thead>
                     <tr>
-                        <th>Product</th>
-                        <th>Ordered</th>
-                        <th>Cancelled</th>
-                        <th>Remaining</th>
-                        <th>Unit Price</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th>{% trans "Product" %}</th>
+                        <th>{% trans "Ordered" %}</th>
+                        <th>{% trans "Cancelled" %}</th>
+                        <th>{% trans "Remaining" %}</th>
+                        <th>{% trans "Unit Price" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th>{% trans "Action" %}</th>
                     </tr>
                 </thead>
 
@@ -138,19 +138,19 @@
 
                                         <button type="submit"
                                                 class="btn-cancel-item">
-                                            Cancel
+                                            {% trans "Cancel quantity" %}
                                         </button>
                                     </form>
                                 {% else %}
                                     <span class="cancelled-label">
-                                        Cancelled
+                                        {% trans "Cancelled" %}
                                     </span>
                                 {% endif %}
                             </td>
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="8">No order items found.</td>
+                            <td colspan="8">{% trans "No order items found." %}</td>
                         </tr>
                     {% endfor %}
                 </tbody>

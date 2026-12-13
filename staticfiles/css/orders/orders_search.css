@@ -4,14 +4,68 @@
     align-items: center;
     gap: 20px;
     padding: 24px 0;
-    color: #6b6b6b;
+    color: #75614d;
     font-size: 1.05rem;
 }
 
 .no-results strong {
-    color: #1a140b;
+    color: #2b2017;
 }
 
 .no-results .action-btn {
     max-width: 200px;
+}
+
+.order-serial-search h2 {
+    text-align: center;
+    color: #2b2017;
+    margin: 0 0 24px;
+}
+
+.order-serial-search .serial-search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    margin: 0 auto 24px;
+}
+
+.order-serial-search .serial-input {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d8c8b4;
+    border-radius: 8px;
+    background: #fff;
+    color: #2b2017;
+    font: inherit;
+}
+
+.order-serial-search .serial-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid #d5a05b;
+    border-radius: 8px;
+    background: #d5a05b;
+    color: #2b2017;
+    font: inherit;
+    cursor: pointer;
+}
+
+.order-serial-search .serial-btn:hover {
+    background: #ffcf8a;
+}
+
+.order-serial-search .serial-input:focus-visible,
+.order-serial-search .serial-btn:focus-visible {
+    outline: 2px solid #75614d;
+    outline-offset: 2px;
+}
+
+.order-serial-search .no-results {
+    text-align: center;
+    overflow-wrap: anywhere;
 }

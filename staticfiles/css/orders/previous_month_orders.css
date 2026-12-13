@@ -13,12 +13,12 @@
     font-size: 28px;
     margin-bottom: 10px;
     font-weight: 600;
-    color: #333;
+    color: #2b2017;
 }
 
 .orders-container p {
     font-size: 16px;
-    color: #555;
+    color: #5d4937;
     margin-bottom: 15px;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .orders-table thead {
-    background-color: #f4f7fb;
+    background-color: #f3eee7;
 }
 
 .orders-table th {
@@ -37,19 +37,19 @@
     text-align: left;
     font-size: 15px;
     text-transform: uppercase;
-    border-bottom: 2px solid #ddd;
-    color: #333;
+    border-bottom: 2px solid #eadfce;
+    color: #2b2017;
 }
 
 .orders-table td {
     padding: 10px 12px;
     font-size: 15px;
-    color: #444;
-    border-bottom: 1px solid #eee;
+    color: #2b2017;
+    border-bottom: 1px solid #eadfce;
 }
 
 .orders-table tr:hover {
-    background-color: #fafafa;
+    background-color: #fffaf4;
 }
 
 .orders-table td:nth-child(8) {
@@ -66,24 +66,24 @@
 
 .pagination a {
     padding: 8px 14px;
-    border: 1px solid #bbb;
+    border: 1px solid #d5a05b;
     border-radius: 5px;
-    background-color: #f4f7fb;
+    background-color: #f3eee7;
     text-decoration: none;
-    color: #333;
+    color: #2b2017;
     font-size: 14px;
 }
 
 .pagination a:hover {
-    background-color: #e2e7ee;
-    border-color: #888;
+    background-color: #ffcf8a;
+    border-color: #d5a05b;
 }
 
 .pagination span {
     display: inline-block;
     padding: 8px 14px;
     font-size: 14px;
-    color: #555;
+    color: #5d4937;
 }
 
 .status-True {
@@ -109,14 +109,14 @@
     padding: 6px 10px;
     font-size: 13px;
     border-radius: 4px;
-    border: 1px solid #888;
+    border: 1px solid #d5a05b;
     text-decoration: none;
-    color: #333;
-    background-color: #f4f7fb;
+    color: #2b2017;
+    background-color: #f3eee7;
 }
 
 .btn-edit:hover {
-    background-color: #e2e7ee;
+    background-color: #ffcf8a;
 }
 
 

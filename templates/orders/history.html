@@ -1,23 +1,23 @@
 
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/users/order_history.css' %}">
 
     <section class="orders">
-        <h2>My Orders (Last 10)</h2>
+        <h2>{% trans "My Orders (Last 10)" %}</h2>
 
         {% if orders %}
             <div class="table-wrap">
                 <table class="orders-table">
                     <thead>
                     <tr>
-                        <th>Order #</th>
-                        <th>Date</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                        <th class="actions-col">Actions</th>
+                        <th>{% trans "Order #" %}</th>
+                        <th>{% trans "Date" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th class="actions-col">{% trans "Actions" %}</th>
                     </tr>
                     </thead>
 
@@ -38,16 +38,16 @@
 
                             <td>
                                 {% if order.is_sent %}
-                                    <span class="status-badge status-sent">Sent</span>
+                                    <span class="status-badge status-sent">{% trans "Sent" %}</span>
                                 {% elif order.is_accepted %}
-                                    <span class="status-badge status-accepted">Accepted</span>
+                                    <span class="status-badge status-accepted">{% trans "Accepted" %}</span>
                                 {% else %}
-                                    <span class="status-badge status-new">New</span>
+                                    <span class="status-badge status-new">{% trans "New" %}</span>
                                 {% endif %}
                             </td>
 
                             <td>
-                                <a class="btn-view" href="{% url 'order_detail' order.pk %}">View Details</a>
+                                <a class="btn-view" href="{% url 'order_detail' order.pk %}">{% trans "View Details" %}</a>
                             </td>
                         </tr>
                     {% endfor %}
@@ -57,8 +57,8 @@
             </div>
         {% else %}
             <div class="empty-state">
-                <p>You haven’t placed any orders yet.</p>
-                <a class="btn-ghost" href="{% url 'product list' %}">Start Shopping</a>
+                <p>{% trans "You haven’t placed any orders yet." %}</p>
+                <a class="btn-ghost" href="{% url 'product list' %}">{% trans "Start Shopping" %}</a>
             </div>
         {% endif %}
     </section>

@@ -1,16 +1,16 @@
 {% extends "base/base.html" %}
 
 {% block page_content %}
-    {% load static %}
+    {% load static i18n %}
     <link rel="stylesheet" href="{% static 'css/orders/previous_month_orders.css' %}">
 
     <div class="orders-container">
-        <h1>Поръчки от предходния месец</h1>
+        <h1>{% trans "Orders from the previous month" %}</h1>
         <p>
-            Месец: {{ prev_month }}/{{ prev_month_year }}
+            {% trans "Month" %}: {{ prev_month }}/{{ prev_month_year }}
         </p>
 
-        <p><strong>Обща сума за всички поръчки:</strong> {{ total_revenue }} лв.</p>
+        <p><strong>{% trans "Total amount for all orders" %}:</strong> {{ total_revenue|floatformat:2 }} EUR</p>
 
         {% if orders %}
             <table class="orders-table">
@@ -18,13 +18,13 @@
                 <tr>
                     <th>#</th>
                     <th>ID</th>
-                    <th>Клиент</th>
-                    <th>Адрес</th>
-                    <th>Дата</th>
-                    <th>Приета</th>
-                    <th>Изпратена</th>
-                    <th>Обща сума на поръчка</th>
-                    <th>Действия</th>
+                    <th>{% trans "Customer" %}</th>
+                    <th>{% trans "Address" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Accepted" %}</th>
+                    <th>{% trans "Shipped" %}</th>
+                    <th>{% trans "Order Total" %}</th>
+                    <th>{% trans "Actions" %}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -37,21 +37,21 @@
                         <td>{{ order.created_at }}</td>
                         <td>
                             {% if order.is_accepted %}
-                                <span class="status-True">✔ Приета</span>
+                                <span class="status-True">✔ {% trans "Accepted" %}</span>
                             {% else %}
-                                <span class="status-False">✖ Не е приета</span>
+                                <span class="status-False">✖ {% trans "Not Accepted" %}</span>
                             {% endif %}
                         </td>
                         <td>
                             {% if order.is_sent %}
-                                <span class="status-True">✔ Изпратена</span>
+                                <span class="status-True">✔ {% trans "Shipped" %}</span>
                             {% else %}
-                                <span class="status-False">✖ Не е изпратена</span>
+                                <span class="status-False">✖ {% trans "Not Shipped" %}</span>
                             {% endif %}
                         </td>
-                        <td>{{ order.total_price }} лв.</td>
+                        <td>{{ order.total_price|floatformat:2 }} EUR</td>
                         <td>
-                            <a href="{% url 'order_edit' pk=order.pk %}" class="btn-edit">Edit</a>
+                            <a href="{% url 'order_edit' pk=order.pk %}" class="btn-edit">{% trans "Edit" %}</a>
                         </td>
                     </tr>
                 {% endfor %}
@@ -61,18 +61,18 @@
             {% if is_paginated %}
                 <div class="pagination">
                     {% if page_obj.has_previous %}
-                        <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+                        <a href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
                     {% endif %}
                     <span>
-                    Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}
+                    {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}
                 </span>
                     {% if page_obj.has_next %}
-                        <a href="?page={{ page_obj.next_page_number }}">Напред</a>
+                        <a href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
                     {% endif %}
                 </div>
             {% endif %}
         {% else %}
-            <p>Няма поръчки за предходния месец.</p>
+            <p>{% trans "No orders from the previous month." %}</p>
         {% endif %}
     </div>
 {% endblock %}

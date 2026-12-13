@@ -971,8 +971,7 @@ class OrdersEditView(LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView
             ):
                 form.add_error(
                     None,
-                    "Payment must be confirmed before accepting "
-                    "or shipping this order.",
+                    gettext("Payment must be confirmed before accepting or shipping this order."),
                 )
                 self.object = order
                 return self.form_invalid(form)
@@ -1093,11 +1092,11 @@ class CancelOrderItemView(LoginRequiredMixin, UserPassesTestMixin, View):
             item = get_object_or_404(OrderItem.objects.select_for_update(), pk=pk)
 
             if cancel_quantity is None:
-                error = "Invalid cancel quantity."
+                error = gettext("Invalid cancel quantity.")
             elif cancel_quantity <= 0:
-                error = "Cancel quantity must be greater than zero."
+                error = gettext("Cancel quantity must be greater than zero.")
             elif cancel_quantity > item.quantity - item.cancelled_quantity:
-                error = "Cancel quantity cannot be greater than remaining quantity."
+                error = gettext("Cancel quantity cannot be greater than remaining quantity.")
             else:
                 error = None
 
@@ -1118,7 +1117,7 @@ class CancelOrderItemView(LoginRequiredMixin, UserPassesTestMixin, View):
         if error:
             messages.error(request, error)
         else:
-            messages.success(request, "Order item quantity cancelled successfully.")
+            messages.success(request, gettext("Order item quantity cancelled successfully."))
         return redirect("order_edit", pk=item.order_id)
 
 
