@@ -132,7 +132,7 @@
         <h2>{% trans "Featured Products" %}</h2>
 
         <div class="product-grid">
-            {% for product in products|slice:":3" %}
+            {% for product in products|slice:":8" %}
                 <div class="product-card">
                     <a href="{% url 'product details' slug=product.slug %}">
                         <img src="{{ product.product_image.url }}" alt="{{ product.name }}" loading="lazy">

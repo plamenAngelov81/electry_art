@@ -79,18 +79,22 @@ msgid "Art"
 msgstr "Арт"
 
 #: .\templates\base\base.html:242
+#: .\templates\products\index_1_0.html:90 .\templates\products\index_1_0.html:91
 msgid "Keychains"
 msgstr "Ключодържатели"
 
 #: .\templates\base\base.html:243
+#: .\templates\products\index_1_0.html:83 .\templates\products\index_1_0.html:84
 msgid "Icons"
 msgstr "Икони"
 
 #: .\templates\base\base.html:244
+#: .\templates\products\index_1_0.html:97 .\templates\products\index_1_0.html:98
 msgid "Wood Carving"
 msgstr "Дърворезба"
 
 #: .\templates\base\base.html:245
+#: .\templates\products\index_1_0.html:111 .\templates\products\index_1_0.html:112
 msgid "Mechanical Stands"
 msgstr "Механични стойки"
 
@@ -1481,3 +1485,111 @@ msgstr "В обработка"
 #: electry_art/orders/models.py:272
 msgid "Retry scheduled"
 msgstr "Планиран повторен опит"
+
+#: .\templates\products\index_1_0.html:13
+msgid "Gifts with Meaning."
+msgstr "Подаръци със смисъл."
+
+#: .\templates\products\index_1_0.html:14
+msgid "Made for Your Moment."
+msgstr "Създадени за Вашия специален момент."
+
+#: .\templates\products\index_1_0.html:18
+msgid "Personalized wooden art and accessories designed to turn special occasions into lasting memories."
+msgstr "Персонализирани изделия от дърво и аксесоари, които превръщат специалните поводи в трайни спомени."
+
+#: .\templates\products\index_1_0.html:23
+msgid "Explore Collection"
+msgstr "Разгледайте колекцията"
+
+#: .\templates\products\index_1_0.html:26
+msgid "Make an Inquiry"
+msgstr "Направете запитване"
+
+#: .\templates\products\index_1_0.html:34
+msgid "Wooden wine stand gift"
+msgstr "Дървена стойка за вино за подарък"
+
+#: .\templates\products\index_1_0.html:45
+msgid "Make It Personal"
+msgstr "Направете го лично"
+
+#: .\templates\products\index_1_0.html:47
+msgid "Add a name, a date or a message and transform a beautiful object into something truly yours."
+msgstr "Добавете име, дата или послание и превърнете красивия предмет в нещо наистина Ваше."
+
+#: .\templates\products\index_1_0.html:52
+msgid "1. Choose your product"
+msgstr "1. Изберете своя продукт"
+
+#: .\templates\products\index_1_0.html:53
+msgid "Pick a piece that fits the moment."
+msgstr "Изберете изделие, подходящо за повода."
+
+#: .\templates\products\index_1_0.html:56
+msgid "2. Send us your message"
+msgstr "2. Изпратете ни Вашето послание"
+
+#: .\templates\products\index_1_0.html:57
+msgid "Tell us the name, date, or text you want engraved."
+msgstr "Посочете името, датата или текста, който искате да гравираме."
+
+#: .\templates\products\index_1_0.html:60
+msgid "3. We craft & deliver"
+msgstr "3. Изработваме и доставяме"
+
+#: .\templates\products\index_1_0.html:61
+msgid "We confirm the details, then create and ship your gift."
+msgstr "Уточняваме детайлите, след което изработваме и изпращаме Вашия подарък."
+
+#: .\templates\products\index_1_0.html:66
+msgid "We confirm all details before production."
+msgstr "Уточняваме всички детайли преди изработката."
+
+#: .\templates\products\index_1_0.html:70
+msgid "Start Your Inquiry"
+msgstr "Направете запитване"
+
+#: .\templates\products\index_1_0.html:77
+msgid "Shop by Category"
+msgstr "Пазарувайте по категории"
+
+#: .\templates\products\index_1_0.html:78
+msgid "Find the perfect gift in minutes."
+msgstr "Намерете идеалния подарък за минути."
+
+#: .\templates\products\index_1_0.html:104 .\templates\products\index_1_0.html:105
+msgid "Table Decoration"
+msgstr "Украса за маса"
+
+#: .\templates\products\index_1_0.html:120
+msgid "Perfect For"
+msgstr "Подходящи за"
+
+#: .\templates\products\index_1_0.html:122
+msgid "Birthdays"
+msgstr "Рождени дни"
+
+#: .\templates\products\index_1_0.html:123
+msgid "Anniversaries"
+msgstr "Годишнини"
+
+#: .\templates\products\index_1_0.html:124
+msgid "New Home"
+msgstr "Нов дом"
+
+#: .\templates\products\index_1_0.html:125
+msgid "Weddings"
+msgstr "Сватби"
+
+#: .\templates\products\index_1_0.html:126
+msgid "Special Moments"
+msgstr "Специални моменти"
+
+#: .\templates\products\index_1_0.html:132
+msgid "Featured Products"
+msgstr "Избрани продукти"
+
+#: .\templates\products\index_1_0.html:146
+msgid "Add to Cart"
+msgstr "Добави в количката"
