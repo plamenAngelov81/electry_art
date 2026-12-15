@@ -2,6 +2,7 @@
 
 {% extends 'base/base.html' %}
 {% load static %}
+{% load i18n %}
 {% load querystring %}
 
 {% block page_content %}
@@ -14,7 +15,7 @@
     {# FILTERS (без search и type) #}
     <form method="get" class="filters-bar js-auto-submit">
         <select name="material">
-            <option value="">All materials</option>
+            <option value="">{% trans "All materials" %}</option>
             {% for m in materials %}
                 <option value="{{ m.id }}" {% if filters.material == m.id|stringformat:"s" %}selected{% endif %}>
                     {{ m.name }}
@@ -23,7 +24,7 @@
         </select>
 
         <select name="color">
-            <option value="">All colors</option>
+            <option value="">{% trans "All colors" %}</option>
             {% for c in colors %}
                 <option value="{{ c.id }}" {% if filters.color == c.id|stringformat:"s" %}selected{% endif %}>
                     {{ c.name }}
@@ -31,27 +32,27 @@
             {% endfor %}
         </select>
 
-        <input type="number" step="0.01" name="min_price" placeholder="Min price" value="{{ filters.min_price }}">
-        <input type="number" step="0.01" name="max_price" placeholder="Max price" value="{{ filters.max_price }}">
+        <input type="number" step="0.01" name="min_price" placeholder="{% trans 'Min price' %}" value="{{ filters.min_price }}">
+        <input type="number" step="0.01" name="max_price" placeholder="{% trans 'Max price' %}" value="{{ filters.max_price }}">
 
         <label class="available-check">
             <input type="checkbox" name="available" value="1" {% if filters.available == "1" %}checked{% endif %}>
-            Available
+            {% trans "Available" %}
         </label>
 
         <select name="sort">
-            <option value="new" {% if filters.sort == "new" %}selected{% endif %}>Newest</option>
-            <option value="old" {% if filters.sort == "old" %}selected{% endif %}>Oldest</option>
-            <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>Price ↑</option>
-            <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>Price ↓</option>
+            <option value="new" {% if filters.sort == "new" %}selected{% endif %}>{% trans "Newest" %}</option>
+            <option value="old" {% if filters.sort == "old" %}selected{% endif %}>{% trans "Oldest" %}</option>
+            <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>{% trans "Price ↑" %}</option>
+            <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>{% trans "Price ↓" %}</option>
         </select>
 
-        <button type="submit">Apply</button>
+        <button type="submit">{% trans "Apply" %}</button>
 
         {% if current_type %}
-            <a class="reset-btn" href="{% url 'product category' type_slug=current_type.slug %}">Reset</a>
+            <a class="reset-btn" href="{% url 'product category' type_slug=current_type.slug %}">{% trans "Reset" %}</a>
         {% else %}
-            <a class="reset-btn" href="{% url 'product list' %}">Reset</a>
+            <a class="reset-btn" href="{% url 'product list' %}">{% trans "Reset" %}</a>
         {% endif %}
     </form>
 
@@ -64,22 +65,22 @@
                             {% if obj.product_image %}
                                 <img src="{{ obj.product_image.url }}" alt="{{ obj.name }}">
                             {% else %}
-                                <span class="no-product-image">No main image available</span>
+                                <span class="no-product-image">{% trans "No main image available" %}</span>
                             {% endif %}
                         </a>
                     </div>
 
                     <div class="product_name"><p>{{ obj.name }}</p></div>
-                    <div class="price">{{ obj.price }} €</div>
+                    <div class="price">{{ obj.price }} EUR</div>
 
                     <div class="card-actions">
                         {% if obj.is_available %}
                             <form method="post" action="{% url 'add_to_cart' obj.pk %}">
                                 {% csrf_token %}
-                                <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+                                <button type="submit" class="btn-cart">🛒 {% trans "Add to Cart" %}</button>
                             </form>
                         {% else %}
-                            <span class="no-product-image">Currently unavailable — contact us to enquire</span>
+                            <span class="no-product-image">{% trans "Currently unavailable — contact us to enquire" %}</span>
                         {% endif %}
 
                         {% if user.is_authenticated %}
@@ -99,7 +100,7 @@
                     </div>
                 </div>
             {% empty %}
-                <p>No products found.</p>
+                <p>{% trans "No products found." %}</p>
             {% endfor %}
         </div>
     </section>
@@ -108,17 +109,17 @@
         <div class="pagination premium">
             {% if page_obj.has_previous %}
                 <a class="page-btn prev" href="?{% query_transform page=page_obj.previous_page_number %}">
-                    <span class="arrow">←</span> PREV
+                    <span class="arrow">←</span> {% trans "PREV" %}
                 </a>
             {% endif %}
 
             <span class="page-info">
-                PAGE {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                {% trans "PAGE" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
             </span>
 
             {% if page_obj.has_next %}
                 <a class="page-btn next" href="?{% query_transform page=page_obj.next_page_number %}">
-                    NEXT <span class="arrow">→</span>
+                    {% trans "NEXT" %} <span class="arrow">→</span>
                 </a>
             {% endif %}
         </div>

@@ -833,36 +833,44 @@ msgstr "YouTube видео плейър"
 msgid "Related Products"
 msgstr "Свързани продукти"
 
+#: templates/products/search_results.html:18 templates/products/wishlist.html:21
 #: templates/products/product_details.html
 msgid "No image"
 msgstr "Няма изображение"
 
 #######################################################################
 
+#: templates/products/wishlist.html:9
 #: templates/users/wish_list.html
 msgid "My Wishlist"
 msgstr "Моят списък с любими"
 
+#: templates/products/wishlist.html:34
 #: templates/users/wish_list.html
 msgid "Remove"
 msgstr "Премахни"
 
+#: templates/products/get_all_products.html:112 templates/products/wishlist.html:45
 #: templates/users/wish_list.html
 msgid "PREV"
 msgstr "НАЗАД"
 
+#: templates/products/get_all_products.html:117 templates/products/wishlist.html:50
 #: templates/users/wish_list.html
 msgid "PAGE"
 msgstr "СТРАНИЦА"
 
+#: templates/products/get_all_products.html:122 templates/products/wishlist.html:55
 #: templates/users/wish_list.html
 msgid "NEXT"
 msgstr "НАПРЕД"
 
+#: templates/products/wishlist.html:62
 #: templates/users/wish_list.html
 msgid "You haven't liked any products yet."
 msgstr "Все още не сте харесали продукти."
 
+#: templates/products/wishlist.html:63
 #: templates/users/wish_list.html
 msgid "Browse Products"
 msgstr "Разгледай продуктите"
@@ -921,10 +929,12 @@ msgstr "Няма неуспешно изпратени имейли, изиск�
 msgid "Pagination"
 msgstr "Странициране"
 
+#: templates/products/search_results.html:30
 #: templates/orders/failed_order_emails.html:24
 msgid "Previous"
 msgstr "Предишна"
 
+#: templates/products/search_results.html:34
 #: templates/orders/failed_order_emails.html:26
 msgid "Next"
 msgstr "Следваща"
@@ -1590,6 +1600,81 @@ msgstr "Специални моменти"
 msgid "Featured Products"
 msgstr "Избрани продукти"
 
+#: templates/products/get_all_products.html:80
 #: .\templates\products\index_1_0.html:146
 msgid "Add to Cart"
 msgstr "Добави в количката"
+
+#: templates/products/get_all_products.html:18
+msgid "All materials"
+msgstr "Всички материали"
+
+#: templates/products/get_all_products.html:27
+msgid "All colors"
+msgstr "Всички цветове"
+
+#: templates/products/get_all_products.html:35
+msgid "Min price"
+msgstr "Мин. цена"
+
+#: templates/products/get_all_products.html:36
+msgid "Max price"
+msgstr "Макс. цена"
+
+#: templates/products/get_all_products.html:40
+msgid "Available"
+msgstr "Налични"
+
+#: templates/products/get_all_products.html:44
+msgid "Newest"
+msgstr "Най-нови"
+
+#: templates/products/get_all_products.html:45
+msgid "Oldest"
+msgstr "Най-стари"
+
+#: templates/products/get_all_products.html:46
+msgid "Price ↑"
+msgstr "Цена ↑"
+
+#: templates/products/get_all_products.html:47
+msgid "Price ↓"
+msgstr "Цена ↓"
+
+#: templates/products/get_all_products.html:50
+msgid "Apply"
+msgstr "Приложи"
+
+#: templates/products/get_all_products.html:53 templates/products/get_all_products.html:55
+msgid "Reset"
+msgstr "Изчисти"
+
+#: templates/products/get_all_products.html:68
+msgid "No main image available"
+msgstr "Няма основно изображение"
+
+#: templates/products/get_all_products.html:83
+msgid "Currently unavailable — contact us to enquire"
+msgstr "В момента не е наличен — свържете се с нас"
+
+#: templates/products/get_all_products.html:103
+msgid "No products found."
+msgstr "Няма намерени продукти."
+
+#: templates/products/search_results.html:8
+#, python-format
+msgid "Search results for \"%(query)s\""
+msgstr "Резултати от търсенето за „%(query)s“"
+
+#: templates/products/search_results.html:32
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Страница %(number)s от %(total)s"
+
+#: templates/products/search_results.html:39
+msgid "No results found."
+msgstr "Няма намерени резултати."
+
+#: electry_art/products/views.py:33 electry_art/products/views.py:71
+msgid "All Products"
+msgstr "Всички продукти"

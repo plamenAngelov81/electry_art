@@ -4,6 +4,7 @@ from django.http import Http404
 from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy, reverse
 from django.utils.text import slugify
+from django.utils.translation import gettext_lazy
 from django.views import generic, View
 
 from electry_art.core.breadcrumbs import Breadcrumbs
@@ -29,7 +30,7 @@ class FilteredProductsBaseView(LikedIdsContextMixin, generic.ListView):
 
     locked_type_slug = None
 
-    page_title = 'All Products'
+    page_title = gettext_lazy("All Products")
 
     def get_locked_type_slug(self):
         return self.locked_type_slug
@@ -67,7 +68,7 @@ class FilteredProductsBaseView(LikedIdsContextMixin, generic.ListView):
 
 class ProductListView(FilteredProductsBaseView):
     paginate_by = 8
-    page_title = 'All Products'
+    page_title = gettext_lazy("All Products")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

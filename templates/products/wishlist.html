@@ -4,7 +4,7 @@
 
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/products_css/get_products.css' %}">
-    <link rel="stylesheet" href="{% static 'css/users/wish_list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products_css/wish_list.css' %}">
 
     <section><h1>{% trans "My Wishlist" %}</h1></section>
 
@@ -24,7 +24,7 @@
                         </div>
 
                         <div class="product_name"><p>{{ product.name }}</p></div>
-                        <div class="price">{{ product.price }} lv</div>
+                        <div class="price">{{ product.price }} EUR</div>
 
                         <div class="card-actions wishlist-actions">
                             <div class="likes">❤️ {{ product.like_count }}</div>

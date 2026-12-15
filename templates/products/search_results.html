@@ -2,18 +2,23 @@
 
 {% block page_content %}
     {% load static %}
+    {% load i18n %}
     <link rel="stylesheet" href="{% static 'css/products_css/search.css' %}">
 <div class="search-container">
-    <h2 class="search-title">Search results for "{{ query }}"</h2>
+    <h2 class="search-title">{% blocktranslate %}Search results for "{{ query }}"{% endblocktranslate %}</h2>
 
     {% if results %}
         <div class="product-grid">
             {% for obj in results %}
                 <div class="product-card">
                     <a href="{% url 'product details' slug=obj.slug %}">
-                        <img src="/media/{{ obj.product_image }}" alt="{{ obj.name }}">
+                        {% if obj.product_image %}
+                            <img src="{{ obj.product_image.url }}" alt="{{ obj.name }}">
+                        {% else %}
+                            <div class="search-placeholder">{% trans "No image" %}</div>
+                        {% endif %}
                         <h3>{{ obj.name }}</h3>
-                        <p class="price">{{ obj.price }} lv</p>
+                        <p class="price">{{ obj.price }} EUR</p>
                     </a>
                 </div>
             {% endfor %}
@@ -22,16 +27,16 @@
         {% if is_paginated %}
         <div class="pagination">
             {% if page_obj.has_previous %}
-                <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="page-btn">Previous</a>
+                <a href="?q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}" class="page-btn">{% trans "Previous" %}</a>
             {% endif %}
-            <span class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            <span class="page-info">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
             {% if page_obj.has_next %}
-                <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="page-btn">Next</a>
+                <a href="?q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}" class="page-btn">{% trans "Next" %}</a>
             {% endif %}
         </div>
         {% endif %}
     {% else %}
-        <p class="no-results">No results found.</p>
+        <p class="no-results">{% trans "No results found." %}</p>
     {% endif %}
 </div>
 {% endblock %}
