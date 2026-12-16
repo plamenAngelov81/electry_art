@@ -1753,3 +1753,80 @@ msgstr "Тегло (кг)"
 #: electry_art/products/models.py:180
 msgid "Price (EUR)"
 msgstr "Цена (EUR)"
+
+#: templates/products/get_props.html:6
+msgid "Product Properties"
+msgstr "Характеристики на продуктите"
+
+#: templates/products/get_props.html:8
+msgid "Types"
+msgstr "Типове"
+
+#: templates/products/get_props.html:9
+msgid "Create type"
+msgstr "Създай тип"
+
+#: templates/products/get_props.html:12 templates/products/get_props.html:19 templates/products/get_props.html:26
+msgid "Delete"
+msgstr "Изтрий"
+
+#: templates/products/get_props.html:13 templates/products/get_props.html:20 templates/products/get_props.html:27
+msgid "No entries yet."
+msgstr "Все още няма записи."
+
+#: templates/products/get_props.html:15
+msgid "Colors"
+msgstr "Цветове"
+
+#: templates/products/get_props.html:16
+msgid "Create color"
+msgstr "Създай цвят"
+
+#: templates/products/get_props.html:22
+msgid "Materials"
+msgstr "Материали"
+
+#: templates/products/get_props.html:23
+msgid "Create material"
+msgstr "Създай материал"
+
+#: templates/products/type_create.html:9 templates/products/color_create.html:9 templates/products/material_create.html:9
+msgid "Create"
+msgstr "Създай"
+
+#: templates/products/type_create.html:9 templates/products/color_create.html:9 templates/products/material_create.html:9
+msgid "Back to properties"
+msgstr "Назад към характеристиките"
+
+#: templates/products/color_create.html:5
+msgid "Add Product Color"
+msgstr "Добавяне на цвят"
+
+#: templates/products/material_create.html:5
+msgid "Add Product Material"
+msgstr "Добавяне на материал"
+
+#: templates/products/type_edit.html:5
+msgid "Edit property"
+msgstr "Редактиране на характеристика"
+
+#: templates/products/props_delete.html:5
+msgid "Confirm Delete"
+msgstr "Потвърждение за изтриване"
+
+#: templates/products/props_delete.html:7
+msgid "Yes, delete"
+msgstr "Да, изтрий"
+
+#: templates/products/props_delete.html:6
+#, python-format
+msgid "Are you sure you want to delete: %(name)s?"
+msgstr "Сигурни ли сте, че искате да изтриете: %(name)s?"
+
+#: electry_art/products/models.py:53
+msgid "Name"
+msgstr "Име"
+
+#: electry_art/products/views.py:125
+msgid "This property cannot be deleted because it is used by one or more products."
+msgstr "Характеристиката не може да бъде изтрита, тъй като се използва от един или повече продукти."

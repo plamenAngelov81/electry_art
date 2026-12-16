@@ -1,16 +1,13 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
-    <link rel="stylesheet" href="{% static 'css/products_css/photo_confirm_delete.css' %}">
-
-    <div class="confirm-delete-container">
-        <h2>Confirm Delete</h2>
-        <p>Are you sure you want to delete: <strong>{{ object.name }}</strong>?</p>
-
-        <form method="post">
-            {% csrf_token %}
-            <button type="submit">Yes, delete</button>
-            <a href="{% url 'props list' %}">Cancel</a>
+    <link rel="stylesheet" href="{% static 'css/products_css/get_types.css' %}">
+    <section class="props-page props-form props-delete"><h1>{% trans "Confirm Delete" %}</h1>
+        <p>{% blocktrans with name=object.name %}Are you sure you want to delete: {{ name }}?{% endblocktrans %}</p>
+        <form method="post">{% csrf_token %}
+            <div class="props-actions">
+                <button class="props-button props-danger" type="submit">{% trans "Yes, delete" %}</button>
+                <a class="props-button props-secondary" href="{% url 'props list' %}">{% trans "Cancel" %}</a></div>
         </form>
-    </div>
+    </section>
 {% endblock %}

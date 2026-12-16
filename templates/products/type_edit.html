@@ -1,15 +1,13 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
-    <link rel="stylesheet" href="{% static 'css/products_css/type_edit.css' %}">
-    <div class="product-edit-container">
-        <h2>{{ object_props }} Edit</h2>
-        <form class="product-edit-form" method="post" action="#">
+    <link rel="stylesheet" href="{% static 'css/products_css/get_types.css' %}">
+    <section class="props-page props-form"><h1>{% trans "Edit property" %} — {{ object_props }}</h1>
+        <form method="post">{% csrf_token %}
             {{ form.as_div }}
-            {% csrf_token %}
-            <div>
-                <button type="submit">Edit</button>
-            </div>
+            <div class="props-actions">
+                <button class="props-button" type="submit">{% trans "Edit" %}</button>
+                <a class="props-button props-secondary" href="{% url 'props list' %}">{% trans "Cancel" %}</a></div>
         </form>
-    </div>
+    </section>
 {% endblock %}

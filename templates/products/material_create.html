@@ -1,18 +1,16 @@
 {% extends 'base/base.html' %}
+{% load static i18n %}
 {% block page_content %}
-{% load static %}
-    <link rel="stylesheet" href="{% static 'css/products_css/photo_create.css' %}">
-    <div class="photo-create-wrapper">
-        <div class="photo-create-card">
-            <h1>Add Product Material</h1>
-            <form method="post" action="{% url 'material create' %}" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form.as_div }}
-                <div class="form-actions">
-                    <button type="submit" class="submit-btn">Create</button>
-                    <a href="{% url 'superuser_panel' %}" class="cancel-btn">Cancel</a>
-                </div>
-            </form>
-        </div>
-    </div>
+    <link rel="stylesheet" href="{% static 'css/products_css/get_types.css' %}">
+    <section class="props-page props-form"><h1>{% trans "Add Product Material" %}</h1>
+        <form method="post" action="{% url 'material create' %}">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <div class="props-actions">
+                <button class="props-button" type="submit">{% trans "Create" %}</button>
+                <a class="props-button props-secondary" href="{% url 'superuser_panel' %}">{% trans "Cancel" %}</a><a
+                    class="props-button props-secondary"
+                    href="{% url 'props list' %}">{% trans "Back to properties" %}</a></div>
+        </form>
+    </section>
 {% endblock %}

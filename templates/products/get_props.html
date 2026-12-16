@@ -1,42 +1,59 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/products_css/get_types.css' %}">
-
-    <section><h1>{{ all_objects }}</h1></section>
-    <section class="all_prd">
-
-        <div class="card_container">
-            <h2>Types</h2>
-            {% for obj in types %}
-                <a class="btn-cart" href="{% url 'type edit' pk=obj.pk %}"><div class="card">
-                    <div class="product_name">
-                        <p>{{ obj.name }}</p>
-                    </div>
-                </div></a>
-            {% endfor %}
+    <section class="props-page">
+        <h1>{% trans "Product Properties" %}</h1>
+        {% if messages %}
+            <div class="props-messages">
+                {% for message in messages %}
+                    <p class="props-message{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %} props-message-error{% endif %}"
+                       role="alert">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="props-grid">
+            <section class="props-card"><h2>{% trans "Types" %}</h2>
+                <a class="props-button" href="{% url 'type create' %}">{% trans "Create type" %}</a>
+                <ul>
+                    {% for obj in types %}
+                        <li><span>{{ obj.name }}</span>
+                            <div class="props-actions"><a
+                                    href="{% url 'type edit' pk=obj.pk %}">{% trans "Edit" %}</a><a class="props-danger"
+                                                                                                    href="{% url 'type delete' pk=obj.pk %}">{% trans "Delete" %}</a>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li>{% trans "No entries yet." %}</li>{% endfor %}
+                </ul>
+            </section>
+            <section class="props-card"><h2>{% trans "Colors" %}</h2>
+                <a class="props-button" href="{% url 'color create' %}">{% trans "Create color" %}</a>
+                <ul>
+                    {% for obj in colors %}
+                        <li><span>{{ obj.name }}</span>
+                            <div class="props-actions"><a href="{% url 'color edit' pk=obj.pk %}">{% trans "Edit" %}</a><a
+                                    class="props-danger"
+                                    href="{% url 'color delete' pk=obj.pk %}">{% trans "Delete" %}</a></div>
+                        </li>
+                    {% empty %}
+                        <li>{% trans "No entries yet." %}</li>{% endfor %}
+                </ul>
+            </section>
+            <section class="props-card"><h2>{% trans "Materials" %}</h2>
+                <a class="props-button" href="{% url 'material create' %}">{% trans "Create material" %}</a>
+                <ul>
+                    {% for obj in materials %}
+                        <li><span>{{ obj.name }}</span>
+                            <div class="props-actions"><a
+                                    href="{% url 'material edit' pk=obj.pk %}">{% trans "Edit" %}</a><a
+                                    class="props-danger"
+                                    href="{% url 'material delete' pk=obj.pk %}">{% trans "Delete" %}</a></div>
+                        </li>
+                    {% empty %}
+                        <li>{% trans "No entries yet." %}</li>{% endfor %}
+                </ul>
+            </section>
         </div>
-
-        <div class="card_container">
-            <h2>Colors</h2>
-            {% for obj in colors %}
-                <a class="btn-cart" href="{% url 'color edit' pk=obj.pk %}"><div class="card">
-                    <div class="product_name">
-                        <p>{{ obj.name }}</p>
-                    </div>
-                </div></a>
-            {% endfor %}
-        </div>
-
-        <div class="card_container">
-            <h2>Materials</h2>
-            {% for obj in materials %}
-                <a class="btn-cart" href="{% url 'material edit' pk=obj.pk %}"><div class="card">
-                    <div class="product_name">
-                        <p>{{ obj.name }}</p>
-                    </div>
-                </div></a>
-            {% endfor %}
-        </div>
-    </section>
+        <a class="props-button props-back" href="{% url 'superuser_panel' %}">{% trans "Back to panel" %}</a></section>
 {% endblock %}

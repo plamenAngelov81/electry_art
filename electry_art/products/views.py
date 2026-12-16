@@ -1,3 +1,6 @@
+from django.contrib import messages
+from django.db.models.deletion import ProtectedError
+from django.utils.translation import gettext
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.http import Http404
@@ -111,10 +114,22 @@ class ProductTypeEditView(SuperuserRequiredMixin, PropsContextMixin, generic.Upd
     success_url = reverse_lazy('props list')
 
 
-class ProductTypeDeleteView(SuperuserRequiredMixin, generic.DeleteView):
-    model = ProductType
+class ProtectedPropertyDeleteView(SuperuserRequiredMixin, generic.DeleteView):
     template_name = 'products/props_delete.html'
     success_url = reverse_lazy('props list')
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, gettext(
+                "This property cannot be deleted because it is used by one or more products."
+            ))
+            return redirect(self.get_success_url())
+
+
+class ProductTypeDeleteView(ProtectedPropertyDeleteView):
+    model = ProductType
 
 
 # Product Material CRUD operations
@@ -132,10 +147,8 @@ class ProductMaterialEditView(SuperuserRequiredMixin, PropsContextMixin, generic
     success_url = reverse_lazy('props list')
 
 
-class ProductMaterialDeleteView(SuperuserRequiredMixin, generic.DeleteView):
+class ProductMaterialDeleteView(ProtectedPropertyDeleteView):
     model = ProductMaterial
-    template_name = 'products/props_delete.html'
-    success_url = reverse_lazy('props list')
 
 
 # Product colors CRUD operations
@@ -153,10 +166,8 @@ class ProductColorEditView(SuperuserRequiredMixin, PropsContextMixin, generic.Up
     success_url = reverse_lazy('props list')
 
 
-class ProductColorDeleteView(SuperuserRequiredMixin, generic.DeleteView):
+class ProductColorDeleteView(ProtectedPropertyDeleteView):
     model = ProductColor
-    template_name = 'products/props_delete.html'
-    success_url = reverse_lazy('props list')
 
 
 # Photos

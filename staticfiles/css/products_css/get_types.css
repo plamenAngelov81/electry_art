@@ -1,68 +1,173 @@
-
-.all_prd {
-    display: flex;
-    flex-direction: column;
-    width: 90%;
-    margin: 0 auto;
-    padding: 20px;
-    gap: 20px;
+.props-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 24px;
+    color: #2b2017;
+    box-sizing: border-box;
 }
 
-.card_container {
+.props-page h1, .props-page h2 {
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.props-card, .props-form {
+    background: white;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px #2b201710;
+}
+
+.props-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.props-card li {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 24px;
-
-}
-
-/* Card styling */
-.card {
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    /*width: calc(20% - 20px); !* still 5 per row *!*/
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 12px; /* slightly more padding */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eadfce;
+    overflow-wrap: anywhere;
+}
+
+.props-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.props-page a {
+    color: #2b2017;
+}
+
+.props-page .props-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #eadfce;
+    border-radius: 24px;
+    background: #d5a05b;
+    color: #2b2017;
+    text-decoration: none;
+    font: inherit;
     text-align: center;
-}
-
-.card:hover {
-    /*transform: translateY(-5px);*/
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-}
-
-
-.product_name{
-    align-self: flex-start;
-}
-
-.product_name p {
-    color: black;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-
-
-/* Add to cart button */
-.card form button {
-    background-color: #ffffff;
-    color: black;
-    padding: 6px 10px;
-    border: 1px solid grey;
-    border-radius: 6px;
     cursor: pointer;
-    font-size: 0.85rem;
-    transition: background-color 0.3s ease;
+    box-sizing: border-box;
 }
 
-.card form button:hover {
-    background-color: #e5e8e5;
+.props-page .props-button:hover {
+    background: #ffcf8a;
 }
 
+.props-card > .props-button {
+    width: 100%;
+}
 
+.props-page .props-secondary {
+    background: #fffaf4;
+}
+
+.props-page .props-danger {
+    color: #b00020;
+}
+
+.props-page button.props-danger {
+    background: #b00020;
+    color: white;
+}
+
+.props-page button.props-danger:hover {
+    background: #850018;
+}
+
+.props-back {
+    margin-top: 24px;
+}
+
+.props-form {
+    max-width: 700px;
+    width: calc(100% - 32px);
+}
+
+.props-form form {
+    display: grid;
+    gap: 18px;
+}
+
+.props-form label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.props-form input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #eadfce;
+    border-radius: 9px;
+    background: #fffaf4;
+    font: inherit;
+}
+
+.props-form input:focus {
+    outline: 2px solid #d5a05b;
+}
+
+.props-form .errorlist {
+    color: #b00020;
+}
+
+/* Delete confirmation only. */
+.props-delete > p {
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
+}
+
+.props-page.props-delete .props-button {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .props-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .props-page {
+        padding: 16px;
+    }
+}
+
+.props-messages {
+    margin-bottom: 24px;
+}
+
+.props-message {
+    margin: 0 0 10px;
+    padding: 18px 24px;
+    border: 1px solid #eadfce;
+    border-radius: 12px;
+    background: #fffaf4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.props-message-error {
+    background: #fff2f2;
+    border-color: #d7a0a0;
+    color: #921b1b;
+    font-weight: 600;
+}

@@ -50,6 +50,7 @@ class BaseModel(models.Model):
 
 class ProductTypeMaterialColor(models.Model):
     name = models.CharField(
+        verbose_name=gettext_lazy("Name"),
         max_length=30,
         validators=[MinLengthValidator(3)],
         null=False,

@@ -8,12 +8,13 @@ class SuperuserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     """
     Allows access only to authenticated superusers.
     """
-    raise_exception = True  # -> 403
+    raise_exception = True
 
     def test_func(self):
         return self.request.user.is_superuser
 
     def handle_no_permission(self):
+        # Conceal restricted endpoints by returning 404 instead of 403.
         raise Http404
 
 

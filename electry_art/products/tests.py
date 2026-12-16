@@ -205,3 +205,37 @@ class ProductSlugConcurrencyIssue31Tests(ProductFixtureMixin, TransactionTestCas
         self.assertEqual(len(set(slugs)), 2)
         self.assertIn('race-art', slugs)
         self.assertTrue(any(s.startswith('race-art--') for s in slugs))
+
+
+class ProductPropertyProtectedDeleteTests(ProductFixtureMixin, TestCase):
+    def setUp(self):
+        self.prepare_products()
+        self.product = self.make_product()
+        self.admin = get_user_model().objects.create_superuser(
+            username='props_delete_admin', email='props_delete@example.com',
+            password='test-pass-props'
+        )
+        self.client.force_login(self.admin)
+
+    def assert_protected_property(self, route, obj, field):
+        expected = {
+            'en': 'This property cannot be deleted because it is used by one or more products.',
+            'bg': 'Характеристиката не може да бъде изтрита, тъй като се използва от един или повече продукти.',
+        }
+        for language, message in expected.items():
+            with self.subTest(language=language), override(language):
+                response = self.client.post(reverse(route, kwargs={'pk': obj.pk}), follow=True)
+                self.assertRedirects(response, reverse('props list'))
+                self.assertContains(response, message)
+                self.assertTrue(type(obj).objects.filter(pk=obj.pk).exists())
+                self.product.refresh_from_db()
+                self.assertEqual(getattr(self.product, field), obj.pk)
+
+    def test_used_type_cannot_be_deleted(self):
+        self.assert_protected_property('type delete', self.category, 'type_id')
+
+    def test_used_color_cannot_be_deleted(self):
+        self.assert_protected_property('color delete', self.color, 'color_id')
+
+    def test_used_material_cannot_be_deleted(self):
+        self.assert_protected_property('material delete', self.material, 'material_id')
