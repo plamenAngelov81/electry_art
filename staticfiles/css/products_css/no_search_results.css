@@ -1,17 +1,73 @@
-.no-results {
+.super-panel {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.super-panel h2 {
+    text-align: center;
+    color: #2b2017;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.super-panel .serial-search-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+}
+
+.super-panel .serial-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #eadfce;
+    border-radius: 10px;
+    background: #fffaf4;
+    font: inherit;
+}
+
+.super-panel .serial-input:focus {
+    outline: 2px solid #d5a05b;
+}
+
+.super-panel .serial-btn, .super-panel .no-results .action-btn {
+    background: #d5a05b;
+    color: #2b2017;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 18px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.super-panel .serial-btn:hover, .super-panel .no-results .action-btn:hover {
+    background: #ffcf8a;
+}
+
+.super-panel .no-results {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
     padding: 24px 0;
     color: #6b6b6b;
-    font-size: 1.05rem;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
-.no-results strong {
-    color: #1a140b;
+.super-panel .no-results strong {
+    color: #2b2017;
 }
 
-.no-results .action-btn {
-    max-width: 200px;
+@media (max-width: 640px) {
+    .super-panel {
+        padding: 16px;
+    }
 }

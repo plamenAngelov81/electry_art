@@ -14,8 +14,8 @@ class BaseCreateForm(forms.ModelForm):
         self.fields['name_en'].required = True
         self.fields['description_en'].required = True
 
-        self.fields['name_bg'].required = False
-        self.fields['description_bg'].required = False
+        self.fields['name_bg'].required = True
+        self.fields['description_bg'].required = True
 
 
 class ProductCreateForm(BaseCreateForm):

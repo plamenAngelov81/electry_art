@@ -79,24 +79,24 @@
                 </div>
 
                 <div class="pd-price-row">
-                    <div class="pd-price">{{ object.price }} €</div>
+                    <div class="pd-price">{{ object.price }} EUR</div>
                 </div>
 
                 <div class="pd-cta">
                     <form method="post" action="{% url 'add_to_cart' pk=object.pk %}">
                         {% csrf_token %}
                         <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                        <button type="submit" class="btn btn-primary">🛒 {% trans "Add to cart" %}</button>
+                        <button type="submit" class="btn btn-primary"{% if not object.is_available %} disabled{% endif %}>🛒 {% trans "Add" %}</button>
                     </form>
 
                     {% if user.is_authenticated %}
                         <form method="post" action="{% url 'toggle_like' pk=object.pk %}">
                             {% csrf_token %}
-                            {#                            {% if user_liked %}#}
-                            {#                                <button type="submit" class="btn btn-like liked">❤️ {{ object.like_count }}</button>#}
-                            {#                            {% else %}#}
-                            {#                                <button type="submit" class="btn btn-like">🤍 {{ object.like_count }}</button>#}
-                            {#                            {% endif %}#}
+
+
+
+
+
                             <button type="submit" class="btn btn-like {% if user_liked %}liked{% endif %}">
                                 {% if user_liked %}❤️{% else %}🤍{% endif %} {{ object.like_count }}
                             </button>
@@ -110,7 +110,7 @@
                     <div class="pd-spec"><span>{% trans "Color" %}</span><strong>{{ object.color }}</strong></div>
                     <div class="pd-spec"><span>{% trans "Material" %}</span><strong>{{ object.material }}</strong></div>
                     <div class="pd-spec"><span>{% trans "Size" %}</span><strong>{{ object.size }}</strong></div>
-                    <div class="pd-spec"><span>{% trans "Weight" %}</span><strong>{{ object.weight }} kg</strong></div>
+                    <div class="pd-spec"><span>{% trans "Weight" %}</span><strong>{{ object.weight }} {% trans "kg" %}</strong></div>
                 </div>
 
             </aside>
@@ -155,7 +155,7 @@
                             <div class="card-empty">{% trans "No image" %}</div>
                         {% endif %}
                         <div class="card-title">{{ prd.name }}</div>
-                        <div class="card-price">{{ prd.price }} €</div>
+                        <div class="card-price">{{ prd.price }} EUR</div>
                     </a>
                 </article>
             {% endfor %}

@@ -3,7 +3,7 @@ from django.conf import settings
 from django.db import connections, models, router, transaction
 from django.db.models.functions import Lower, NullIf, Trim
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy
 
 
 def _slug_base(name, fallback, max_length):
@@ -38,7 +38,7 @@ def _preserve_slug(instance, using):
 
 class BaseModel(models.Model):
     product_image = models.ImageField(
-        verbose_name='Product Image',
+        verbose_name=gettext_lazy("Product Image"),
         null=True,
         blank=True,
     )
@@ -72,12 +72,12 @@ class ProductType(ProductTypeMaterialColor):
                                    name="product_type_slug_ascii"),
             models.UniqueConstraint(NullIf(Lower(Trim("name_en")), models.Value("")),
                                     name="product_type_name_en_unique",
-                                    violation_error_message=_(
+                                    violation_error_message=gettext_lazy(
                                         "A category with this English name already exists."
                                     )),
             models.UniqueConstraint(NullIf(Lower(Trim("name_bg")), models.Value("")),
                                     name="product_type_name_bg_unique",
-                                    violation_error_message=_(
+                                    violation_error_message=gettext_lazy(
                                         "A category with this Bulgarian name already exists."
                                     )),
         ]
@@ -114,7 +114,7 @@ class ProductColor(ProductTypeMaterialColor):
 class Product(BaseModel):
     name = models.CharField(
         max_length=300,
-        verbose_name='Product Name',
+        verbose_name=gettext_lazy("Product Name"),
         validators=[MinLengthValidator(2)],
         null=True,
         blank=True
@@ -122,7 +122,7 @@ class Product(BaseModel):
 
     serial_number = models.CharField(
         max_length=20,
-        verbose_name='Serial Number',
+        verbose_name=gettext_lazy("Serial Number"),
         validators=[MinLengthValidator(5)],
         unique=True,
         null=False,
@@ -131,19 +131,21 @@ class Product(BaseModel):
 
     type = models.ForeignKey(
         ProductType,
+        verbose_name=gettext_lazy("Type"),
         on_delete=models.PROTECT,
         null=False,
         blank=False
     )
 
     description = models.TextField(
-        verbose_name='Description',
+        verbose_name=gettext_lazy("Description"),
         null=True,
         blank=True
     )
 
     material = models.ForeignKey(
         ProductMaterial,
+        verbose_name=gettext_lazy("Material"),
         on_delete=models.PROTECT,
         null=False,
         blank=False
@@ -151,6 +153,7 @@ class Product(BaseModel):
 
     color = models.ForeignKey(
         ProductColor,
+        verbose_name=gettext_lazy("Color"),
         on_delete=models.PROTECT,
         null=False,
         blank=False
@@ -158,14 +161,14 @@ class Product(BaseModel):
 
     size = models.CharField(
         max_length=30,
-        verbose_name='Size',
+        verbose_name=gettext_lazy("Size"),
         validators=[MinLengthValidator(5)],
         null=False,
         blank=False
     )
 
     weight = models.DecimalField(
-        verbose_name='Weight',
+        verbose_name=gettext_lazy("Weight (kg)"),
         validators=[MinValueValidator(0.001)],
         max_digits=8,
         decimal_places=3,
@@ -174,7 +177,7 @@ class Product(BaseModel):
     )
 
     price = models.DecimalField(
-        verbose_name='Price',
+        verbose_name=gettext_lazy("Price (EUR)"),
         max_digits=10,
         decimal_places=2,
         validators=[MinValueValidator(0.01)],
@@ -191,13 +194,14 @@ class Product(BaseModel):
     )
 
     is_available = models.BooleanField(
-        verbose_name='Is Available',
+        verbose_name=gettext_lazy("Is Available"),
         null=False,
         blank=False,
         default=True
     )
 
     url_link = models.URLField(
+        verbose_name=gettext_lazy("URL Link"),
         null=True,
         blank=True,
     )
@@ -205,7 +209,7 @@ class Product(BaseModel):
     slug = models.SlugField(max_length=255, unique=True, editable=False)
 
     product_image = models.ImageField(
-        verbose_name="Product Image",
+        verbose_name=gettext_lazy("Product Image"),
         null=False,
         blank=False,
     )

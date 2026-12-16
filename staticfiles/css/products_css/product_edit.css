@@ -1,74 +1,96 @@
-/* Container */
 .product-edit-container {
     max-width: 900px;
     margin: 40px auto;
-    padding: 30px;
-    background-color: #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    border-radius: 12px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+    box-sizing: border-box;
 }
 
-/* Heading */
 .product-edit-container h2 {
     text-align: center;
-    margin-bottom: 25px;
-    color: #333;
+    margin: 0 0 25px;
+    color: #2b2017;
+    font-weight: 600;
 }
 
-/* Two-column form layout */
 .product-edit-form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* Form fields */
-.product-edit-form .form-group {
+.product-edit-form > div {
     display: flex;
     flex-direction: column;
-}
-
-.product-edit-form div {
-    display: flex;
-    flex-direction: column;
-
+    min-width: 0;
+    gap: 6px;
+    overflow-wrap: anywhere;
 }
 
 .product-edit-form label {
-    margin-bottom: 5px;
-    font-weight: bold;
+    font-weight: 600;
     color: #555;
 }
 
-.product-edit-form input,
-.product-edit-form textarea,
-.product-edit-form select {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    background-color: #fafafa;
-}
-
-/* Full-width field (e.g. description) */
-.product-edit-form .full-width {
-    grid-column: span 2;
-}
-
-/* Button */
-.product-edit-form button {
-    grid-column: span 2;
+.product-edit-form input:not([type="checkbox"]), .product-edit-form textarea, .product-edit-form select {
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: background-color 0.3s ease;
+    border: 1px solid #eadfce;
+    border-radius: 10px;
+    background: #fffaf4;
+    font: inherit;
 }
 
-.product-edit-form button:hover {
-    background-color: #0056b3;
+.product-edit-form input:focus, .product-edit-form textarea:focus, .product-edit-form select:focus {
+    outline: 2px solid #d5a05b;
+}
+
+.product-edit-form input[type="checkbox"] {
+    align-self: flex-start;
+}
+
+.product-edit-form .errorlist {
+    color: #b00020;
+}
+
+.product-edit-form .full-width, .product-edit-form > div:last-of-type {
+    grid-column: 1 / -1;
+}
+
+.product-edit-form button, .product-edit-photo-btn {
+    display: block;
+    padding: 12px 20px;
+    background: #d5a05b;
+    color: #2b2017;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.product-edit-photo-btn {
+    margin-top: 16px;
+    background: #fffaf4;
+    border: 1px solid #eadfce;
+}
+
+.product-edit-form button:hover, .product-edit-photo-btn:hover {
+    background: #ffcf8a;
+}
+
+@media (max-width: 640px) {
+    .product-edit-container {
+        padding: 16px;
+    }
+
+    .product-edit-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

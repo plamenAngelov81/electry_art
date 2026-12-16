@@ -802,10 +802,12 @@ msgid "Serial Number"
 msgstr "Сериен номер"
 
 #: templates/products/product_details.html
+#: electry_art/products/models.py:156
 msgid "Color"
 msgstr "Цвят"
 
 #: templates/products/product_details.html
+#: electry_art/products/models.py:148
 msgid "Material"
 msgstr "Материал"
 
@@ -1678,3 +1680,76 @@ msgstr "Няма намерени резултати."
 #: electry_art/products/views.py:33 electry_art/products/views.py:71
 msgid "All Products"
 msgstr "Всички продукти"
+
+#: electry_art/products/models.py:41 electry_art/products/models.py:208
+msgid "Product Image"
+msgstr "Изображение на продукта"
+
+#: electry_art/products/models.py:117
+msgid "Product Name"
+msgstr "Име на продукта"
+
+#: electry_art/products/models.py:194
+msgid "Is Available"
+msgstr "Наличен"
+
+#: electry_art/products/forms.py:57
+msgid "A main product image is required."
+msgstr "Основното изображение на продукта е задължително."
+
+#: templates/products/product_create.html:11
+msgid "Create New Product"
+msgstr "Създаване на нов продукт"
+
+#: templates/products/product_create.html:27
+msgid "Create Product"
+msgstr "Създай продукт"
+
+#: templates/products/product_edit.html:7
+msgid "Product Edit"
+msgstr "Редактиране на продукт"
+
+#: templates/products/product_edit.html:15
+msgid "Add More Photos"
+msgstr "Добави още снимки"
+
+#: templates/products/product_details.html:89
+msgid "Add"
+msgstr "Добави"
+
+#: templates/products/product_details.html:113
+msgid "kg"
+msgstr "кг"
+
+#: templates/products/product_serial_search.html:9
+msgid "Serial Number Search"
+msgstr "Търсене по сериен номер"
+
+#: templates/products/product_serial_search.html:16
+msgid "Serial number..."
+msgstr "Сериен номер..."
+
+#: templates/products/product_serial_search.html:25
+#, python-format
+msgid "No product found for <strong>%(serial_number)s</strong>."
+msgstr "Няма намерен продукт за <strong>%(serial_number)s</strong>."
+
+#: templates/products/product_serial_search.html:20
+msgid "Search"
+msgstr "Търсене"
+
+#: electry_art/products/models.py:134
+msgid "Type"
+msgstr "Тип"
+
+#: electry_art/products/models.py:204
+msgid "URL Link"
+msgstr "URL връзка"
+
+#: electry_art/products/models.py:171
+msgid "Weight (kg)"
+msgstr "Тегло (кг)"
+
+#: electry_art/products/models.py:180
+msgid "Price (EUR)"
+msgstr "Цена (EUR)"

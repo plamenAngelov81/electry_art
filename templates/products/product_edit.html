@@ -1,16 +1,17 @@
 {% extends 'base/base.html' %}
 {% load static %}
+{% load i18n %}
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/products_css/product_edit.css' %}">
     <div class="product-edit-container">
-        <h2>Product Edit</h2>
+        <h2>{% trans "Product Edit" %}</h2>
         <form class="product-edit-form" method="post" action="{% url 'product edit' pk=object.pk %}" enctype="multipart/form-data">
             {{ form.as_div }}
             {% csrf_token %}
             <div>
-                <button type="submit">Edit</button>
+                <button type="submit">{% trans "Edit" %}</button>
             </div>
         </form>
-        <a href="{% url 'photo create' %}">Add More Photos</a>
+        <a class="product-edit-photo-btn" href="{% url 'photo create' %}">{% trans "Add More Photos" %}</a>
     </div>
 {% endblock %}

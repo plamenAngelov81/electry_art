@@ -1,29 +1,29 @@
 {% extends 'base/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_content %}
 <link rel="stylesheet" href="{% static 'css/products_css/no_search_results.css' %}">
 
 <section class="super-panel">
-    <h2>Serial Number Search</h2>
+    <h2>{% trans "Serial Number Search" %}</h2>
 
-    <form method="get" action="" class="action-btn serial-search-form"
-          style="width:100%;box-sizing:border-box;margin-bottom:24px;">
+    <form method="get" action="" class="serial-search-form">
         <input
             type="text"
             name="serial_number"
             value="{{ serial_number }}"
-            placeholder="Serial number..."
+            placeholder="{% trans 'Serial number...' %}"
             class="serial-input"
             autofocus
         >
-        <button type="submit" class="serial-btn">🔍</button>
+        <button type="submit" class="serial-btn" aria-label="{% trans 'Search' %}">🔍</button>
     </form>
 
     {% if searched and no_results %}
         <div class="no-results">
-            <p>No product found for <strong>{{ serial_number }}</strong>.</p>
-            <a href="{% url 'superuser_panel' %}" class="action-btn">← Back to panel</a>
+            <p>{% blocktrans %}No product found for <strong>{{ serial_number }}</strong>.{% endblocktrans %}</p>
+            <a href="{% url 'superuser_panel' %}" class="action-btn">← {% trans "Back to panel" %}</a>
         </div>
     {% endif %}
 

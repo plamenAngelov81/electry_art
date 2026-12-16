@@ -222,7 +222,7 @@ class ProductDetailsView(generic.DetailView):
         context["photos"] = photos
         context["new_products"] = new_products
 
-        context["breadcrumbs"] = context["breadcrumbs"] = Breadcrumbs.products_path() + [
+        context["breadcrumbs"] = Breadcrumbs.products_path() + [
             Breadcrumbs.item(self.object.name),
         ]
 
