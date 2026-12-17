@@ -1,20 +1,16 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
-    <link rel="stylesheet" href="{% static 'css/products_css/photo_create.css' %}">
-
-    <div class="photo-create-wrapper">
-        <div class="photo-create-card">
-            <h1>Add Photo</h1>
-            <form method="post" action="{% url 'photo create' %}" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form.as_div }}
-
-                <div class="form-actions">
-                    <button type="submit" class="submit-btn">Add Photo</button>
-                    <a href="{% url 'product list' %}" class="cancel-btn">Cancel</a>
-                </div>
-            </form>
-        </div>
-    </div>
+    <link rel="stylesheet" href="{% static 'css/products_css/photo_form.css' %}">
+    <section class="photo-form-card">
+        <h1>{% trans "Add Photo" %}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <div class="photo-form-actions">
+                <button type="submit">{% trans "Add Photo" %}</button>
+                <a href="{% url 'product list' %}">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </section>
 {% endblock %}

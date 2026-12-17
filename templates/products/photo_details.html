@@ -1,24 +1,5 @@
-{#{% extends 'base/base.html' %}#}
-{#{% load static %}#}
-{##}
-{#{% block page_content %}#}
-{#    <link rel="stylesheet" href="{% static 'css/products_css/photo_details.css' %}">#}
-{##}
-{#    <div class="photo-details-container">#}
-{#        <h2>Photo Details</h2>#}
-{#        <div class="photo-name">{{ object.photo_name }}</div>#}
-{#        <img src="{{ object.product_image.url }}" alt="{{ object.photo_name }}">#}
-{#        <div>#}
-{#            <a href="{% url 'photo edit' product_pk=product.pk pk=object.pk %}">Edit Photo</a>#}
-{#            <a class="btn-delete" href="{% url 'photo delete' product_pk=object.product.pk pk=object.pk %}">Photo Delete</a>#}
-{#            <a class="btn-ghost" href="{% url 'product details' slug=object.product.slug %}">Back</a>#}
-{#        </div>#}
-{#    </div>#}
-{#{% endblock %}#}
-
-
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/products_css/photo_details.css' %}">
@@ -30,7 +11,7 @@
             <!-- Header -->
             <header class="pd-admin-header">
                 <div>
-                    <h1>Photo Details</h1>
+                    <h1>{% trans "Photo Details" %}</h1>
                     <p class="pd-subtitle" title="{{ object.photo_name }}">
                         {{ object.photo_name }}
                     </p>
@@ -39,17 +20,17 @@
                 <div class="pd-actions">
                     <a class="btn btn-ghost"
                        href="{% url 'product details' slug=object.product.slug %}">
-                        ← Back to product
+                        {% trans "Back to product" %}
                     </a>
 
                     <a class="btn btn-edit"
                        href="{% url 'photo edit' product_pk=product.pk pk=object.pk %}">
-                        ✏️ Edit
+                        {% trans "Edit" %}
                     </a>
 
                     <a class="btn btn-danger"
                        href="{% url 'photo delete' product_pk=object.product.pk pk=object.pk %}">
-                        🗑 Delete
+                        {% trans "Delete" %}
                     </a>
                 </div>
             </header>
@@ -59,37 +40,40 @@
 
                 <!-- Preview -->
                 <div class="pd-preview">
-                    <img src="{{ object.product_image.url }}"
-                         alt="{{ object.photo_name }}">
+                    {% if object.product_image %}
+                        <img src="{{ object.product_image.url }}" alt="{{ object.photo_name }}">
+                    {% else %}
+                        <p>{% trans "No image available." %}</p>
+                    {% endif %}
                 </div>
 
                 <!-- Meta -->
                 <aside class="pd-meta">
-                    <h3>Meta Information</h3>
+                    <h3>{% trans "Meta Information" %}</h3>
 
                     <div class="pd-meta-row">
-                        <span>Photo ID</span>
+                        <span>{% trans "Photo ID" %}</span>
                         <strong>{{ object.pk }}</strong>
                     </div>
 
                     <div class="pd-meta-row">
-                        <span>Photo name</span>
+                        <span>{% trans "Photo Name" %}</span>
                         <strong>{{ object.photo_name }}</strong>
                     </div>
 
                     <div class="pd-meta-row">
-                        <span>Product</span>
+                        <span>{% trans "Product" %}</span>
                         <strong>{{ object.product.name }}</strong>
                     </div>
 
                     <div class="pd-meta-row">
-                        <span>Product ID</span>
+                        <span>{% trans "Product ID" %}</span>
                         <strong>{{ object.product.pk }}</strong>
                     </div>
 
                     {% if object.product_image %}
                         <div class="pd-meta-row">
-                            <span>File</span>
+                            <span>{% trans "File" %}</span>
                             <strong>{{ object.product_image.name }}</strong>
                         </div>
                     {% endif %}

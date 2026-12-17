@@ -251,7 +251,7 @@ class Product(BaseModel):
 
 class ProductPhoto(BaseModel):
     photo_name = models.CharField(
-        verbose_name='Photo Name',
+        verbose_name=gettext_lazy("Photo Name"),
         max_length=30,
         null=False,
         blank=False,
@@ -260,6 +260,7 @@ class ProductPhoto(BaseModel):
 
     product = models.ForeignKey(
         Product,
+        verbose_name=gettext_lazy("Product"),
         on_delete=models.CASCADE,
         null=False,
         blank=False

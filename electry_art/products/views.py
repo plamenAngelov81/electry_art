@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy
 from django.views import generic, View
 
 from electry_art.core.breadcrumbs import Breadcrumbs
-from electry_art.products.forms import ProductCreateForm, ProductEditForm, PhotoCreateForm, TypeCreateForm, \
+from electry_art.products.forms import ProductCreateForm, ProductEditForm, PhotoCreateForm, PhotoEditForm, TypeCreateForm, \
     MaterialCreateForm, ColorCreateForm
 from electry_art.products.models import Product, ProductPhoto, Like, ProductType, ProductMaterial, ProductColor
 from electry_art.products.product_mixins.product_mixins import LikedIdsContextMixin, PropsContextMixin, \
@@ -178,7 +178,7 @@ class PhotoCreateView(SuperuserRequiredMixin, generic.CreateView):
     success_url = reverse_lazy('photo create')
 
 
-class PhotoDetailsView(generic.DetailView):
+class PhotoDetailsView(SuperuserRequiredMixin, generic.DetailView):
     template_name = 'products/photo_details.html'
     model = ProductPhoto
 
@@ -193,8 +193,11 @@ class PhotoDetailsView(generic.DetailView):
 
 class PhotoEditView(SuperuserRequiredMixin, generic.UpdateView):
     model = ProductPhoto
-    fields = ['photo_name', 'product_image']
+    form_class = PhotoEditForm
     template_name = 'products/photo_edit.html'
+
+    def get_queryset(self):
+        return ProductPhoto.objects.filter(product__pk=self.kwargs['product_pk'])
 
     def get_success_url(self):
         return reverse_lazy('product details', kwargs={'slug': self.object.product.slug})
@@ -204,6 +207,9 @@ class PhotoEditView(SuperuserRequiredMixin, generic.UpdateView):
 class PhotoDeleteView(SuperuserRequiredMixin, generic.DeleteView):
     model = ProductPhoto
     template_name = 'products/photo_confirm_delete.html'
+
+    def get_queryset(self):
+        return ProductPhoto.objects.filter(product__pk=self.kwargs['product_pk'])
 
     def get_success_url(self):
         return reverse('product details', kwargs={'slug': self.object.product.slug})

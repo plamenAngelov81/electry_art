@@ -239,3 +239,64 @@ class ProductPropertyProtectedDeleteTests(ProductFixtureMixin, TestCase):
 
     def test_used_material_cannot_be_deleted(self):
         self.assert_protected_property('material delete', self.material, 'material_id')
+
+
+class ProductPhotoTests(ProductFixtureMixin, TestCase):
+    def setUp(self):
+        from electry_art.products.models import ProductPhoto
+        self.prepare_products()
+        self.product = self.make_product()
+        self.other = self.make_product('PHOTO-OTHER')
+        self.photo = ProductPhoto.objects.create(
+            product=self.product, photo_name='Front', product_image='tests/front.png'
+        )
+        self.admin = get_user_model().objects.create_superuser(
+            username='photo_admin', email='photo@example.com', password='test-photo'
+        )
+
+    def photo_url(self, route, product=None):
+        return reverse(route, kwargs={'product_pk': (product or self.product).pk,
+                                      'pk': self.photo.pk})
+
+    def test_photo_details_requires_superuser(self):
+        self.assertEqual(self.client.get(self.photo_url('photo details')).status_code, 404)
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.get(self.photo_url('photo details')).status_code, 200)
+
+    def test_mismatched_product_rejected(self):
+        self.client.force_login(self.admin)
+        for route in ('photo details', 'photo edit', 'photo delete'):
+            with self.subTest(route=route):
+                self.assertEqual(self.client.get(self.photo_url(route, self.other)).status_code, 404)
+        for route in ('photo edit', 'photo delete'):
+            self.assertEqual(self.client.post(self.photo_url(route, self.other)).status_code, 404)
+        self.photo.refresh_from_db()
+
+    def test_create_requires_image(self):
+        from electry_art.products.forms import PhotoCreateForm
+        form = PhotoCreateForm(data={'photo_name': 'Front', 'product': self.product.pk})
+        self.assertFalse(form.is_valid())
+        self.assertIn('product_image', form.errors)
+
+    def test_edit_retains_image(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(self.photo_url('photo edit'), {'photo_name': 'New front'})
+        self.assertRedirects(response, reverse('product details', kwargs={'slug': self.product.slug}), fetch_redirect_response=False)
+        self.photo.refresh_from_db()
+        self.assertEqual(self.photo.photo_name, 'New front')
+        self.assertEqual(self.photo.product_image.name, 'tests/front.png')
+
+    def test_delete_preserves_physical_file(self):
+        from tempfile import TemporaryDirectory
+        from django.core.files.base import ContentFile
+        from django.test import override_settings
+        from electry_art.products.models import ProductPhoto
+        self.client.force_login(self.admin)
+        with TemporaryDirectory() as directory, override_settings(MEDIA_ROOT=directory):
+            self.photo.product_image.save('front.png', ContentFile(b'test file'))
+            storage = self.photo.product_image.storage
+            name = self.photo.product_image.name
+            response = self.client.post(self.photo_url('photo delete'))
+            self.assertRedirects(response, reverse('product details', kwargs={'slug': self.product.slug}), fetch_redirect_response=False)
+            self.assertFalse(ProductPhoto.objects.filter(pk=self.photo.pk).exists())
+            self.assertTrue(storage.exists(name))

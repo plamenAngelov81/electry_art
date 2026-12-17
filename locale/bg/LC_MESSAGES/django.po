@@ -790,6 +790,7 @@ msgid "Out of stock"
 msgstr "Изчерпан"
 
 #: templates/products/product_details.html
+#: templates/products/photo_details.html:28
 msgid "Edit"
 msgstr "Редактирай"
 
@@ -1094,6 +1095,7 @@ msgid "My Shopping Cart"
 msgstr "Моята количка"
 
 #: templates/cart/cart.html:26 electry_art/cart/views.py:5 electry_art/cart/views.py:62 electry_art/cart/views.py:105 electry_art/cart/views.py:108 electry_art/cart/views.py:178
+#: electry_art/products/models.py:263 templates/products/photo_details.html:65
 msgid "Product"
 msgstr "Продукт"
 
@@ -1262,6 +1264,7 @@ msgid "Back to panel"
 msgstr "Назад към панела"
 
 #: templates/orders/order_edit.html:90
+#: templates/products/create_photo.html:12 templates/products/photo_edit.html:12 templates/products/photo_confirm_delete.html:11
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -1434,6 +1437,7 @@ msgid "Remaining"
 msgstr "Оставащо количество"
 
 #: templates/orders/order_edit.html:86
+#: templates/products/photo_edit.html:11
 msgid "Save Changes"
 msgstr "Запази промените"
 
@@ -1767,6 +1771,7 @@ msgid "Create type"
 msgstr "Създай тип"
 
 #: templates/products/get_props.html:12 templates/products/get_props.html:19 templates/products/get_props.html:26
+#: templates/products/photo_details.html:33
 msgid "Delete"
 msgstr "Изтрий"
 
@@ -1811,10 +1816,12 @@ msgid "Edit property"
 msgstr "Редактиране на характеристика"
 
 #: templates/products/props_delete.html:5
+#: templates/products/photo_confirm_delete.html:6
 msgid "Confirm Delete"
 msgstr "Потвърждение за изтриване"
 
 #: templates/products/props_delete.html:7
+#: templates/products/photo_confirm_delete.html:10
 msgid "Yes, delete"
 msgstr "Да, изтрий"
 
@@ -1830,3 +1837,48 @@ msgstr "Име"
 #: electry_art/products/views.py:125
 msgid "This property cannot be deleted because it is used by one or more products."
 msgstr "Характеристиката не може да бъде изтрита, тъй като се използва от един или повече продукти."
+
+#: templates/products/create_photo.html:6 templates/products/create_photo.html:11
+msgid "Add Photo"
+msgstr "Добави снимка"
+
+#: templates/products/photo_edit.html:6
+msgid "Edit Photo"
+msgstr "Редактиране на снимка"
+
+#: templates/products/photo_details.html:14
+msgid "Photo Details"
+msgstr "Детайли на снимката"
+
+#: templates/products/photo_details.html:23
+msgid "Back to product"
+msgstr "Обратно към продукта"
+
+#: templates/products/photo_details.html:52
+msgid "Meta Information"
+msgstr "Информация за снимката"
+
+#: templates/products/photo_details.html:55
+msgid "Photo ID"
+msgstr "ID на снимката"
+
+#: electry_art/products/models.py:254 templates/products/photo_details.html:60
+msgid "Photo Name"
+msgstr "Име на снимката"
+
+#: templates/products/photo_details.html:70
+msgid "Product ID"
+msgstr "ID на продукта"
+
+#: templates/products/photo_details.html:76
+msgid "File"
+msgstr "Файл"
+
+#: templates/products/photo_details.html:46
+msgid "No image available."
+msgstr "Няма налично изображение."
+
+#: templates/products/photo_confirm_delete.html:7
+#, python-format
+msgid "Are you sure you want to delete this photo: %(photo_name)s?"
+msgstr "Сигурни ли сте, че искате да изтриете тази снимка: %(photo_name)s?"

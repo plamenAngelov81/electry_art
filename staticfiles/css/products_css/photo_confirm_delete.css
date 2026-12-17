@@ -1,46 +1,67 @@
-.confirm-delete-container {
-    max-width: 500px;
+.photo-delete-card {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 520px;
     margin: 40px auto;
-    padding: 30px;
-    background-color: #f9f9f9;
-    border: 2px solid #ccc;
+    padding: 28px;
+    background: #fffaf4;
+    border: 1px solid #eadfce;
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    font-family: Arial, sans-serif;
+    color: #2b2017;
+    overflow-wrap: anywhere;
 }
 
-.confirm-delete-container h2 {
-    margin-bottom: 20px;
-    color: #d9534f;
+.photo-delete-card h1 {
+    color: #b00020;
+    font-size: 1.6rem;
+    font-weight: 600;
 }
 
-.confirm-delete-container p {
-    font-size: 16px;
-    margin-bottom: 25px;
+.photo-delete-card p {
+    margin: 20px 0 28px;
 }
 
-.confirm-delete-container button {
-    background-color: #d9534f;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-size: 15px;
-    cursor: pointer;
-    margin-right: 10px;
+.photo-delete-card form {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.confirm-delete-container button:hover {
-    background-color: #c9302c;
-}
-
-.confirm-delete-container a {
-    color: #5bc0de;
+.photo-delete-card button, .photo-delete-card a {
+    padding: 9px 16px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    font: inherit;
     text-decoration: none;
-    font-size: 15px;
+    cursor: pointer;
 }
 
-.confirm-delete-container a:hover {
-    text-decoration: underline;
+.photo-delete-card button {
+    background: #b00020;
+    color: white;
+}
+
+.photo-delete-card button:hover {
+    background: #870018;
+}
+
+.photo-delete-card a {
+    background: white;
+    color: #2b2017;
+}
+
+.photo-delete-card a:hover {
+    background: #ffcf8a;
+}
+
+@media (max-width: 480px) {
+    .photo-delete-card {
+        padding: 18px;
+    }
+
+    .photo-delete-card form {
+        flex-direction: column;
+    }
 }

@@ -1,0 +1,93 @@
+.photo-form-card {
+    max-width: 620px;
+    margin: 40px auto;
+    width: calc(100% - 32px);
+    padding: 28px;
+    box-sizing: border-box;
+    background: #fffaf4;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    color: #2b2017;
+    overflow-wrap: anywhere;
+}
+
+.photo-form-card h1 {
+    text-align: center;
+    margin: 0 0 24px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.photo-form-card form {
+    display: grid;
+    gap: 18px;
+}
+
+.photo-form-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.photo-form-card input, .photo-form-card select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    background: white;
+    color: #2b2017;
+    font: inherit;
+}
+
+.photo-form-card input:focus, .photo-form-card select:focus {
+    outline: 2px solid #d5a05b;
+}
+
+.photo-form-card .errorlist {
+    color: #b00020;
+}
+
+.photo-form-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.photo-form-actions button, .photo-form-actions a {
+    box-sizing: border-box;
+    padding: 10px 20px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    color: #2b2017;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.photo-form-actions button {
+    background: #d5a05b;
+}
+
+.photo-form-actions a {
+    background: white;
+}
+
+.photo-form-actions button:hover, .photo-form-actions a:hover {
+    background: #ffcf8a;
+}
+
+@media (max-width: 640px) {
+    .photo-form-card {
+        padding: 18px;
+    }
+
+    .photo-form-actions {
+        flex-direction: column;
+    }
+}

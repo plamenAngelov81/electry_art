@@ -77,7 +77,22 @@ class ProductEditForm(BaseCreateForm):
 class PhotoCreateForm(forms.ModelForm):
     class Meta:
         model = ProductPhoto
-        fields = '__all__'
+        fields = ['photo_name', 'product_image', 'product']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['product_image'].required = True
+
+
+class PhotoEditForm(forms.ModelForm):
+    class Meta:
+        model = ProductPhoto
+        fields = ['photo_name', 'product_image']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['product_image'].required = True
+        self.fields['product_image'].widget.is_required = True
 
 
 class TypeCreateForm(forms.ModelForm):
