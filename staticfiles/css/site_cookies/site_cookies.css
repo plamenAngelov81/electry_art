@@ -4,12 +4,15 @@
     bottom: 0;
     width: 100%;
     z-index: 2000;
-    background: #111;
-    color: #fff;
-    border-top: 1px solid #2a2a2a;
+    max-height: 100dvh;
+    overflow-y: auto;
+    background: #2b2017;
+    color: #f3eee7;
+    border-top: 1px solid #d5a05b;
 }
 
 .cookie-notice__content {
+    box-sizing: border-box;
     max-width: 1200px;
     margin: 0 auto;
     padding: 1rem 1.2rem;
@@ -27,7 +30,7 @@
 }
 
 .cookie-notice__text a {
-    color: #fff;
+    color: #d5a05b;
     text-decoration: underline;
 }
 
@@ -38,15 +41,17 @@
 
 .cookie-notice__button {
     padding: 0.65rem 1.2rem;
-    border: 1px solid #fff;
-    background: transparent;
-    color: #fff;
+    border: 1px solid #d5a05b;
+    border-radius: 8px;
+    background: #d5a05b;
+    color: #2b2017;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .cookie-notice__button:hover {
-    background: #fff;
-    color: #000;
+    background: #ffcf8a;
+    color: #2b2017;
 }
 
 

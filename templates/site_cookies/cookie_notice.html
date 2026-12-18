@@ -1,7 +1,9 @@
 {% load i18n %}
 {% load static %}
+{% load cookie_tags %}
 <link rel="stylesheet" href="{% static 'css/site_cookies/site_cookies.css' %}">
-{% if not request.COOKIES.electryart_cookie_notice_accepted %}
+{% cookie_notice_accepted request as notice_accepted %}
+{% if not notice_accepted %}
     <section class="cookie-notice" aria-label="{% trans 'Cookie notice' %}">
         <div class="cookie-notice__content">
             <p class="cookie-notice__text">
