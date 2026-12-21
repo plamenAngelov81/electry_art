@@ -1,53 +1,59 @@
 {% extends 'base/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_content %}
-<link rel="stylesheet" href="{% static 'css/orders/inquiry_list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site_support/inquiry.css' %}">
 
-<div class="inquiry-list-container">
+    <section class="inquiry-list-container">
+        <h1 class="inquiry-list-title">{% trans "Customer Inquiries" %}</h1>
+        <p class="inquiry-list-subtitle">
+            {% trans "Here you can review all messages submitted by customers." %}
+        </p>
 
-    <h2 class="inquiry-list-title">Customer Inquiries</h2>
-    <p class="inquiry-list-subtitle">
-        Here you can review all messages submitted by customers.
-    </p>
-
-    {% if object_list %}
-        <div class="inquiry-list-table-wrapper">
-            <table class="inquiry-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Email</th>
-                        <th>Message</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for inquiry in object_list %}
+        {% if object_list %}
+            <div class="inquiry-list-table-wrapper">
+                <table class="inquiry-table">
+                    <thead>
                         <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td>
-                                <a href="{% url 'inquiry-detail' pk=inquiry.pk %}">
-                                    {{ inquiry.email }}
-                                </a>
-                            </td>
-                            <td>
-                                <div class="inquiry-message">
-                                    {{ inquiry.message|truncatewords:5 }}
-                                </div>
-                            </td>
-                            <td>
-                                {{ inquiry.created_at|date:"d.m.Y H:i" }}
-                            </td>
+                            <th scope="col">#</th>
+                            <th scope="col">{% trans "Email" %}</th>
+                            <th scope="col">{% trans "Message" %}</th>
+                            <th scope="col">{% trans "Date" %}</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for inquiry in object_list %}
+                            <tr>
+                                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                                <td>
+                                    <a href="{% url 'inquiry-detail' pk=inquiry.pk %}">
+                                        {{ inquiry.email }}
+                                    </a>
+                                </td>
+                                <td><div class="inquiry-message">{{ inquiry.message|truncatewords:5 }}</div></td>
+                                <td>{{ inquiry.created_at|date:"d.m.Y H:i" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if is_paginated %}
+                <div class="inquiry-pagination" role="navigation" aria-label="{% trans "Pagination" %}">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="inquiry-back-btn">{% trans "Previous" %}</a>
+                    {% endif %}
+                    <span>{% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="inquiry-back-btn">{% trans "Next" %}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% else %}
+            <p class="inquiry-empty">{% trans "There are no inquiries yet." %}</p>
+        {% endif %}
+        <div class="inquiry-list-actions">
+            <a href="{% url 'superuser_panel' %}" class="inquiry-back-btn">{% trans "Back to panel" %}</a>
         </div>
-    {% else %}
-        <p class="inquiry-empty">There are no inquiries yet.</p>
-    {% endif %}
-
-</div>
-
+    </section>
 {% endblock %}

@@ -1,16 +1,19 @@
 {% extends 'base/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_content %}
 
-    <link rel="stylesheet" href="{% static 'css/site_support/site_supp_index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site_support/support.css' %}">
 
     <section class="support-center">
         <div class="support-header">
-            <h1>Support Center</h1>
+            <h1>{% trans "Support Center" %}</h1>
             <p>
-                Here you can find information about our policies, delivery, returns,
-                and how to contact us for additional questions or support.
+                {% blocktrans trimmed %}
+                    Here you can find information about our policies, delivery, returns,
+                    and how to contact us for additional questions or support.
+                {% endblocktrans %}
             </p>
         </div>
 
@@ -20,18 +23,15 @@
                     <div class="support-card-content">
                         <h3>{{ link.title }}</h3>
                         <p>{{ link.description }}</p>
-                        <span class="support-link">Open →</span>
+                        <span class="support-link">{% trans "Open →" %}</span>
                     </div>
                 </a>
             {% empty %}
                 <p class="support-empty">
-                    Support content is not available at the moment.
+                    {% trans "Support content is not available at the moment." %}
                 </p>
             {% endfor %}
         </div>
     </section>
 
 {% endblock %}
-
-
-
