@@ -18,7 +18,7 @@ from django.utils import timezone, translation
 from electry_art.cart.models import Cart
 from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
-from electry_art.user_profiles.forms import CreateProfileForm, AddressForm
+from electry_art.user_profiles.forms import AccountLoginForm, CreateProfileForm, AddressForm
 from electry_art.user_profiles.models import Address, UserProfile
 from electry_art.user_profiles.signals import user_registered, _client_ip, _mask_email
 
@@ -32,11 +32,20 @@ logger = logging.getLogger("electryart.user_profiles")
 UserModel = get_user_model()
 
 
-class AccountLogin(LoginView):
+class AnonymousOnlyMixin:
+    @method_decorator(never_cache)
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect('index')
+        return super().dispatch(request, *args, **kwargs)
+
+
+class AccountLogin(AnonymousOnlyMixin, LoginView):
     template_name = 'user_profile/account_login.html'
+    authentication_form = AccountLoginForm
 
 
-class AccountRegisterView(generic.CreateView):
+class AccountRegisterView(AnonymousOnlyMixin, generic.CreateView):
     template_name = 'user_profile/account_create.html'
     form_class = CreateProfileForm
     success_url = reverse_lazy('index')

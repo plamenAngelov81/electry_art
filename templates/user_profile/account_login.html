@@ -1,29 +1,23 @@
-
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
+
 {% block page_content %}
-<link rel="stylesheet" href="{% static 'css/users/user_login.css' %}">
-<section class="user-login">
-  <header class="login-head">
-    <h1>Sign In</h1>
-{#    <p>Sign in with your username and password</p>#}
-  </header>
+    <link rel="stylesheet" href="{% static 'css/users/user_login.css' %}">
 
-  <form method="post" action="{% url 'account_login' %}" class="login-form">
-    {% csrf_token %}
-    <input type="hidden" name="next" value="{{ next }}">
-    {{ form.as_div }}
+    <section class="user-login">
+        <h1>{% trans "Sign In" %}</h1>
 
-    {% if form.non_field_errors %}
-      <div class="form-errors">
-        {{ form.non_field_errors }}
-      </div>
-    {% endif %}
+        <form method="post" action="{% url 'account_login' %}" class="login-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {{ form.as_div }}
 
-    <div class="form-actions">
-      <button type="submit" class="btn-signin">Sign In</button>
-      <a class="forgot-link" href="{% url 'reset_password' %}">Forgotten password</a>
-    </div>
-  </form>
-</section>
+            <button type="submit" class="btn-signin">{% trans "Sign In" %}</button>
+        </form>
+
+        <div class="auth-actions">
+            <a class="auth-link" href="{% url 'reset_password' %}">{% trans "Forgotten password" %}</a>
+            <p>{% trans "Don't have an account?" %} <a class="auth-link" href="{% url 'account_register' %}">{% trans "Register" %}</a></p>
+        </div>
+    </section>
 {% endblock %}

@@ -38,15 +38,20 @@ msgstr "Количка"
 msgid "Likes"
 msgstr "Харесвания"
 
-#: .\templates\base\base.html:189
+#: templates/base/base.html:54
 msgid "Log out"
 msgstr "Изход"
 
-#: .\templates\base\base.html:201
+#: templates/user_profile/account_create.html:19
+#: templates/user_profile/account_login.html:8
+#: templates/user_profile/account_login.html:15
+#: templates/base/base.html:70
 msgid "Sign In"
 msgstr "Вход"
 
-#: .\templates\base\base.html:202
+#: templates/user_profile/account_create.html:15
+#: templates/user_profile/account_login.html:20
+#: templates/base/base.html:71
 msgid "Register"
 msgstr "Регистрация"
 
@@ -122,10 +127,11 @@ msgstr "Свържете се с нас"
 msgid "Phone"
 msgstr "Телефон"
 
-#: .\templates\base\base.html:274
 #: electry_art/site_support/forms.py:25
 #: templates/site_support/inquiry_detail.html:12
 #: templates/site_support/inquiry_list.html:20
+#: templates/base/base.html:153
+#: electry_art/user_profiles/forms.py:19
 msgid "Email"
 msgstr "Имейл"
 
@@ -2002,3 +2008,76 @@ msgstr "Вашето съобщение..."
 #: templates/site_support/inquiry_detail.html:29
 msgid "← Back to Inquiries"
 msgstr "← Назад към запитванията"
+
+#: templates/user_profile/account_create.html:19
+msgid "Already have an account?"
+msgstr "Вече имате акаунт?"
+
+#: electry_art/user_profiles/forms.py:66
+msgid "An account with this email already exists."
+msgstr "Вече съществува акаунт с този имейл."
+
+#: electry_art/user_profiles/forms.py:25
+msgid "An account with this username already exists."
+msgstr "Вече съществува акаунт с това потребителско име."
+
+#: electry_art/user_profiles/forms.py:56
+#: electry_art/user_profiles/forms.py:58
+msgid "Confirm password"
+msgstr "Потвърдете паролата"
+
+#: templates/user_profile/account_create.html:9
+msgid "Create Profile"
+msgstr "Създаване на профил"
+
+#: templates/user_profile/account_login.html:20
+msgid "Don't have an account?"
+msgstr "Нямате акаунт?"
+
+#: electry_art/user_profiles/forms.py:35
+msgid "Enter email"
+msgstr "Въведете имейл"
+
+#: electry_art/user_profiles/forms.py:39
+msgid "Enter first name"
+msgstr "Въведете име"
+
+#: electry_art/user_profiles/forms.py:43
+msgid "Enter last name"
+msgstr "Въведете фамилия"
+
+#: electry_art/user_profiles/forms.py:53
+#: electry_art/user_profiles/forms.py:88
+msgid "Enter password"
+msgstr "Въведете парола"
+
+#: electry_art/user_profiles/forms.py:30
+#: electry_art/user_profiles/forms.py:83
+msgid "Enter username"
+msgstr "Въведете потребителско име"
+
+#: electry_art/user_profiles/forms.py:20
+msgid "First name (optional)"
+msgstr "Име (незадължително)"
+
+#: templates/user_profile/account_login.html:19
+msgid "Forgotten password"
+msgstr "Забравена парола"
+
+#: electry_art/user_profiles/forms.py:75
+msgid "Invalid username or password."
+msgstr "Невалидно потребителско име или парола."
+
+#: electry_art/user_profiles/forms.py:21
+msgid "Last name (optional)"
+msgstr "Фамилия (незадължително)"
+
+#: electry_art/user_profiles/forms.py:51
+#: electry_art/user_profiles/forms.py:86
+msgid "Password"
+msgstr "Парола"
+
+#: electry_art/user_profiles/forms.py:18
+#: electry_art/user_profiles/forms.py:81
+msgid "Username"
+msgstr "Потребителско име"

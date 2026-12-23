@@ -1,13 +1,22 @@
 {% extends 'base/base.html' %}
+{% load static i18n %}
+
 {% block page_content %}
-    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/users/user_login.css' %}">
     <link rel="stylesheet" href="{% static 'css/users/register_user.css' %}">
+
     <section class="create-acc">
-        <h1>Create Profile</h1>
-        <form method="post" action="{% url 'account_register' %}">
-            {{ form.as_div }}
+        <h1>{% trans "Create Profile" %}</h1>
+
+        <form method="post" action="{% url 'account_register' %}" class="register-form">
             {% csrf_token %}
-            <button>Create</button>
+            {{ form.as_div }}
+
+            <button type="submit" class="btn-register">{% trans "Register" %}</button>
         </form>
+
+        <div class="auth-actions">
+            <p>{% trans "Already have an account?" %} <a class="auth-link" href="{% url 'account_login' %}">{% trans "Sign In" %}</a></p>
+        </div>
     </section>
 {% endblock %}

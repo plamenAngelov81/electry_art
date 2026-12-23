@@ -1,131 +1,179 @@
+/* Shared authentication layout: sign in and registration. */
+.user-login,
+.create-acc {
+    --auth-dark: #2b2017;
+    --auth-panel: #36291e;
+    --auth-border: #6a5643;
+    --auth-text: #f3eee7;
+    --auth-muted: #d3c4b5;
+    --auth-accent: #d5a05b;
+    --auth-accent-hover: #e4b575;
 
-/* ---------- Container ---------- */
-.user-login{
-  width: 85%;
-  max-width: 520px;
-  margin: 60px auto;
-  padding: 28px;
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #ead4ba;
-  box-shadow: 0 6px 18px rgba(0,0,0,.08);
-}
-
-/* Header */
-.login-head{
-  text-align: center;
-  margin-bottom: 18px;
-}
-.login-head h1{
-  font-size: 1.8rem;
-  margin: 0 0 6px;
-  color: #c69932;
-}
-.login-head p{
-  margin: 0;
-  color: #6b6b6b;
-  font-size: 0.98rem;
-}
-
-/* Form layout */
-.login-form{
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Django form.as_div blocks */
-.login-form > div{
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.login-form label{
-  font-weight: 600;
-  color: #6b6b6b;
-  font-size: 0.95rem;
-}
-
-.login-form input,
-.login-form select{
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  background: #fafafa;
-  font-size: 1rem;
-  transition: border-color .2s, box-shadow .2s;
-  box-sizing: border-box;
-}
-.login-form input:focus,
-.login-form select:focus{
-  outline: none;
-  border-color: #ffd84a;
-  box-shadow: 0 0 0 3px rgba(255,216,74,.3);
-}
-
-/* Non-field / field errors */
-.form-errors{
-  background: #fff1f1;
-  border: 1px solid #f0bcbc;
-  color: #8a2b2b;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 0.95rem;
-}
-.login-form .errorlist{
-  margin: 6px 0 0;
-  padding-left: 18px;
-  color: #8a2b2b;
-  font-size: 0.92rem;
-}
-
-/* Actions */
-.form-actions{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 6px;
-}
-
-.btn-signin{
+    box-sizing: border-box;
     width: 100%;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 999px;
-  background: #ffd84a;      /* brand */
-  color: #1a140b;
+    max-width: 520px;
+    min-width: 0;
+    margin: 3rem auto;
+    padding: 2rem;
+    color: var(--auth-text);
+    background-color: var(--auth-dark);
+    border: 1px solid var(--auth-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(43, 32, 23, 0.18);
+}
+
+.user-login *,
+.create-acc * {
+    box-sizing: border-box;
+}
+
+.user-login h1,
+.create-acc h1 {
+    margin: 0 0 2rem;
+    font-size: 2rem;
+    line-height: 1.25;
     text-align: center;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
-}
-.btn-signin:hover{
-  background: #f1c93f;
-  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    color: var(--auth-text);
 }
 
-.forgot-link{
-  color: #7a5a13;
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px dashed #e0b934;
-  padding-bottom: 2px;
-  transition: color .2s ease, border-color .2s ease;
-}
-.forgot-link:hover{
-  color: #5f4410;
-  border-color: #caa62e;
+.login-form,
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
 }
 
-/* Responsive */
-@media (max-width: 640px){
-  .user-login{ margin: 36px auto; padding: 22px; }
-  .form-actions{ flex-direction: column; align-items: stretch; }
-  .btn-signin{ width: 100%; }
-  .forgot-link{ align-self: center; margin-top: 6px; }
+/* Django's as_div output, including the built-in password help text. */
+.login-form > div,
+.register-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.login-form label,
+.register-form label {
+    font-weight: 600;
+    color: var(--auth-text);
+}
+
+.login-form input:not([type="hidden"]),
+.register-form input:not([type="hidden"]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem;
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    background: var(--auth-panel);
+    color: var(--auth-text);
+    font: inherit;
+    line-height: 1.5;
+}
+
+.login-form input::placeholder,
+.register-form input::placeholder {
+    color: var(--auth-muted);
+    opacity: 1;
+}
+
+.login-form input[aria-invalid="true"],
+.register-form input[aria-invalid="true"] {
+    border-color: #ffb4ad;
+}
+
+.login-form .errorlist,
+.register-form .errorlist {
+    margin: 0;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    border: 1px solid #dbb2a9;
+    border-radius: 10px;
+    background: #fff0ed;
+    color: #8b2920;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.login-form .helptext,
+.register-form .helptext {
+    color: var(--auth-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.login-form .helptext ul,
+.register-form .helptext ul {
+    margin: 0.3rem 0;
+    padding-left: 1.25rem;
+}
+
+.btn-signin,
+.btn-register {
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--auth-accent);
+    color: var(--auth-dark);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-signin:hover,
+.btn-register:hover {
+    background: var(--auth-accent-hover);
+}
+
+.auth-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--auth-muted);
+    line-height: 1.5;
+}
+
+.auth-actions p {
+    margin: 0;
+}
+
+.auth-actions .auth-link {
+    color: var(--auth-accent-hover);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.user-login :focus-visible,
+.create-acc :focus-visible {
+    outline: 2px solid var(--auth-accent-hover);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .user-login,
+    .create-acc {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    .user-login h1,
+    .create-acc h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .login-form,
+    .register-form {
+        gap: 1.25rem;
+    }
 }
