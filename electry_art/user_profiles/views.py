@@ -1,6 +1,8 @@
+from urllib.parse import urlsplit
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
-from django.contrib.auth.forms import PasswordChangeForm, PasswordResetForm, SetPasswordForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView, \
     PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
@@ -21,7 +23,10 @@ from electry_art.core.breadcrumbs import Breadcrumbs
 from electry_art.cart.models import Cart
 from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
-from electry_art.user_profiles.forms import AccountLoginForm, CreateProfileForm, AddressForm, AccountEditForm
+from electry_art.user_profiles.forms import (
+    AccountLoginForm, CreateProfileForm, AddressForm, AccountEditForm,
+    AccountPasswordChangeForm, AccountPasswordResetForm, AccountSetPasswordForm,
+)
 from electry_art.user_profiles.models import Address, UserProfile
 from electry_art.user_profiles.signals import user_registered, _client_ip, _mask_email
 
@@ -279,11 +284,20 @@ class AccountDeleteView(LoginRequiredMixin, View):
         return redirect(self.success_url)
 
 
+@method_decorator(never_cache, name='dispatch')
 class ChangeAccPasswordView(LoginRequiredMixin, PasswordChangeView):
-    form_class = PasswordChangeForm
+    form_class = AccountPasswordChangeForm
     template_name = "user_passwords/change_password.html"
     success_url = reverse_lazy("password_change_done")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Profile Details"), reverse_lazy('account_details')),
+            Breadcrumbs.item(gettext_lazy("Change Password")),
+        ]
+        return context
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -297,55 +311,121 @@ class ChangeAccPasswordView(LoginRequiredMixin, PasswordChangeView):
         return response
 
 
+@method_decorator(never_cache, name='dispatch')
 class PassChanged(PasswordChangeDoneView):
     template_name = "user_passwords/change_pass_successful.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Profile Details"), reverse_lazy('account_details')),
+            Breadcrumbs.item(gettext_lazy("Change Password"), reverse_lazy('change_password')),
+            Breadcrumbs.item(gettext_lazy("Password change successful")),
+        ]
+        return context
 
+
+@method_decorator(never_cache, name='dispatch')
 class PasswordReset(PasswordResetView):
-    form_class = PasswordResetForm
+    form_class = AccountPasswordResetForm
     template_name = "user_passwords/password_reset.html"
     success_url = reverse_lazy("password_reset_done")
+    subject_template_name = "user_passwords/password_reset_subject.txt"
+    email_template_name = "user_passwords/password_reset_email.txt"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Password Reset")),
+        ]
+        return context
 
     def form_valid(self, form):
-        email = form.cleaned_data.get("email")
+        email_mask = _mask_email(form.cleaned_data.get("email"))
         ip = _client_ip(self.request)
-        email_mask = _mask_email(email)
 
-        # 1) REQUESTED
         logger.info("Password reset requested. email=%s ip=%s", email_mask, ip)
         audit_logger.info("PASSWORD_RESET_REQUESTED email=%s ip=%s", email_mask, ip)
 
-        # 2) Trying to send an email + SENT/FAILED
+        # The configured, validated origin is authoritative, not the Host header.
+        processing_failed = False
         try:
+            origin = urlsplit(settings.SITE_BASE_URL)
             form.save(
+                domain_override=origin.netloc,
+                use_https=origin.scheme == "https",
                 request=self.request,
-                use_https=self.request.is_secure(),
                 token_generator=self.token_generator,
                 from_email=self.from_email,
                 email_template_name=self.email_template_name,
                 subject_template_name=self.subject_template_name,
-                html_email_template_name=self.html_email_template_name,
                 extra_email_context=self.extra_email_context,
             )
+        except Exception as error:
+            processing_failed = True
+            # Exception messages and tracebacks may contain sensitive mail data.
+            logger.warning(
+                "Password reset processing failed. email=%s ip=%s exception_type=%s",
+                email_mask, ip, type(error).__name__,
+            )
+            audit_logger.info(
+                "PASSWORD_RESET_EMAIL_FAILED email=%s ip=%s reason=processing_error",
+                email_mask, ip,
+            )
 
-            logger.info("Password reset email sent. email=%s ip=%s", email_mask, ip)
-            audit_logger.info("PASSWORD_RESET_EMAIL_SENT email=%s ip=%s", email_mask, ip)
+        if form.sent_count:
+            logger.info("Password reset email accepted. email=%s count=%s ip=%s", email_mask, form.sent_count, ip)
+            audit_logger.info("PASSWORD_RESET_EMAIL_SENT email=%s count=%s ip=%s", email_mask, form.sent_count, ip)
 
-        except Exception:
-            logger.exception("Password reset email failed. email=%s ip=%s", email_mask, ip)
-            audit_logger.info("PASSWORD_RESET_EMAIL_FAILED email=%s ip=%s", email_mask, ip)
+        if form.failed_count:
+            audit_logger.info("PASSWORD_RESET_EMAIL_FAILED email=%s count=%s ip=%s", email_mask, form.failed_count, ip)
 
+        if not processing_failed and not form.sent_count and not form.failed_count:
+            audit_logger.info("PASSWORD_RESET_EMAIL_SKIPPED email=%s ip=%s reason=no_eligible_account", email_mask, ip)
+
+        # Keep the same public response for unknown, inactive or unusable
+        # accounts, and for backend failure.
         return redirect(self.get_success_url())
 
 
+@method_decorator(never_cache, name='dispatch')
 class PasswordResetDone(PasswordResetDoneView):
     template_name = "user_passwords/password_reset_done.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Password Reset"), reverse_lazy('reset_password')),
+            Breadcrumbs.item(gettext_lazy("Password reset request received")),
+        ]
+        return context
+
 
 class PasswordResetConfirm(PasswordResetConfirmView):
-    form_class = SetPasswordForm
+    form_class = AccountSetPasswordForm
     template_name = "user_passwords/password_reset_confirm.html"
     success_url = reverse_lazy("password_reset_complete")
+    post_reset_login = False
+
+    def get_user(self, uidb64):
+        user = super().get_user(uidb64)
+        # An account may have been deactivated after the link was generated.
+        if user is None or not user.is_active or user.deleted_at is not None or not user.has_usable_password():
+            return None
+        return user
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        title = gettext_lazy("Enter new password") if self.validlink else gettext_lazy("Invalid or expired link")
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Password Reset"), reverse_lazy('reset_password')),
+            Breadcrumbs.item(title),
+        ]
+        return context
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -356,11 +436,26 @@ class PasswordResetConfirm(PasswordResetConfirmView):
         logger.info("Password reset completed. user_id=%s ip=%s", user_id, ip)
         audit_logger.info("PASSWORD_RESET_COMPLETED user_id=%s ip=%s", user_id, ip)
 
+        # A reset requires a fresh sign-in even if this browser already had
+        # an authenticated session for a different account.
+        if self.request.user.is_authenticated:
+            logout(self.request)
+
         return response
 
 
+@method_decorator(never_cache, name='dispatch')
 class PasswordResetComplete(PasswordResetCompleteView):
     template_name = "user_passwords/password_reset_complete.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Password Reset"), reverse_lazy('reset_password')),
+            Breadcrumbs.item(gettext_lazy("Your password was reset")),
+        ]
+        return context
 
 
 @method_decorator(never_cache, name='dispatch')

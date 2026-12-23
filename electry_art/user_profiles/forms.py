@@ -1,12 +1,20 @@
 
+import logging
+
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, UsernameField
+from django.contrib.auth.forms import (
+    AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm,
+    UserCreationForm, UsernameField,
+)
 from django.contrib.auth.hashers import check_password
 from django import forms
+from django.core.mail import EmailMessage
+from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy
 from electry_art.user_profiles.models import Address
 
 UserModel = get_user_model()
+logger = logging.getLogger("electryart.user_profiles")
 
 
 class CreateProfileForm(UserCreationForm):
@@ -168,6 +176,93 @@ class AccountEditForm(forms.ModelForm):
                 user.save(update_fields=changed_fields)
             self.save_m2m()
         return user
+
+
+def _configure_new_password_fields(fields):
+    """Keep Django's help text, validators, widgets and whitespace handling."""
+    fields['new_password1'].label = gettext_lazy("New password")
+    fields['new_password1'].widget.attrs.update({
+        'placeholder': gettext_lazy("Enter new password"),
+        'autocomplete': 'new-password',
+    })
+    fields['new_password2'].label = gettext_lazy("Confirm new password")
+    fields['new_password2'].widget.attrs.update({
+        'placeholder': gettext_lazy("Confirm new password"),
+        'autocomplete': 'new-password',
+    })
+
+
+class AccountPasswordChangeForm(PasswordChangeForm):
+    error_messages = {
+        **PasswordChangeForm.error_messages,
+        'password_incorrect': gettext_lazy("Incorrect password."),
+        'password_mismatch': gettext_lazy("The two passwords do not match."),
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['old_password'].label = gettext_lazy("Current password")
+        self.fields['old_password'].widget.attrs.update({
+            'placeholder': gettext_lazy("Enter current password"),
+            'autocomplete': 'current-password',
+        })
+        _configure_new_password_fields(self.fields)
+
+
+class AccountSetPasswordForm(SetPasswordForm):
+    error_messages = {
+        **SetPasswordForm.error_messages,
+        'password_mismatch': gettext_lazy("The two passwords do not match."),
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _configure_new_password_fields(self.fields)
+
+
+class AccountPasswordResetForm(PasswordResetForm):
+    """Use Django's reset tokens and send plain text via the configured backend."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['email'].label = gettext_lazy("Email")
+        self.fields['email'].widget.attrs.update({
+            'placeholder': gettext_lazy("Enter email"),
+            'autocomplete': 'email',
+        })
+        self.sent_count = 0
+        self.failed_count = 0
+
+    def get_users(self, email):
+        # The parent also enforces active status and usable passwords.
+        return (user for user in super().get_users(email) if user.deleted_at is None)
+
+    def send_mail(
+        self, subject_template_name, email_template_name, context,
+        from_email, to_email, html_email_template_name=None,
+    ):
+        # Count actual backend results; the standard method catches send errors
+        # and returns no delivery result. Never record the link or SMTP payload.
+        try:
+            subject = "".join(render_to_string(subject_template_name, context).splitlines())
+            body = render_to_string(email_template_name, context)
+            message = EmailMessage(subject=subject, body=body, from_email=from_email, to=[to_email])
+            sent = message.send(fail_silently=False)
+        except Exception as error:
+            self.failed_count += 1
+            logger.warning(
+                "Password reset email failed. user_id=%s exception_type=%s",
+                context['user'].pk, type(error).__name__,
+            )
+        else:
+            if sent == 1:
+                self.sent_count += 1
+            else:
+                self.failed_count += 1
+                logger.warning(
+                    "Password reset email was not accepted by the backend. user_id=%s",
+                    context['user'].pk,
+                )
 
 
 class AddressForm(forms.ModelForm):

@@ -38,3 +38,9 @@
     color: #222;
     font-weight: 600;
 }
+
+@media (max-width: 600px) {
+    .breadcrumb-nav {
+        display: none;
+    }
+}
