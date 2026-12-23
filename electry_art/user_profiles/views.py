@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.forms import PasswordChangeForm, PasswordResetForm, SetPasswordForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -15,10 +16,12 @@ from django.views.generic import TemplateView
 from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone, translation
+from django.utils.translation import gettext, gettext_lazy
+from electry_art.core.breadcrumbs import Breadcrumbs
 from electry_art.cart.models import Cart
 from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
-from electry_art.user_profiles.forms import AccountLoginForm, CreateProfileForm, AddressForm
+from electry_art.user_profiles.forms import AccountLoginForm, CreateProfileForm, AddressForm, AccountEditForm
 from electry_art.user_profiles.models import Address, UserProfile
 from electry_art.user_profiles.signals import user_registered, _client_ip, _mask_email
 
@@ -72,6 +75,7 @@ class AccountLogOut(LogoutView):
     next_page = reverse_lazy('index')
 
 
+@method_decorator(never_cache, name='dispatch')
 class AccountDetailsView(LoginRequiredMixin, generic.DetailView):
     template_name = 'user_profile/account_details.html'
     model = UserModel
@@ -79,18 +83,32 @@ class AccountDetailsView(LoginRequiredMixin, generic.DetailView):
     def get_object(self, queryset=None):
         return self.request.user
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Profile Details")),
+        ]
+        return context
 
+
+@method_decorator(never_cache, name='dispatch')
 class AccountEditView(LoginRequiredMixin, generic.UpdateView):
     model = UserModel
     template_name = 'user_profile/account_edit.html'
-    fields = ['username',
-              'first_name',
-              'last_name',
-              'email',
-              ]
+    form_class = AccountEditForm
 
     def get_object(self, queryset=None):
         return self.request.user
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Profile Details"), reverse_lazy('account_details')),
+            Breadcrumbs.item(gettext_lazy("Edit Profile")),
+        ]
+        return context
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -101,6 +119,7 @@ class AccountEditView(LoginRequiredMixin, generic.UpdateView):
 
         logger.info("Profile updated. actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip)
         audit_logger.info("PROFILE_UPDATED actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip)
+        messages.success(self.request, gettext("Your profile has been updated successfully."))
 
         return response
 

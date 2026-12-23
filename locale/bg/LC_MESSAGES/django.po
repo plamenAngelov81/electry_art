@@ -130,8 +130,10 @@ msgstr "Телефон"
 #: electry_art/site_support/forms.py:25
 #: templates/site_support/inquiry_detail.html:12
 #: templates/site_support/inquiry_list.html:20
+#: electry_art/user_profiles/forms.py:126
+#: electry_art/user_profiles/forms.py:217
+#: templates/user_profile/account_details.html:25
 #: templates/base/base.html:153
-#: electry_art/user_profiles/forms.py:19
 msgid "Email"
 msgstr "Имейл"
 
@@ -1046,19 +1048,25 @@ msgstr "Преглед на поръчката"
 msgid "Continue shopping"
 msgstr "Продължи пазаруването"
 
-#: templates/base/base.html
+#: templates/user_profile/account_details.html:77
+#: templates/base/base.html:43
 msgid "My Orders"
 msgstr "Моите поръчки"
 
-#: templates/base/base.html
+#: electry_art/user_profiles/views.py:109
+#: templates/user_profile/account_details.html:70
+#: templates/user_profile/account_edit.html:9
+#: templates/base/base.html:44
 msgid "Edit Profile"
 msgstr "Редактиране на профила"
 
-#: templates/base/base.html
+#: templates/user_profile/account_details.html:71
+#: templates/base/base.html:45
 msgid "Change Password"
 msgstr "Смяна на паролата"
 
-#: templates/base/base.html
+#: templates/user_profile/account_details.html:74
+#: templates/base/base.html:48
 msgid "SuperUser Panel"
 msgstr "Административен панел"
 
@@ -1290,6 +1298,7 @@ msgstr "Назад към панела"
 
 #: templates/orders/order_edit.html:90
 #: templates/products/create_photo.html:12 templates/products/photo_edit.html:12 templates/products/photo_confirm_delete.html:11
+#: templates/user_profile/account_edit.html:22
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -1466,6 +1475,7 @@ msgstr "Оставащо количество"
 
 #: templates/orders/order_edit.html:86
 #: templates/products/photo_edit.html:11
+#: templates/user_profile/account_edit.html:21
 msgid "Save Changes"
 msgstr "Запази промените"
 
@@ -1800,6 +1810,7 @@ msgstr "Създай тип"
 
 #: templates/products/get_props.html:12 templates/products/get_props.html:19 templates/products/get_props.html:26
 #: templates/products/photo_details.html:33
+#: templates/user_profile/account_details.html:58
 msgid "Delete"
 msgstr "Изтрий"
 
@@ -1859,6 +1870,7 @@ msgid "Are you sure you want to delete: %(name)s?"
 msgstr "Сигурни ли сте, че искате да изтриете: %(name)s?"
 
 #: electry_art/products/models.py:53
+#: templates/user_profile/account_details.html:17
 msgid "Name"
 msgstr "Име"
 
@@ -2013,16 +2025,17 @@ msgstr "← Назад към запитванията"
 msgid "Already have an account?"
 msgstr "Вече имате акаунт?"
 
-#: electry_art/user_profiles/forms.py:66
+#: electry_art/user_profiles/forms.py:173
+#: electry_art/user_profiles/forms.py:242
 msgid "An account with this email already exists."
 msgstr "Вече съществува акаунт с този имейл."
 
-#: electry_art/user_profiles/forms.py:25
+#: electry_art/user_profiles/forms.py:132
 msgid "An account with this username already exists."
 msgstr "Вече съществува акаунт с това потребителско име."
 
-#: electry_art/user_profiles/forms.py:56
-#: electry_art/user_profiles/forms.py:58
+#: electry_art/user_profiles/forms.py:163
+#: electry_art/user_profiles/forms.py:165
 msgid "Confirm password"
 msgstr "Потвърдете паролата"
 
@@ -2034,29 +2047,33 @@ msgstr "Създаване на профил"
 msgid "Don't have an account?"
 msgstr "Нямате акаунт?"
 
-#: electry_art/user_profiles/forms.py:35
+#: electry_art/user_profiles/forms.py:142
+#: electry_art/user_profiles/forms.py:223
 msgid "Enter email"
 msgstr "Въведете имейл"
 
-#: electry_art/user_profiles/forms.py:39
+#: electry_art/user_profiles/forms.py:146
+#: electry_art/user_profiles/forms.py:227
 msgid "Enter first name"
 msgstr "Въведете име"
 
-#: electry_art/user_profiles/forms.py:43
+#: electry_art/user_profiles/forms.py:150
+#: electry_art/user_profiles/forms.py:231
 msgid "Enter last name"
 msgstr "Въведете фамилия"
 
-#: electry_art/user_profiles/forms.py:53
-#: electry_art/user_profiles/forms.py:88
+#: electry_art/user_profiles/forms.py:160
+#: electry_art/user_profiles/forms.py:195
 msgid "Enter password"
 msgstr "Въведете парола"
 
-#: electry_art/user_profiles/forms.py:30
-#: electry_art/user_profiles/forms.py:83
+#: electry_art/user_profiles/forms.py:137
+#: electry_art/user_profiles/forms.py:190
 msgid "Enter username"
 msgstr "Въведете потребителско име"
 
-#: electry_art/user_profiles/forms.py:20
+#: electry_art/user_profiles/forms.py:127
+#: electry_art/user_profiles/forms.py:218
 msgid "First name (optional)"
 msgstr "Име (незадължително)"
 
@@ -2064,20 +2081,93 @@ msgstr "Име (незадължително)"
 msgid "Forgotten password"
 msgstr "Забравена парола"
 
-#: electry_art/user_profiles/forms.py:75
+#: electry_art/user_profiles/forms.py:182
 msgid "Invalid username or password."
 msgstr "Невалидно потребителско име или парола."
 
-#: electry_art/user_profiles/forms.py:21
+#: electry_art/user_profiles/forms.py:128
+#: electry_art/user_profiles/forms.py:219
 msgid "Last name (optional)"
 msgstr "Фамилия (незадължително)"
 
-#: electry_art/user_profiles/forms.py:51
-#: electry_art/user_profiles/forms.py:86
+#: electry_art/user_profiles/forms.py:158
+#: electry_art/user_profiles/forms.py:193
 msgid "Password"
 msgstr "Парола"
 
-#: electry_art/user_profiles/forms.py:18
-#: electry_art/user_profiles/forms.py:81
+#: electry_art/user_profiles/forms.py:125
+#: electry_art/user_profiles/forms.py:188
+#: templates/user_profile/account_details.html:21
+#: templates/user_profile/account_edit.html:13
 msgid "Username"
 msgstr "Потребителско име"
+
+#: templates/user_profile/account_details.html:33
+msgid "Add Address"
+msgstr "Добави адрес"
+
+#: electry_art/user_profiles/forms.py:202
+msgid "Current password"
+msgstr "Текуща парола"
+
+#: templates/user_profile/account_details.html:80
+msgid "Deactivate account"
+msgstr "Деактивиране на акаунта"
+
+#: templates/user_profile/account_details.html:42
+msgid "Default"
+msgstr "По подразбиране"
+
+#: templates/user_profile/account_details.html:32
+msgid "Delivery Addresses"
+msgstr "Адреси за доставка"
+
+#: templates/user_profile/account_details.html:55
+msgid "Edit Address"
+msgstr "Редактирай адреса"
+
+#: electry_art/user_profiles/forms.py:207
+msgid "Enter current password"
+msgstr "Въведете текущата парола"
+
+#: electry_art/user_profiles/forms.py:253
+msgid "Enter your current password to change your email address."
+msgstr "Въведете текущата си парола, за да промените имейла си."
+
+#: electry_art/core/breadcrumbs.py:26
+msgid "Home"
+msgstr "Начало"
+
+#: electry_art/user_profiles/forms.py:259
+msgid "Incorrect password."
+msgstr "Неправилна парола."
+
+#: templates/user_profile/account_details.html:82
+msgid "Permanently delete account"
+msgstr "Окончателно изтриване на акаунта"
+
+#: electry_art/user_profiles/views.py:90
+#: electry_art/user_profiles/views.py:108
+#: templates/user_profile/account_details.html:9
+msgid "Profile Details"
+msgstr "Детайли на профила"
+
+#: electry_art/user_profiles/forms.py:205
+msgid "Required only when changing your email address."
+msgstr "Изисква се само при промяна на имейла."
+
+#: templates/user_profile/account_details.html:64
+msgid "You have no delivery addresses yet."
+msgstr "Все още нямате адреси за доставка."
+
+#: electry_art/user_profiles/views.py:122
+msgid "Your profile has been updated successfully."
+msgstr "Вашият профил беше редактиран успешно."
+
+#: templates/user_profile/account_edit.html:15
+msgid "Your username cannot be changed."
+msgstr "Потребителското име не може да бъде променяно."
+
+#: templates/user_profile/account_details.html:46
+msgid "office"
+msgstr "офис"

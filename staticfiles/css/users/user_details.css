@@ -1,299 +1,273 @@
+/* Profile details: match the sign-in and registration palette. */
+.details-acc {
+    --profile-dark: #2b2017;
+    --profile-panel: #36291e;
+    --profile-border: #6a5643;
+    --profile-text: #f3eee7;
+    --profile-muted: #d3c4b5;
+    --profile-accent: #d5a05b;
+    --profile-accent-hover: #e4b575;
+    --profile-danger: #f56555;
 
-:root {
-  --bg:#faf8f5;
-  --text:#1f1f1f;
-  --muted:#6b6b6b;
-  --brand:#ffd84a;
-  --brand-ink:#7a5a13;
-  --card:#ffffff;
-  --edge:#eee3d6;
-  --shadow:0 6px 18px rgba(0,0,0,.08);
-  --radius:16px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+    margin: 3rem auto;
+    padding: 2rem;
+    color: var(--profile-text);
+    background: var(--profile-dark);
+    border: 1px solid var(--profile-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(43, 32, 23, 0.18);
 }
 
-
-
-/* ---------- Profile Details Page ---------- */
-.details-acc{
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 28px;
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--edge);
+.details-acc * {
+    box-sizing: border-box;
 }
 
-.details-acc h1{
-    font-size: 1.8rem;
-    margin-bottom: 24px;
+.details-acc h1 {
+    margin: 0 0 2rem;
+    color: var(--profile-text);
     text-align: center;
-    color: var(--brand-ink);
+    font-size: 2rem;
+    line-height: 1.25;
 }
 
-/* Container for info */
-.details-container{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
-/* Each row */
-.current-details{
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background: color-mix(in oklab, var(--card), var(--brand) 6%);
+.details-acc .profile-notice {
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--profile-border);
     border-radius: 10px;
-    border: 1px solid var(--edge);
+    background: var(--profile-panel);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.label-p{
+.details-acc .profile-notice-success {
+    background: #e7f2e7;
+    color: #295e39;
+    border-color: #b7d6bc;
+}
+
+.details-acc .profile-notice-error {
+    background: #fff0ed;
+    color: #8b2920;
+    border-color: #dbb2a9;
+}
+
+.details-acc .details-container {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.75rem;
+}
+
+.details-acc .current-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.5rem 1rem;
+    align-items: start;
+    padding: 0.85rem 1rem;
+    background: var(--profile-panel);
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+}
+
+.details-acc .label-p {
+    color: var(--profile-accent-hover);
     font-weight: 600;
-    color: var(--muted);
     margin: 0;
 }
 
-.information-acc{
+.details-acc .information-acc {
+    min-width: 0;
     margin: 0;
-    font-weight: 500;
-    color: var(--text);
+    overflow-wrap: anywhere;
 }
 
-/* Actions Section */
-.actions{
+.details-acc .address-section {
+    margin: 0 0 1.75rem;
+    padding: 1.25rem;
+    background: var(--profile-panel);
+    border: 1px solid var(--profile-border);
+    border-radius: 12px;
+}
+
+.details-acc .address-header {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-}
-
-.actions a{
-    padding: 10px 16px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    border: 1px solid transparent;
-    transition: .2s ease;
-}
-
-/* Different button styles */
-.edit-acc{
-    background: var(--brand);
-    color: #1a140b;
-}
-.edit-acc:hover{
-    box-shadow: var(--shadow);
-}
-
-.change-pass{
-    background: var(--card);
-    color: var(--brand-ink);
-    border: 1px solid var(--brand);
-}
-.change-pass:hover{
-    background: color-mix(in oklab, var(--brand), transparent 80%);
-}
-
-.super-panel{
-    background: #b23b3b;
-    color: #fff;
-}
-.super-panel:hover{
-    background: #962d2d;
-}
-
-.order-history{
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--edge);
-}
-.order-history:hover{
-    background: color-mix(in oklab, var(--brand), transparent 85%);
-}
-
-.btn-danger {
-    background-color: #e85a5a;
-}
-
-.btn-danger:hover {
-    background-color: #d50808;
-    color: white;
-}
-
-/* ---------- Address Section ---------- */
-.address-section {
-    margin-bottom: 28px;
-    padding: 20px;
-    border: 1px solid var(--edge);
-    border-radius: var(--radius);
-    background: color-mix(in oklab, var(--card), var(--brand) 4%);
-}
-
-.address-header {
-    display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 18px;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
 }
 
-.address-header h2 {
+.details-acc .address-header h2 {
     margin: 0;
+    color: var(--profile-text);
     font-size: 1.3rem;
-    color: var(--brand-ink);
+    line-height: 1.4;
 }
 
-.add-address {
-    padding: 9px 14px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    background: var(--brand);
-    color: #1a140b;
-    border: 1px solid transparent;
-    transition: .2s ease;
+.details-acc .address-list {
+    display: grid;
+    gap: 0.75rem;
 }
 
-.add-address:hover {
-    box-shadow: var(--shadow);
+.details-acc .address-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    background: var(--profile-dark);
 }
 
-.address-list {
+.details-acc .address-top-row {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.address-card {
-
-    position: relative;
-    padding: 14px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--edge);
-    background: var(--card);
-}
-
-.address-card p {
-    margin: 0 0 6px;
-    color: var(--text);
-    font-weight: 500;
-}
-
-.address-phone {
-    color: var(--muted) !important;
-    font-size: .95rem;
-}
-
-.default-badge {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--brand);
-    color: #1a140b;
-    font-size: .8rem;
-    font-weight: 700;
-}
-
-.no-addresses {
-    margin: 0;
-    color: var(--muted);
-    text-align: center;
-}
-
-
-/*.edit-address {*/
-/*    display: inline-block;*/
-/*    margin-top: 8px;*/
-/*    padding: 7px 12px;*/
-/*    border-radius: 999px;*/
-/*    text-decoration: none;*/
-/*    font-weight: 600;*/
-/*    background: var(--card);*/
-/*    color: var(--brand-ink);*/
-/*    border: 1px solid var(--brand);*/
-/*    transition: .2s ease;*/
-/*}*/
-
-/*.edit-address:hover {*/
-/*    background: color-mix(in oklab, var(--brand), transparent 80%);*/
-/*}*/
-
-.address-top-row{
-    display: flex;
+    gap: 1rem;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    gap: 18px;
 }
 
-.address-info{
-    flex: 1;
+.details-acc .address-info {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-.edit-address{
-    white-space: nowrap;
-
-    padding: 8px 14px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-
-    background: var(--card);
-    color: var(--brand-ink);
-
-    border: 1px solid var(--brand);
-
-    transition: .2s ease;
+.details-acc .address-card p {
+    margin: 0;
+    line-height: 1.5;
 }
 
-.edit-address:hover{
-    background: color-mix(in oklab, var(--brand), transparent 80%);
+.details-acc .address-card .address-phone {
+    margin-top: 0.4rem;
+    color: var(--profile-muted);
 }
 
-.address-actions{
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.delete-address{
-    white-space: nowrap;
-
-    padding: 8px 14px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-
-    background: #e85a5a;
-    color: white;
-
-    border: 1px solid transparent;
-
-    transition: .2s ease;
-}
-
-.delete-address:hover{
-    background: #d50808;
-}
-
-.delete-btn{
-    margin-top: 10px;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 999px;
-
-    background: #e85a5a;
-    color: white;
-
+.details-acc .default-badge {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.25rem 0.65rem;
+    color: var(--profile-dark);
+    background: var(--profile-accent);
+    border-radius: 6px;
     font-weight: 700;
-    font-size: 1rem;
-
-    cursor: pointer;
-    transition: .2s ease;
+    font-size: 0.85rem;
 }
 
-.delete-btn:hover{
-    background: #d50808;
+.details-acc .no-addresses {
+    margin: 0;
+    color: var(--profile-muted);
+    line-height: 1.5;
+}
+
+.details-acc .actions,
+.details-acc .account-danger-actions,
+.details-acc .address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.details-acc .account-danger-actions {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--profile-border);
+}
+
+.details-acc .actions a,
+.details-acc .account-danger-actions a,
+.details-acc .address-actions a,
+.details-acc .add-address {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    background: var(--profile-dark);
+    color: var(--profile-text);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.details-acc .actions a:hover,
+.details-acc .account-danger-actions a:hover,
+.details-acc .address-actions a:hover,
+.details-acc .add-address:hover {
+    background: var(--profile-panel);
+}
+
+.details-acc .actions a.edit-acc,
+.details-acc .add-address {
+    background: var(--profile-accent);
+    border-color: var(--profile-accent);
+    color: var(--profile-dark);
+}
+
+.details-acc .actions a.edit-acc:hover,
+.details-acc .add-address:hover {
+    background: var(--profile-accent-hover);
+}
+
+.details-acc .address-actions a.delete-address,
+.details-acc .account-danger-actions a.btn-danger {
+    border-color: var(--profile-danger);
+    color: var(--profile-danger);
+}
+
+.details-acc :focus-visible {
+    outline: 2px solid var(--profile-accent-hover);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .details-acc {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    .details-acc h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .details-acc .current-details {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.75rem;
+    }
+
+    .details-acc .address-section,
+    .details-acc .address-card {
+        padding: 0.75rem;
+    }
+
+    .details-acc .address-header,
+    .details-acc .address-top-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .details-acc .actions,
+    .details-acc .account-danger-actions,
+    .details-acc .address-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .details-acc .add-address,
+    .details-acc .actions a,
+    .details-acc .account-danger-actions a,
+    .details-acc .address-actions a {
+        width: 100%;
+    }
 }

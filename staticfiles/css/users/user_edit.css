@@ -1,157 +1,184 @@
-/*.edit-acc {*/
-/*    margin: 40px;*/
-/*    !*border: 1px solid #2da8cd;*!*/
-/*    padding: 20px 30px 30px 30px;*/
-/*    border-radius: 6px;*/
-/*    box-shadow: 11px 12px 22px 0 rgba(91, 90, 90, 0.8);*/
-/*    background-color: #e1e0e0;*/
-/*}*/
+/* Edit profile: same visual language as sign in and registration. */
+section.edit-acc {
+    --profile-dark: #2b2017;
+    --profile-panel: #36291e;
+    --profile-border: #6a5643;
+    --profile-text: #f3eee7;
+    --profile-muted: #d3c4b5;
+    --profile-accent: #d5a05b;
+    --profile-accent-hover: #e4b575;
 
-/*h1 {*/
-/*    margin-bottom: 10px;*/
-/*    text-align: center;*/
-/*}*/
-
-/*form {*/
-/*    display: flex;*/
-/*    flex-direction: column;*/
-/*    gap: 20px;*/
-/*}*/
-
-/*form div {*/
-/*    display: flex;*/
-/*    flex-direction: column;*/
-/*}*/
-
-/*input {*/
-/*    width: 300px;*/
-/*    height: 34px;*/
-/*    font-size: 14px;*/
-/*    border-radius: 4px;*/
-/*    border: 1px solid black;*/
-/*}*/
-
-/*form button {*/
-/*    margin-top: 12px;*/
-/*    background-color: black;*/
-/*    color: white;*/
-/*    border: none;*/
-/*    border-radius: 4px;*/
-/*    padding: 6px 0;*/
-/*    cursor: pointer;*/
-/*}*/
-
-/*form button:hover {*/
-/*    background-color: #2da8cd;*/
-/*}*/
-
-/*label {*/
-/*    font-size: 14px;*/
-/*    font-weight: bold;*/
-/*}*/
-
-
-/*form {*/
-
-/*}*/
-
-/* ---------- Edit Profile Page ---------- */
-.edit-acc {
-    width: 80%;
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 28px;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
-    border: 1px solid #eee3d6;
-}
-
-.edit-acc h1 {
-    font-size: 1.8rem;
-    margin-bottom: 24px;
-    text-align: center;
-    color: #7a5a13;
-}
-
-/* Form */
-.edit-acc form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.edit-acc form div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.edit-acc label {
-    font-weight: 600;
-    color: #6b6b6b;
-    font-size: 0.95rem;
-}
-
-.edit-acc input,
-.edit-acc textarea,
-.edit-acc select {
+    box-sizing: border-box;
     width: 100%;
-    padding: 10px 14px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    font-size: 1rem;
-    transition: border-color .2s, box-shadow .2s;
-    background: #fafafa;
+    min-width: 0;
+    max-width: 620px;
+    margin: 3rem auto;
+    padding: 2rem;
+    color: var(--profile-text);
+    background: var(--profile-dark);
+    border: 1px solid var(--profile-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(43, 32, 23, 0.18);
 }
 
-.edit-acc input:focus,
-.edit-acc textarea:focus,
-.edit-acc select:focus {
-    outline: none;
-    border-color: #ffd84a;
-    box-shadow: 0 0 0 3px rgba(255, 216, 74, 0.3);
+section.edit-acc * {
+    box-sizing: border-box;
 }
 
-/* Actions (Save + Cancel) */
-.form-actions {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 10px;
-}
-
-/* Save button */
-.save-btn {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 999px;
-    background: #ffd84a;
-    color: #1a140b;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s ease;
-}
-.save-btn:hover {
-    background: #f1c93f;
-    box-shadow: 0 6px 18px rgba(0,0,0,.12);
-}
-
-/* Cancel button */
-.cancel-btn {
-    padding: 12px 12px;
-    border-radius: 999px;
-    background: #d14040;
-    color: #444;
-    font-size: 1rem;
+section.edit-acc h1 {
+    margin: 0 0 2rem;
+    color: var(--profile-text);
     text-align: center;
-    font-weight: 600;
-    border: 1px solid #ccc;
-    text-decoration: none;
-    display: inline-block;
-    transition: .2s ease;
+    font-size: 2rem;
+    line-height: 1.25;
 }
-.cancel-btn:hover {
-    background: #a35c5c;
+
+.profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.profile-edit-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.profile-edit-form label,
+.profile-edit-form .profile-field-label {
+    margin: 0;
+    color: var(--profile-text);
+    font-weight: 600;
+}
+
+.profile-edit-form input:not([type="hidden"]),
+.profile-edit-form .profile-readonly {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.8rem;
+    background: var(--profile-panel);
+    color: var(--profile-text);
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    font: inherit;
+    line-height: 1.5;
+}
+
+.profile-edit-form .profile-readonly {
+    background: var(--profile-dark);
+    border-style: dashed;
+    color: var(--profile-muted);
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-form input::placeholder {
+    color: var(--profile-muted);
+    opacity: 1;
+}
+
+.profile-edit-form .helptext {
+    margin: 0;
+    color: var(--profile-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-form input[aria-invalid="true"] {
+    border-color: #ffb4ad;
+}
+
+.profile-edit-form .errorlist {
+    margin: 0;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    border: 1px solid #dbb2a9;
+    border-radius: 10px;
+    background: #fff0ed;
+    color: #8b2920;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-form .form-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.profile-edit-form .save-btn,
+.profile-edit-form .cancel-btn {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-edit-form .save-btn {
+    background: var(--profile-accent);
+    border-color: var(--profile-accent);
+    color: var(--profile-dark);
+}
+
+.profile-edit-form .save-btn:hover {
+    background: var(--profile-accent-hover);
+}
+
+.profile-edit-form .cancel-btn {
+    background: var(--profile-dark);
+    color: var(--profile-text);
+}
+
+.profile-edit-form .cancel-btn:hover {
+    background: var(--profile-panel);
+}
+
+section.edit-acc :focus-visible {
+    outline: 2px solid var(--profile-accent-hover);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    section.edit-acc {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    section.edit-acc h1 {
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+    }
+
+    .profile-edit-form {
+        gap: 1.25rem;
+    }
+
+    .profile-edit-form .form-actions {
+        flex-direction: column;
+    }
+
+    .profile-edit-form .save-btn,
+    .profile-edit-form .cancel-btn {
+        flex: auto;
+        width: 100%;
+    }
 }
