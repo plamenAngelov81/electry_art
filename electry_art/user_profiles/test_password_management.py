@@ -118,7 +118,7 @@ class ChangePasswordTests(PasswordManagementBase):
         other_session.force_login(self.user)
         other_before = self.other.password
         old_hash = self.user.password
-        with self.assertLogs('electryart.audit', level='INFO') as logs:
+        with self.assertLogs('electryart.audit', level='INFO') as logs, self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(reverse('change_password'), self.payload, secure=True)
         self.assertRedirects(response, reverse('password_change_done'), fetch_redirect_response=False)
         self.user.refresh_from_db()
@@ -480,7 +480,7 @@ class PasswordResetConfirmTests(PasswordManagementBase):
         self.user.refresh_from_db()  # last_login participates in the reset token.
         old_hash = self.user.password
         form_path = self.open_valid_reset()
-        with self.assertLogs('electryart.audit', level='INFO') as logs:
+        with self.assertLogs('electryart.audit', level='INFO') as logs, self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(form_path, self.new_passwords, secure=True)
         self.assertRedirects(response, reverse('password_reset_complete'), fetch_redirect_response=False)
         self.user.refresh_from_db()

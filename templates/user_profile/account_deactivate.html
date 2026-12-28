@@ -1,18 +1,19 @@
 {% extends 'base/base.html' %}
+{% load static i18n %}
+
 {% block page_content %}
+    <link rel="stylesheet" href="{% static 'css/users/account_management.css' %}">
 
-<section class="account-deactivate">
-  <h2>Deactivate account</h2>
-  <p>
-    This will deactivate your account. Your data and order history will be kept,
-    but you will not be able to log in until an administrator re-activates your account.
-  </p>
+    <section class="account-action-card">
+        <h1>{% trans "Deactivate account" %}</h1>
+        <div class="account-action-warning">
+            <p>{% trans "Your account will be deactivated. You will not be able to sign in until an administrator reactivates it." %}</p>
+        </div>
+        <div class="account-action-info">
+            <p>{% trans "Your profile, delivery addresses, cart, liked products and order history will be kept." %}</p>
+        </div>
 
-  <form method="post">
-    {% csrf_token %}
-    <button type="submit">Deactivate my account</button>
-    <a href="{% url 'account_details' %}">Cancel</a>
-  </form>
-</section>
-
+        {% trans "Deactivate my account" as submit_label %}
+        {% include 'user_profile/_account_action_form.html' %}
+    </section>
 {% endblock %}

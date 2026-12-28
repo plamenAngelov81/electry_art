@@ -45,6 +45,30 @@ section > h2{
   margin:0 0 18px;
 }
 
+/* Flash messages after redirects to the home page. */
+.index-notice {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #d5c9b9;
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #2b2017;
+  overflow-wrap: anywhere;
+}
+
+.index-notice-success {
+  background: #e7f2e7;
+  color: #295e39;
+  border-color: #b7d6bc;
+}
+
+.index-notice-error,
+.index-notice-warning {
+  background: #fff0ed;
+  color: #8b2920;
+  border-color: #dbb2a9;
+}
+
 /* ---------- Buttons ---------- */
 .btn{
   display:inline-flex;

@@ -11,7 +11,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt, csrf_protect
 from django.views.decorators.cache import never_cache
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction, connection
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.http import HttpResponse
@@ -24,6 +24,7 @@ from .models import Order, OrderItem, OrderItemStatus, OrderEmailOutbox, OrderEm
 from .email_outbox import enqueue_order_confirmation
 from .forms import CheckoutForm, GuestCheckoutForm
 from electry_art.cart.models import Cart
+from electry_art.user_profiles.account_lock import lock_active_session_user
 from ..cart.utils import SessionCart
 from ..products.models import Product
 from electry_art.cart.signals import checkout_completed
@@ -226,6 +227,12 @@ class CheckoutView(LoginRequiredMixin, View):
             )
 
             with transaction.atomic():
+                # Serialize order creation with account closure. Do not retain
+                # this lock during the external Stripe request below.
+                request.user = lock_active_session_user(request)
+                selected_address = request.user.addresses.filter(pk=selected_address.pk).first()
+                if selected_address is None:
+                    raise ValidationError(gettext("Select a valid delivery address."))
                 lock_checkout_attempt(token)
                 previous = existing_checkout_response(token, fingerprint)
                 if previous is not None and not isinstance(previous, Order):
@@ -294,8 +301,6 @@ class CheckoutView(LoginRequiredMixin, View):
                         extra={"details": unavailable_products},
                     )
                     raise ValidationError(gettext("One or more products are no longer offered."))
-
-                selected_address = form.cleaned_data["delivery_address"]
 
                 if previous is None:
                     order = Order.objects.create(
@@ -439,6 +444,9 @@ class CheckoutView(LoginRequiredMixin, View):
                 "form": form,
                 "cart": cart,
             })
+
+        except PermissionDenied:
+            raise
 
         except Exception:  # noqa: BLE001
             if "order" in locals() and "claim" in locals():

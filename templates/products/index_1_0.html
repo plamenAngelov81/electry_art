@@ -5,6 +5,10 @@
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/products_css/product_index.css' %}">
 
+    {% for message in messages %}
+        <div class="index-notice index-notice-{{ message.level_tag }}" role="status">{{ message }}</div>
+    {% endfor %}
+
     <!-- HERO -->
     <section class="hero">
         <div class="hero-inner">

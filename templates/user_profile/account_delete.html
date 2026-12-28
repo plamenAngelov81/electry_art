@@ -1,15 +1,19 @@
 {% extends 'base/base.html' %}
+{% load static i18n %}
+
 {% block page_content %}
-    <section class="account-deactivate">
-        <h2>Permanently delete account</h2>
-        <p>Your account cannot be restored. Your saved addresses and shopping cart will be deleted, and you will lose
-            access to your order history.</p>
-        <p>Existing orders will continue to be processed. Order and support records may be retained as necessary.</p>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Permanently delete my account</button>
-            <a href="{% url 'account_details' %}">Cancel</a>
-        </form>
+    <link rel="stylesheet" href="{% static 'css/users/account_management.css' %}">
+
+    <section class="account-action-card">
+        <h1>{% trans "Permanently delete account" %}</h1>
+        <div class="account-action-warning">
+            <p>{% trans "Your account cannot be restored. Your saved addresses, shopping cart and liked products will be deleted, and you will lose access to your order history." %}</p>
+        </div>
+        <div class="account-action-info">
+            <p>{% trans "Existing orders will continue to be processed. Order and support records may be retained as necessary." %}</p>
+        </div>
+
+        {% trans "Permanently delete my account" as submit_label %}
+        {% include 'user_profile/_account_action_form.html' %}
     </section>
 {% endblock %}

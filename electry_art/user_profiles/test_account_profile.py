@@ -114,7 +114,7 @@ class AccountProfileTests(TestCase):
 
     def test_names_can_change_without_password_and_session_stays_active(self):
         password_hash = self.user.password
-        with self.assertLogs('electryart.audit', level='INFO') as logs:
+        with self.assertLogs('electryart.audit', level='INFO') as logs, self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(
                 reverse('account_edit'),
                 {**self.payload, 'first_name': 'Plamen', 'last_name': 'Angelov'},

@@ -72,11 +72,11 @@
 
             <a class="order-history" href="{% url 'order_history' %}">{% trans "My Orders" %}</a>
         </div>
-        <div class="account-danger-actions">
-            <a href="{% url 'account_deactivate' %}" class="btn btn-danger">{% trans "Deactivate account" %}</a>
-            {% if not user.is_staff and not user.is_superuser %}
+        {% if not user.is_staff and not user.is_superuser %}
+            <div class="account-danger-actions">
+                <a href="{% url 'account_deactivate' %}" class="btn btn-danger">{% trans "Deactivate account" %}</a>
                 <a href="{% url 'account_delete' %}" class="btn btn-danger">{% trans "Permanently delete account" %}</a>
-            {% endif %}
-        </div>
+            </div>
+        {% endif %}
     </section>
 {% endblock %}

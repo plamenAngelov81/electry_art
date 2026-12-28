@@ -1,0 +1,25 @@
+{% load i18n %}
+
+<form method="post" class="account-action-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="account-action-field">
+        {{ form.password.label_tag }}
+        {{ form.password.errors }}
+        {{ form.password }}
+    </div>
+
+    <div class="account-action-field">
+        {{ form.confirm.errors }}
+        <div class="account-action-confirm">
+            {{ form.confirm }}
+            {{ form.confirm.label_tag }}
+        </div>
+    </div>
+
+    <div class="account-action-buttons">
+        <button type="submit" class="account-action-danger">{{ submit_label }}</button>
+        <a href="{% url 'account_details' %}" class="account-action-cancel">{% trans "Cancel" %}</a>
+    </div>
+</form>

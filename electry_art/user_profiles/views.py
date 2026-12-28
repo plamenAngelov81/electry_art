@@ -10,6 +10,7 @@ from django.http import HttpResponseForbidden, HttpRequest
 from django.shortcuts import render, redirect, get_object_or_404
 from django import forms
 from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.utils.decorators import method_decorator
 
 from django.urls import reverse_lazy
@@ -23,9 +24,11 @@ from electry_art.core.breadcrumbs import Breadcrumbs
 from electry_art.cart.models import Cart
 from electry_art.orders.models import OrderEmailOutbox, OrderEmailStatus
 
+from electry_art.user_profiles.account_lock import AccountWriteLockMixin, lock_active_session_user
 from electry_art.user_profiles.forms import (
     AccountLoginForm, CreateProfileForm, AddressForm, AccountEditForm,
     AccountPasswordChangeForm, AccountPasswordResetForm, AccountSetPasswordForm,
+    AccountDeactivateForm, AccountDeleteForm,
 )
 from electry_art.user_profiles.models import Address, UserProfile
 from electry_art.user_profiles.signals import user_registered, _client_ip, _mask_email
@@ -51,6 +54,12 @@ class AnonymousOnlyMixin:
 class AccountLogin(AnonymousOnlyMixin, LoginView):
     template_name = 'user_profile/account_login.html'
     authentication_form = AccountLoginForm
+
+    def post(self, request, *args, **kwargs):
+        # AccountLoginForm locks the matching row; keep it locked through login
+        # and Django's last_login update as well.
+        with transaction.atomic():
+            return super().post(request, *args, **kwargs)
 
 
 class AccountRegisterView(AnonymousOnlyMixin, generic.CreateView):
@@ -98,7 +107,7 @@ class AccountDetailsView(LoginRequiredMixin, generic.DetailView):
 
 
 @method_decorator(never_cache, name='dispatch')
-class AccountEditView(LoginRequiredMixin, generic.UpdateView):
+class AccountEditView(LoginRequiredMixin, AccountWriteLockMixin, generic.UpdateView):
     model = UserModel
     template_name = 'user_profile/account_edit.html'
     form_class = AccountEditForm
@@ -122,8 +131,10 @@ class AccountEditView(LoginRequiredMixin, generic.UpdateView):
         actor_id = getattr(self.request.user, "pk", None)
         target_id = getattr(self.object, "pk", None)
 
-        logger.info("Profile updated. actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip)
-        audit_logger.info("PROFILE_UPDATED actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip)
+        transaction.on_commit(lambda: (
+            logger.info("Profile updated. actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip),
+            audit_logger.info("PROFILE_UPDATED actor_id=%s target_user_id=%s ip=%s", actor_id, target_id, ip),
+        ))
         messages.success(self.request, gettext("Your profile has been updated successfully."))
 
         return response
@@ -132,33 +143,64 @@ class AccountEditView(LoginRequiredMixin, generic.UpdateView):
         return reverse_lazy('account_details')
 
 
-class AccountDeactivateView(LoginRequiredMixin, View):
-    template_name = "user_profile/account_deactivate.html"
+@method_decorator(never_cache, name='dispatch')
+@method_decorator(sensitive_post_parameters('password'), name='dispatch')
+class AccountActionView(LoginRequiredMixin, View):
     success_url = reverse_lazy("index")
 
-    def get(self, request, *args, **kwargs):
-        # Confirm page
-        return render(request, self.template_name)
+    def forbidden(self, user):
+        return user.is_staff or user.is_superuser
 
-    def post(self, request, *args, **kwargs):
-        user = request.user
+    def render_form(self, request, form):
+        return render(request, self.template_name, {
+            'form': form,
+            'breadcrumbs': [
+                Breadcrumbs.home(),
+                Breadcrumbs.item(gettext_lazy("Profile Details"), reverse_lazy('account_details')),
+                Breadcrumbs.item(self.breadcrumb_title),
+            ],
+        })
 
-        if not user.is_authenticated:
-            return HttpResponseForbidden()
+    def get(self, request):
+        if self.forbidden(request.user):
+            return HttpResponseForbidden(gettext("Privileged accounts cannot perform this action here."))
+        return self.render_form(request, self.form_class(user=request.user))
 
-        ip = _client_ip(request)
+    def post(self, request):
+        with transaction.atomic():
+            user = lock_active_session_user(request)
+            if self.forbidden(user):
+                return HttpResponseForbidden(gettext("Privileged accounts cannot perform this action here."))
+            form = self.form_class(request.POST, user=user)
+            if not form.is_valid():
+                return self.render_form(request, form)
 
-        # Deactivate
-        user.is_active = False
-        user.save(update_fields=["is_active"])
-
-        # Log
-        logger.info("Account deactivated. actor_id=%s target_user_id=%s ip=%s", user.pk, user.pk, ip)
-        audit_logger.info("ACCOUNT_DEACTIVATED actor_id=%s target_user_id=%s ip=%s", user.pk, user.pk, ip)
+            self.apply_action(user, form)
+            actor_id, ip = user.pk, _client_ip(request)
+            event = self.audit_event
+            transaction.on_commit(lambda: (
+                logger.info("%s actor_id=%s target_user_id=%s ip=%s", event, actor_id, actor_id, ip),
+                audit_logger.info("%s actor_id=%s target_user_id=%s ip=%s", event, actor_id, actor_id, ip),
+            ))
 
         logout(request)
-
+        messages.success(request, self.success_message)
         return redirect(self.success_url)
+
+
+class AccountDeactivateView(AccountActionView):
+    template_name = "user_profile/account_deactivate.html"
+    form_class = AccountDeactivateForm
+    breadcrumb_title = gettext_lazy("Deactivate account")
+    success_message = gettext_lazy("Your account has been deactivated successfully.")
+    audit_event = "ACCOUNT_DEACTIVATED"
+
+    def apply_action(self, user, form):
+        # A fresh salt invalidates all existing authentication session hashes
+        # and password reset tokens without changing the customer's password.
+        user.set_password(form.cleaned_data['password'])
+        user.is_active = False
+        user.save(update_fields=['password', 'is_active'])
 
 
 class AccountRecoveryAccessMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -230,62 +272,40 @@ class AccountRestoreView(AccountRecoveryAccessMixin, View):
         return render(request, self.template_name, {'account': account, 'restored': True})
 
 
-class AccountDeleteForm(forms.Form):
-    password = forms.CharField(widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}), strip=False)
-    confirm = forms.BooleanField(label='I understand that this action cannot be undone.')
+class AccountDeleteView(AccountActionView):
+    template_name = "user_profile/account_delete.html"
+    form_class = AccountDeleteForm
+    breadcrumb_title = gettext_lazy("Permanently delete account")
+    success_message = gettext_lazy("Your account has been permanently deleted successfully.")
+    audit_event = "ACCOUNT_DELETED"
+
+    def apply_action(self, user, form):
+        # Random suffix avoids collisions with ordinary registered usernames.
+        while True:
+            token = uuid.uuid4().hex[:24]
+            username = f'deleted_{token}'
+            email = f'{username}@deleted.invalid'
+            if not UserProfile.objects.filter(username__iexact=username).exists() and not UserProfile.objects.filter(email__iexact=email).exists():
+                break
+        user.username = username
+        user.email = email
+        user.first_name = None
+        user.last_name = None
+        user.is_active = False
+        user.is_staff = False
+        user.is_superuser = False
+        user.deleted_at = timezone.now()
+        user.set_unusable_password()
+        user.save(update_fields=['username', 'email', 'first_name', 'last_name', 'is_active', 'is_staff', 'is_superuser', 'deleted_at', 'password'])
+        user.groups.clear()
+        user.user_permissions.clear()
+        Address.objects.filter(user=user).delete()
+        Cart.objects.filter(user=user).delete()
+        user.likes.all().delete()
 
 
 @method_decorator(never_cache, name='dispatch')
-class AccountDeleteView(LoginRequiredMixin, View):
-    template_name = 'user_profile/account_delete.html'
-    success_url = reverse_lazy('index')
-
-    def get(self, request):
-        if request.user.is_staff or request.user.is_superuser:
-            return HttpResponseForbidden('Privileged accounts cannot be deleted here.')
-        return render(request, self.template_name, {'form': AccountDeleteForm()})
-
-    def post(self, request):
-        form = AccountDeleteForm(request.POST)
-        if not form.is_valid():
-            return render(request, self.template_name, {'form': form})
-        with transaction.atomic():
-            user = UserProfile.objects.select_for_update().get(pk=request.user.pk)
-            if not user.is_active or user.deleted_at is not None or user.is_staff or user.is_superuser:
-                return HttpResponseForbidden('Account cannot be deleted here.')
-            if not user.check_password(form.cleaned_data['password']):
-                form.add_error('password', 'Incorrect password.')
-                return render(request, self.template_name, {'form': form})
-
-            # Random suffix avoids collisions with ordinary registered usernames.
-            while True:
-                token = uuid.uuid4().hex[:24]
-                username = f'deleted_{token}'
-                email = f'{username}@deleted.invalid'
-                if not UserProfile.objects.filter(username__iexact=username).exists() and not UserProfile.objects.filter(email__iexact=email).exists():
-                    break
-            user.username = username
-            user.email = email
-            user.first_name = None
-            user.last_name = None
-            user.is_active = False
-            user.is_staff = False
-            user.is_superuser = False
-            user.deleted_at = timezone.now()
-            user.set_unusable_password()
-            user.save(update_fields=['username', 'email', 'first_name', 'last_name', 'is_active', 'is_staff', 'is_superuser', 'deleted_at', 'password'])
-            user.groups.clear()
-            user.user_permissions.clear()
-            Address.objects.filter(user=user).delete()
-            Cart.objects.filter(user=user).delete()
-            actor_id = user.pk
-            transaction.on_commit(lambda: audit_logger.info('ACCOUNT_DELETED actor_id=%s', actor_id))
-        logout(request)
-        return redirect(self.success_url)
-
-
-@method_decorator(never_cache, name='dispatch')
-class ChangeAccPasswordView(LoginRequiredMixin, PasswordChangeView):
+class ChangeAccPasswordView(LoginRequiredMixin, AccountWriteLockMixin, PasswordChangeView):
     form_class = AccountPasswordChangeForm
     template_name = "user_passwords/change_password.html"
     success_url = reverse_lazy("password_change_done")
@@ -305,8 +325,10 @@ class ChangeAccPasswordView(LoginRequiredMixin, PasswordChangeView):
         ip = _client_ip(self.request)
         user_id = getattr(self.request.user, "pk", None)
 
-        logger.info("Password changed. user_id=%s ip=%s", user_id, ip)
-        audit_logger.info("PASSWORD_CHANGED user_id=%s ip=%s", user_id, ip)
+        transaction.on_commit(lambda: (
+            logger.info("Password changed. user_id=%s ip=%s", user_id, ip),
+            audit_logger.info("PASSWORD_CHANGED user_id=%s ip=%s", user_id, ip),
+        ))
 
         return response
 
@@ -410,8 +432,17 @@ class PasswordResetConfirm(PasswordResetConfirmView):
     success_url = reverse_lazy("password_reset_complete")
     post_reset_login = False
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.method in ('POST', 'PUT'):
+            # Hold the row through Django's token validation and password save.
+            with transaction.atomic():
+                return super().dispatch(request, *args, **kwargs)
+        return super().dispatch(request, *args, **kwargs)
+
     def get_user(self, uidb64):
         user = super().get_user(uidb64)
+        if user is not None and self.request.method in ('POST', 'PUT'):
+            user = UserModel.objects.select_for_update().filter(pk=user.pk).first()
         # An account may have been deactivated after the link was generated.
         if user is None or not user.is_active or user.deleted_at is not None or not user.has_usable_password():
             return None
@@ -433,8 +464,10 @@ class PasswordResetConfirm(PasswordResetConfirmView):
         ip = _client_ip(self.request)
         user_id = getattr(form.user, "pk", None)
 
-        logger.info("Password reset completed. user_id=%s ip=%s", user_id, ip)
-        audit_logger.info("PASSWORD_RESET_COMPLETED user_id=%s ip=%s", user_id, ip)
+        transaction.on_commit(lambda: (
+            logger.info("Password reset completed. user_id=%s ip=%s", user_id, ip),
+            audit_logger.info("PASSWORD_RESET_COMPLETED user_id=%s ip=%s", user_id, ip),
+        ))
 
         # A reset requires a fresh sign-in even if this browser already had
         # an authenticated session for a different account.
@@ -497,7 +530,7 @@ class AddressBreadcrumbMixin:
 
 
 @method_decorator(never_cache, name='dispatch')
-class AddressCreateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.CreateView):
+class AddressCreateView(LoginRequiredMixin, AccountWriteLockMixin, AddressBreadcrumbMixin, generic.CreateView):
     model = Address
     form_class = AddressForm
     template_name = 'user_profile/address_create.html'
@@ -526,9 +559,8 @@ class AddressCreateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.Crea
         return context
 
     def form_valid(self, form):
-        # Lock the owner row: serialize changes to defaults for this user.
+        # The owner row is already locked by AccountWriteLockMixin.
         with transaction.atomic():
-            UserModel.objects.select_for_update().get(pk=self.request.user.pk)
             form.instance.user = self.request.user
             existing = Address.objects.filter(user=self.request.user)
             # The first current address is always default; later ones are opt-in.
@@ -543,7 +575,7 @@ class AddressCreateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.Crea
 
 
 @method_decorator(never_cache, name='dispatch')
-class AddressUpdateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.UpdateView):
+class AddressUpdateView(LoginRequiredMixin, AccountWriteLockMixin, AddressBreadcrumbMixin, generic.UpdateView):
     model = Address
     form_class = AddressForm
     template_name = 'user_profile/address_edit.html'
@@ -555,7 +587,6 @@ class AddressUpdateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.Upda
 
     def form_valid(self, form):
         with transaction.atomic():
-            UserModel.objects.select_for_update().get(pk=self.request.user.pk)
             # The address may have been deleted after loading the form.
             current = get_object_or_404(self.get_queryset(), pk=self.object.pk)
             if form.cleaned_data['is_default']:
@@ -571,7 +602,7 @@ class AddressUpdateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.Upda
 
 
 @method_decorator(never_cache, name='dispatch')
-class AddressDeleteView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.DeleteView):
+class AddressDeleteView(LoginRequiredMixin, AccountWriteLockMixin, AddressBreadcrumbMixin, generic.DeleteView):
     model = Address
     template_name = 'user_profile/address_delete.html'
     breadcrumb_title = gettext_lazy("Delete Address")
@@ -583,7 +614,6 @@ class AddressDeleteView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.Dele
 
     def form_valid(self, form):
         with transaction.atomic():
-            UserModel.objects.select_for_update().get(pk=self.request.user.pk)
             self.object = get_object_or_404(self.get_queryset(), pk=self.object.pk)
             address_id = self.object.pk
             response = super().form_valid(form)

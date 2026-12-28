@@ -1,0 +1,204 @@
+/* Shared visual style for account deactivation and permanent deletion. */
+.account-action-card {
+    --account-dark: #2b2017;
+    --account-panel: #36291e;
+    --account-border: #6a5643;
+    --account-text: #f3eee7;
+    --account-muted: #d3c4b5;
+    --account-accent: #d5a05b;
+    --account-focus: #e4b575;
+    --account-danger: #f56555;
+    --account-danger-hover: #ff887a;
+
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    margin: 3rem auto;
+    padding: 2rem;
+    color: var(--account-text);
+    background-color: var(--account-dark);
+    border: 1px solid var(--account-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(43, 32, 23, 0.18);
+}
+
+.account-action-card h1 {
+    margin: 0 0 2rem;
+    color: var(--account-text);
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.account-action-warning,
+.account-action-info {
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border-radius: 10px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.account-action-warning,
+.account-action-card .errorlist {
+    background: #fff0ed;
+    color: #8b2920;
+    border: 1px solid #dbb2a9;
+}
+
+.account-action-info {
+    background: var(--account-panel);
+    border: 1px solid var(--account-border);
+    color: var(--account-text);
+    margin-bottom: 1.75rem;
+}
+
+.account-action-form,
+.account-action-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 1.5rem;
+}
+
+.account-action-field {
+    gap: 0.5rem;
+}
+
+.account-action-form label {
+    color: var(--account-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.account-action-form input[type="password"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem;
+    background: var(--account-panel);
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    color: var(--account-text);
+    font: inherit;
+    line-height: 1.5;
+}
+
+.account-action-form input::placeholder {
+    color: var(--account-muted);
+    opacity: 1;
+}
+
+.account-action-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-height: 44px;
+}
+
+.account-action-confirm input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--account-accent);
+    cursor: pointer;
+}
+
+.account-action-confirm label {
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.account-action-card .errorlist {
+    margin: 0;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    list-style: disc;
+}
+
+.account-action-form input[aria-invalid="true"] {
+    border-color: #ffb4ad;
+}
+
+.account-action-buttons {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.account-action-danger,
+.account-action-cancel {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.account-action-danger {
+    background: var(--account-danger);
+    border-color: var(--account-danger);
+    color: var(--account-dark);
+}
+
+.account-action-danger:hover {
+    background: var(--account-danger-hover);
+}
+
+.account-action-cancel {
+    background: var(--account-dark);
+    color: var(--account-text);
+}
+
+.account-action-cancel:hover {
+    background: var(--account-panel);
+}
+
+.account-action-card :focus-visible {
+    outline: 2px solid var(--account-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .account-action-card {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    .account-action-card h1 {
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+    }
+
+    .account-action-form {
+        gap: 1.25rem;
+    }
+
+    .account-action-buttons {
+        flex-direction: column;
+    }
+
+    .account-action-danger,
+    .account-action-cancel {
+        flex: auto;
+        width: 100%;
+    }
+}

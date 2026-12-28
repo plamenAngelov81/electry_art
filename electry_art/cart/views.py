@@ -6,10 +6,13 @@ from electry_art.products.models import Product
 from django.contrib import messages
 from django.utils.translation import gettext
 from django.db.models import F
+from electry_art.user_profiles.account_lock import AccountWriteLockMixin
 
 
-class UnifiedCartView(View):
+class UnifiedCartView(AccountWriteLockMixin, View):
     template_name = 'cart/cart.html'
+    # GET can create the user's cart or remove broken cart items.
+    locked_methods = ('GET', 'HEAD', 'POST')
 
     def get(self, request, *args, **kwargs):
         # Logged user
@@ -99,7 +102,7 @@ class UnifiedCartView(View):
         return render(request, self.template_name, context)
 
 
-class AddToCartView(View):
+class AddToCartView(AccountWriteLockMixin, View):
     @staticmethod
     def post(request, pk, *args, **kwargs):
         product = get_object_or_404(Product, pk=pk)
@@ -134,7 +137,7 @@ class AddToCartView(View):
         return redirect(request.META.get("HTTP_REFERER", "product list"))
 
 
-class RemoveFromCartView(View):
+class RemoveFromCartView(AccountWriteLockMixin, View):
     """
     pk = product_id (works for both logged + guest)
     """
@@ -149,7 +152,7 @@ class RemoveFromCartView(View):
         return redirect('cart_view')
 
 
-class UpdateCartItemView(View):
+class UpdateCartItemView(AccountWriteLockMixin, View):
     """
     pk = product_id (works for both logged + guest)
     """

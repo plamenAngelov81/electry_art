@@ -6,8 +6,10 @@ from django.contrib.auth.forms import (
 from django.contrib.auth.hashers import check_password
 from django import forms
 from django.core.mail import EmailMessage
+from django.db import transaction
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy
+from django.views.decorators.debug import sensitive_variables
 from electry_art.user_profiles.models import Address
 
 UserModel = get_user_model()
@@ -95,6 +97,67 @@ class AccountLoginForm(AuthenticationForm):
             'placeholder': gettext_lazy("Enter password"),
             'autocomplete': 'current-password',
         })
+
+
+    @sensitive_variables()
+    def clean(self):
+        username = self.cleaned_data.get('username')
+        with transaction.atomic():
+            if username is not None and self.cleaned_data.get('password'):
+                # Django may upgrade an older password hash during authenticate().
+                # Serialize that write with account closure, using the normalized
+                # username that AuthenticationForm passes to the default backend.
+                UserModel.objects.select_for_update().filter(username=username).only('pk').first()
+            return super().clean()
+
+
+class AccountActionForm(forms.Form):
+    password = forms.CharField(
+        label=gettext_lazy("Current password"),
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            'placeholder': gettext_lazy("Enter current password"),
+            'autocomplete': 'current-password',
+        }),
+        error_messages={'required': gettext_lazy("Enter your current password.")},
+    )
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_password(self):
+        password = self.cleaned_data['password']
+        # Verification must not silently upgrade/write a password hash.
+        if not check_password(password, self.user.password):
+            raise forms.ValidationError(
+                gettext_lazy("Incorrect password."), code='incorrect_password',
+            )
+        return password
+
+
+    def clean_confirm(self):
+        # CheckboxInput normally treats arbitrary nonempty strings as checked.
+        # Require an affirmative value from the submitted form.
+        if self.data.get(self.add_prefix('confirm')) not in ('on', 'true', 'True', '1', True):
+            raise forms.ValidationError(
+                gettext_lazy("Please confirm this action."), code='required',
+            )
+        return self.cleaned_data['confirm']
+
+
+class AccountDeactivateForm(AccountActionForm):
+    confirm = forms.BooleanField(
+        label=gettext_lazy("I understand that I will need an administrator to reactivate my account."),
+        error_messages={'required': gettext_lazy("Please confirm this action.")},
+    )
+
+
+class AccountDeleteForm(AccountActionForm):
+    confirm = forms.BooleanField(
+        label=gettext_lazy("I understand that this action cannot be undone."),
+        error_messages={'required': gettext_lazy("Please confirm this action.")},
+    )
 
 
 class AccountEditForm(forms.ModelForm):

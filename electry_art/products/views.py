@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy
 from django.views import generic, View
 
 from electry_art.core.breadcrumbs import Breadcrumbs
+from electry_art.user_profiles.account_lock import AccountWriteLockMixin
 from electry_art.products.forms import ProductCreateForm, ProductEditForm, PhotoCreateForm, PhotoEditForm, TypeCreateForm, \
     MaterialCreateForm, ColorCreateForm
 from electry_art.products.models import Product, ProductPhoto, Like, ProductType, ProductMaterial, ProductColor
@@ -307,7 +308,7 @@ class ProductCategoryRedirectView(View):
         return redirect('product category', type_slug=type_obj.slug, permanent=True)
 
 
-class ToggleLikeView(LoginRequiredMixin, View):
+class ToggleLikeView(LoginRequiredMixin, AccountWriteLockMixin, View):
     @staticmethod
     def post(request, *args, **kwargs):
         product = get_object_or_404(Product, pk=kwargs['pk'])
