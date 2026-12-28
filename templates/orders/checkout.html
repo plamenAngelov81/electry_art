@@ -13,6 +13,10 @@
             </p>
         </header>
 
+        {% for message in messages %}
+            <div class="form-alert form-alert--{{ message.level_tag }}" role="status">{{ message }}</div>
+        {% endfor %}
+
         {% if form.non_field_errors %}
             <div class="form-alert form-alert--error">
                 {{ form.non_field_errors }}
@@ -46,7 +50,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'address_add' %}" class="btn btn--secondary">
+                    <a href="{% url 'address_add' %}?from=checkout" class="btn btn--secondary">
                         + {% trans "Add new address" %}
                     </a>
 

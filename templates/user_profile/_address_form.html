@@ -1,0 +1,30 @@
+{% load i18n %}
+
+<form method="post" class="address-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+        <div class="address-field">
+            {% if field.name == 'is_default' %}
+                <div class="address-checkbox">
+                    {{ field }}
+                    {{ field.label_tag }}
+                </div>
+                {{ field.errors }}
+            {% else %}
+                {{ field.label_tag }}
+                {{ field.errors }}
+                {{ field }}
+            {% endif %}
+            {% if field.help_text %}
+                <div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <div class="address-actions">
+        <button type="submit" class="address-primary">{{ submit_label }}</button>
+        <a href="{{ cancel_url }}" class="address-secondary">{% trans "Cancel" %}</a>
+    </div>
+</form>

@@ -1,39 +1,30 @@
-
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
-<link rel="stylesheet" href="{% static 'css/users/address_delete.css' %}">
+    <link rel="stylesheet" href="{% static 'css/users/address_management.css' %}">
 
-<section class="address-delete">
+    <section class="address-card">
+        <h1>{% trans "Delete Address" %}</h1>
+        <p class="address-warning">
+            {% trans "Are you sure you want to delete this delivery address?" %}
+        </p>
 
-    <h1>Delete Address</h1>
-
-    <p class="delete-warning">
-        Are you sure you want to delete this delivery address?
-    </p>
-
-    <div class="delete-address-card">
-        <p>{{ object.get_full_address }}</p>
-        <p class="delete-phone">{{ object.phone_num }}</p>
-    </div>
-
-    <form method="post">
-        {% csrf_token %}
-
-        <div class="delete-actions">
-
-            <button type="submit" class="confirm-delete-btn">
-                Delete Address
-            </button>
-
-            <a href="{% url 'account_details' %}"
-               class="cancel-delete-btn">
-                Cancel
-            </a>
-
+        <div class="address-preview">
+            {% if object.is_default %}
+                <p class="address-preview-default">{% trans "Default" %}</p>
+            {% endif %}
+            <p>{{ object.get_display_address }}</p>
+            <p class="address-phone">{{ object.phone_num }}</p>
         </div>
-    </form>
 
-</section>
+        <form method="post" class="address-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="address-actions">
+                <button type="submit" class="address-danger">{% trans "Delete" %}</button>
+                <a href="{{ cancel_url }}" class="address-secondary">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </section>
 {% endblock %}

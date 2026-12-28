@@ -31,6 +31,7 @@ msgid "Electry Art"
 msgstr "Electry Art"
 
 #: .\templates\base\base.html:174 .\templates\base\base.html:195
+#: electry_art/user_profiles/views.py:522
 msgid "Cart"
 msgstr "Количка"
 
@@ -125,17 +126,20 @@ msgid "Get in touch"
 msgstr "Свържете се с нас"
 
 #: .\templates\base\base.html:273
+#: electry_art/user_profiles/forms.py:279
+#: electry_art/orders/forms.py:7
 msgid "Phone"
 msgstr "Телефон"
 
 #: electry_art/site_support/forms.py:25
 #: templates/site_support/inquiry_detail.html:12
 #: templates/site_support/inquiry_list.html:20
-#: templates/user_profile/account_details.html:25
 #: templates/base/base.html:153
 #: electry_art/user_profiles/forms.py:29
 #: electry_art/user_profiles/forms.py:120
 #: electry_art/user_profiles/forms.py:228
+#: electry_art/orders/forms.py:41
+#: templates/user_profile/account_details.html:25
 msgid "Email"
 msgstr "Имейл"
 
@@ -1050,29 +1054,29 @@ msgstr "Преглед на поръчката"
 msgid "Continue shopping"
 msgstr "Продължи пазаруването"
 
-#: templates/user_profile/account_details.html:77
 #: templates/base/base.html:43
+#: templates/user_profile/account_details.html:73
 msgid "My Orders"
 msgstr "Моите поръчки"
 
-#: templates/user_profile/account_details.html:70
 #: templates/user_profile/account_edit.html:9
 #: templates/base/base.html:44
 #: electry_art/user_profiles/views.py:114
+#: templates/user_profile/account_details.html:66
 msgid "Edit Profile"
 msgstr "Редактиране на профила"
 
-#: templates/user_profile/account_details.html:71
 #: templates/base/base.html:45
-#: electry_art/user_profiles/views.py:298
-#: electry_art/user_profiles/views.py:323
 #: templates/user_passwords/change_password.html:9
 #: templates/user_passwords/change_password.html:14
+#: electry_art/user_profiles/views.py:298
+#: electry_art/user_profiles/views.py:323
+#: templates/user_profile/account_details.html:67
 msgid "Change Password"
 msgstr "Смяна на паролата"
 
-#: templates/user_profile/account_details.html:74
 #: templates/base/base.html:48
+#: templates/user_profile/account_details.html:70
 msgid "SuperUser Panel"
 msgstr "Административен панел"
 
@@ -1138,6 +1142,7 @@ msgid "Product"
 msgstr "Продукт"
 
 #: templates/cart/cart.html:27
+#: templates/orders/checkout.html:81
 msgid "Qty"
 msgstr "Количество"
 
@@ -1146,6 +1151,7 @@ msgid "Price"
 msgstr "Цена"
 
 #: templates/cart/cart.html:29 templates/cart/cart.html:87
+#: templates/orders/checkout.html:93
 msgid "Total"
 msgstr "Общо"
 
@@ -1166,10 +1172,12 @@ msgid "Remove item"
 msgstr "Премахни продукта"
 
 #: templates/cart/cart.html:97 templates/cart/cart.html:99
+#: templates/orders/checkout.html:58
 msgid "Place Order"
 msgstr "Направи поръчка"
 
 #: templates/cart/cart.html:106
+#: templates/orders/checkout.html:98
 msgid "Your cart is empty."
 msgstr "Вашата количка е празна."
 
@@ -1199,24 +1207,33 @@ msgid "Product '%(product_name)s' is currently not available."
 msgstr "Продуктът „%(product_name)s“ в момента не е наличен."
 
 
+#: templates/orders/checkout.html:49
 msgid "The selected address will be used for this order."
 msgstr "Избраният адрес ще бъде използван за тази поръчка."
 
+#: electry_art/orders/forms.py:26
+#: templates/orders/checkout.html:37
 msgid "Select delivery address"
 msgstr "Изберете адрес за доставка"
 
+#: templates/orders/checkout.html:30
 msgid "Delivery address"
 msgstr "Адрес за доставка"
 
+#: templates/orders/checkout.html:54
 msgid "Add new address"
 msgstr "Добави нов адрес"
 
+#: templates/orders/checkout.html:65
 msgid "Your cart"
 msgstr "Вашата количка"
 
+#: electry_art/user_profiles/views.py:523
+#: templates/orders/checkout.html:10
 msgid "Checkout"
 msgstr "Оформяне на поръчка"
 
+#: templates/orders/checkout.html:12
 msgid "You are ordering as <strong>%(email)s</strong>"
 msgstr "Правите поръчка като <strong>%(email)s</strong>"
 
@@ -1229,9 +1246,11 @@ msgstr "Данни за доставка"
 msgid "Guest Checkout"
 msgstr "Поръчка като гост"
 
+#: electry_art/orders/forms.py:6
 msgid "Full name"
 msgstr "Име и фамилия"
 
+#: electry_art/orders/forms.py:42
 msgid "Address"
 msgstr "Адрес"
 
@@ -1247,33 +1266,48 @@ msgstr "Плащането е отменено"
 msgid "Back to Cart"
 msgstr "Обратно към количката"
 
+#: electry_art/user_profiles/models.py:172
+#: electry_art/orders/forms.py:13
 msgid "Invalid phone number format"
 msgstr "Невалиден формат на телефонния номер"
 
+#: electry_art/orders/forms.py:24
 msgid "Delivery Address"
 msgstr "Адрес за доставка"
 
+#: electry_art/orders/forms.py:43
 msgid "Enter your delivery address"
 msgstr "Въведете адреса си за доставка"
 
+#: electry_art/orders/views.py:109
 msgid "The cart or delivery address has changed. Please start checkout again."
 msgstr "Количката или адресът за доставка са променени. Моля, започнете оформянето на поръчката отново."
 
+#: electry_art/orders/views.py:123
 msgid "Your payment is being prepared. Please try again shortly."
 msgstr "Плащането Ви се подготвя. Моля, опитайте отново след малко."
 
+#: electry_art/orders/views.py:125
 msgid "A previous payment attempt could not be completed. Please contact support."
 msgstr "Предишният опит за плащане не можа да бъде завършен. Моля, свържете се с нас."
 
+#: electry_art/orders/views.py:283
+#: electry_art/orders/views.py:633
 msgid "Some products are no longer available."
 msgstr "Някои продукти вече не са налични."
 
+#: electry_art/orders/views.py:296
+#: electry_art/orders/views.py:647
 msgid "One or more products are no longer offered."
 msgstr "Един или повече продукти вече не се предлагат."
 
+#: electry_art/orders/views.py:400
+#: electry_art/orders/views.py:767
 msgid "The payment attempt has been superseded. Please try again."
 msgstr "Опитът за плащане е заменен от друг. Моля, опитайте отново."
 
+#: electry_art/orders/views.py:436
+#: electry_art/orders/views.py:803
 msgid "There was a problem connecting to the payment provider. Please try again."
 msgstr "Възникна проблем при свързването с платежния оператор. Моля, опитайте отново."
 
@@ -1306,6 +1340,8 @@ msgstr "Назад към панела"
 #: templates/products/create_photo.html:12 templates/products/photo_edit.html:12 templates/products/photo_confirm_delete.html:11
 #: templates/user_profile/account_edit.html:22
 #: templates/user_passwords/change_password.html:15
+#: templates/user_profile/_address_form.html:28
+#: templates/user_profile/address_delete.html:26
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -1483,6 +1519,7 @@ msgstr "Оставащо количество"
 #: templates/orders/order_edit.html:86
 #: templates/products/photo_edit.html:11
 #: templates/user_profile/account_edit.html:21
+#: templates/user_profile/address_edit.html:9
 msgid "Save Changes"
 msgstr "Запази промените"
 
@@ -1817,7 +1854,8 @@ msgstr "Създай тип"
 
 #: templates/products/get_props.html:12 templates/products/get_props.html:19 templates/products/get_props.html:26
 #: templates/products/photo_details.html:33
-#: templates/user_profile/account_details.html:58
+#: templates/user_profile/account_details.html:54
+#: templates/user_profile/address_delete.html:25
 msgid "Delete"
 msgstr "Изтрий"
 
@@ -2103,10 +2141,10 @@ msgstr "Фамилия (незадължително)"
 msgid "Password"
 msgstr "Парола"
 
-#: templates/user_profile/account_details.html:21
 #: templates/user_profile/account_edit.html:13
 #: electry_art/user_profiles/forms.py:28
 #: electry_art/user_profiles/forms.py:91
+#: templates/user_profile/account_details.html:21
 msgid "Username"
 msgstr "Потребителско име"
 
@@ -2119,11 +2157,12 @@ msgstr "Добави адрес"
 msgid "Current password"
 msgstr "Текуща парола"
 
-#: templates/user_profile/account_details.html:80
+#: templates/user_profile/account_details.html:76
 msgid "Deactivate account"
 msgstr "Деактивиране на акаунта"
 
 #: templates/user_profile/account_details.html:42
+#: templates/user_profile/address_delete.html:15
 msgid "Default"
 msgstr "По подразбиране"
 
@@ -2131,7 +2170,7 @@ msgstr "По подразбиране"
 msgid "Delivery Addresses"
 msgstr "Адреси за доставка"
 
-#: templates/user_profile/account_details.html:55
+#: templates/user_profile/account_details.html:51
 msgid "Edit Address"
 msgstr "Редактирай адреса"
 
@@ -2153,15 +2192,16 @@ msgstr "Начало"
 msgid "Incorrect password."
 msgstr "Неправилна парола."
 
-#: templates/user_profile/account_details.html:82
+#: templates/user_profile/account_details.html:78
 msgid "Permanently delete account"
 msgstr "Окончателно изтриване на акаунта"
 
-#: templates/user_profile/account_details.html:9
 #: electry_art/user_profiles/views.py:95
 #: electry_art/user_profiles/views.py:113
 #: electry_art/user_profiles/views.py:297
 #: electry_art/user_profiles/views.py:322
+#: electry_art/user_profiles/views.py:492
+#: templates/user_profile/account_details.html:9
 msgid "Profile Details"
 msgstr "Детайли на профила"
 
@@ -2169,7 +2209,7 @@ msgstr "Детайли на профила"
 msgid "Required only when changing your email address."
 msgstr "Изисква се само при промяна на имейла."
 
-#: templates/user_profile/account_details.html:64
+#: templates/user_profile/account_details.html:60
 msgid "You have no delivery addresses yet."
 msgstr "Все още нямате адреси за доставка."
 
@@ -2181,7 +2221,7 @@ msgstr "Вашият профил беше редактиран успешно."
 msgid "Your username cannot be changed."
 msgstr "Потребителското име не може да бъде променяно."
 
-#: templates/user_profile/account_details.html:46
+#: electry_art/user_profiles/models.py:192
 msgid "office"
 msgstr "офис"
 
@@ -2204,9 +2244,9 @@ msgstr "Потвърдете новата парола"
 msgid "ElectryArt - Password reset"
 msgstr "ElectryArt - Възстановяване на паролата"
 
+#: templates/user_passwords/password_reset_confirm.html:10
 #: electry_art/user_profiles/forms.py:185
 #: electry_art/user_profiles/views.py:422
-#: templates/user_passwords/password_reset_confirm.html:10
 msgid "Enter new password"
 msgstr "Въведете новата парола"
 
@@ -2234,8 +2274,8 @@ msgstr "Ако не получите имейл, проверете папкат
 msgid "If you did not request a password reset, you can ignore this email."
 msgstr "Ако не сте заявили възстановяване на паролата, можете да игнорирате този имейл."
 
-#: electry_art/user_profiles/views.py:422
 #: templates/user_passwords/password_reset_confirm.html:18
+#: electry_art/user_profiles/views.py:422
 msgid "Invalid or expired link"
 msgstr "Невалиден или изтекъл линк"
 
@@ -2243,21 +2283,21 @@ msgstr "Невалиден или изтекъл линк"
 msgid "New password"
 msgstr "Нова парола"
 
+#: templates/user_passwords/password_reset.html:9
 #: electry_art/user_profiles/views.py:341
 #: electry_art/user_profiles/views.py:401
 #: electry_art/user_profiles/views.py:425
 #: electry_art/user_profiles/views.py:455
-#: templates/user_passwords/password_reset.html:9
 msgid "Password Reset"
 msgstr "Възстановяване на паролата"
 
-#: electry_art/user_profiles/views.py:324
 #: templates/user_passwords/change_pass_successful.html:9
+#: electry_art/user_profiles/views.py:324
 msgid "Password change successful"
 msgstr "Успешна промяна на паролата"
 
-#: electry_art/user_profiles/views.py:402
 #: templates/user_passwords/password_reset_done.html:9
+#: electry_art/user_profiles/views.py:402
 msgid "Password reset request received"
 msgstr "Заявката за възстановяване е получена"
 
@@ -2303,7 +2343,122 @@ msgstr "Вече можете да влезете с новата си паро�
 msgid "Your password was changed."
 msgstr "Вашата парола беше променена успешно."
 
-#: electry_art/user_profiles/views.py:456
 #: templates/user_passwords/password_reset_complete.html:9
+#: electry_art/user_profiles/views.py:456
 msgid "Your password was reset"
 msgstr "Паролата ви беше възстановена"
+
+#: electry_art/user_profiles/views.py:504
+#: templates/user_profile/address_create.html:8
+msgid "Add Delivery Address"
+msgstr "Добавяне на адрес за доставка"
+
+#: templates/user_profile/address_delete.html:10
+msgid "Are you sure you want to delete this delivery address?"
+msgstr "Сигурни ли сте, че искате да изтриете този адрес за доставка?"
+
+#: electry_art/user_profiles/models.py:163
+msgid "Choose either a street address or a courier office, not both."
+msgstr "Изберете или адрес на улица, или офис на куриер, но не и двете."
+
+#: electry_art/user_profiles/forms.py:276
+msgid "Country"
+msgstr "Държава"
+
+#: electry_art/user_profiles/forms.py:280
+msgid "Courier company (optional)"
+msgstr "Куриерска фирма (незадължително)"
+
+#: electry_art/user_profiles/models.py:158
+msgid "Courier company and courier office must be provided together."
+msgstr "Куриерската фирма и офисът трябва да бъдат посочени заедно."
+
+#: electry_art/user_profiles/forms.py:281
+msgid "Courier office (optional)"
+msgstr "Офис на куриер (незадължително)"
+
+#: electry_art/user_profiles/views.py:577
+#: templates/user_profile/address_delete.html:8
+msgid "Delete Address"
+msgstr "Изтриване на адрес"
+
+#: electry_art/user_profiles/views.py:541
+msgid "Delivery address added successfully."
+msgstr "Адресът за доставка е добавен успешно."
+
+#: electry_art/user_profiles/views.py:592
+msgid "Delivery address deleted successfully."
+msgstr "Адресът за доставка е изтрит успешно."
+
+#: electry_art/user_profiles/views.py:569
+msgid "Delivery address updated successfully."
+msgstr "Адресът за доставка е редактиран успешно."
+
+#: electry_art/user_profiles/views.py:550
+#: templates/user_profile/address_edit.html:8
+msgid "Edit Delivery Address"
+msgstr "Редактиране на адрес за доставка"
+
+#: electry_art/user_profiles/models.py:152
+msgid "Enter a street address or both courier company and office."
+msgstr "Въведете адрес на улица или посочете куриерска фирма и офис."
+
+#: electry_art/user_profiles/forms.py:288
+msgid "Enter both the courier company and the office."
+msgstr "Въведете както куриерската фирма, така и офиса."
+
+#: electry_art/user_profiles/forms.py:293
+msgid "Enter country"
+msgstr "Въведете държава"
+
+#: electry_art/user_profiles/forms.py:311
+msgid "Enter courier company"
+msgstr "Въведете куриерска фирма"
+
+#: electry_art/user_profiles/forms.py:314
+msgid "Enter courier office"
+msgstr "Въведете офис на куриер"
+
+#: electry_art/user_profiles/forms.py:308
+msgid "Enter phone number"
+msgstr "Въведете телефонен номер"
+
+#: electry_art/user_profiles/forms.py:301
+msgid "Enter street address"
+msgstr "Въведете адрес на улица"
+
+#: electry_art/user_profiles/forms.py:297
+msgid "Enter town or city"
+msgstr "Въведете град или населено място"
+
+#: electry_art/user_profiles/forms.py:287
+msgid "For delivery to a courier office, leave the street address empty."
+msgstr "За доставка до офис на куриер оставете полето за уличен адрес празно."
+
+#: electry_art/user_profiles/forms.py:285
+msgid "For delivery to a street address, leave both courier fields empty."
+msgstr "За доставка до адрес оставете двете полета за куриер празни."
+
+#: templates/user_profile/address_create.html:9
+msgid "Save Address"
+msgstr "Запази адреса"
+
+#: electry_art/user_profiles/forms.py:282
+msgid "Set as default address"
+msgstr "Задай като адрес по подразбиране"
+
+#: electry_art/user_profiles/forms.py:278
+msgid "Street address (optional)"
+msgstr "Адрес на улица (незадължително)"
+
+#: electry_art/user_profiles/forms.py:277
+msgid "Town / City"
+msgstr "Град / населено място"
+
+#: electry_art/user_profiles/forms.py:286
+msgid "Use 10–20 characters: digits, spaces and the plus sign."
+msgstr "Използвайте от 10 до 20 символа: цифри, интервали и знака плюс."
+
+#: electry_art/user_profiles/forms.py:289
+msgid "Your first delivery address is automatically set as the default."
+msgstr "Първият ви адрес за доставка автоматично се задава по подразбиране."

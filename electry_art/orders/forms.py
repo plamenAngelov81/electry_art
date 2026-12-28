@@ -14,8 +14,13 @@ class BaseCheckoutForm(forms.Form):
         return phone
 
 
+class DeliveryAddressChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return obj.get_display_address
+
+
 class CheckoutForm(forms.Form):
-    delivery_address = forms.ModelChoiceField(
+    delivery_address = DeliveryAddressChoiceField(
         label=gettext_lazy("Delivery Address"),
         queryset=None,
         empty_label=gettext_lazy("Select delivery address"),
@@ -26,6 +31,10 @@ class CheckoutForm(forms.Form):
 
         if user and getattr(user, "is_authenticated", False):
             self.fields["delivery_address"].queryset = user.addresses.all()
+            if not self.is_bound and "delivery_address" not in self.initial:
+                default_address = user.addresses.filter(is_default=True).first()
+                if default_address is not None:
+                    self.initial["delivery_address"] = default_address.pk
 
 
 class GuestCheckoutForm(BaseCheckoutForm):

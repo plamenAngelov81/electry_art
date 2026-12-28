@@ -1,20 +1,12 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 
 {% block page_content %}
-<link rel="stylesheet" href="{% static 'css/users/address_create.css' %}">
+    <link rel="stylesheet" href="{% static 'css/users/address_management.css' %}">
 
-<section class="address-create">
-    <h1>Add Delivery Address</h1>
-
-    <form method="post" class="address-form">
-        {% csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit" class="save-btn">
-            Save Address
-        </button>
-    </form>
-</section>
+    <section class="address-card">
+        <h1>{% trans "Add Delivery Address" %}</h1>
+        {% trans "Save Address" as submit_label %}
+        {% include "user_profile/_address_form.html" %}
+    </section>
 {% endblock %}

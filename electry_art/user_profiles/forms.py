@@ -1,11 +1,8 @@
-
 import logging
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import (
-    AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm,
-    UserCreationForm, UsernameField,
-)
+    AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm, UserCreationForm, UsernameField,)
 from django.contrib.auth.hashers import check_password
 from django import forms
 from django.core.mail import EmailMessage
@@ -272,3 +269,45 @@ class AddressForm(forms.ModelForm):
             'country', 'town', 'address', 'phone_num',
             'courier_company', 'courier_office', 'is_default',
         )
+        labels = {
+            'country': gettext_lazy("Country"),
+            'town': gettext_lazy("Town / City"),
+            'address': gettext_lazy("Street address (optional)"),
+            'phone_num': gettext_lazy("Phone"),
+            'courier_company': gettext_lazy("Courier company (optional)"),
+            'courier_office': gettext_lazy("Courier office (optional)"),
+            'is_default': gettext_lazy("Set as default address"),
+        }
+        help_texts = {
+            'address': gettext_lazy("For delivery to a street address, leave both courier fields empty."),
+            'phone_num': gettext_lazy("Use 10–20 characters: digits, spaces and the plus sign."),
+            'courier_company': gettext_lazy("For delivery to a courier office, leave the street address empty."),
+            'courier_office': gettext_lazy("Enter both the courier company and the office."),
+            'is_default': gettext_lazy("Your first delivery address is automatically set as the default."),
+        }
+        widgets = {
+            'country': forms.TextInput(attrs={
+                'placeholder': gettext_lazy("Enter country"),
+                'autocomplete': 'country-name',
+            }),
+            'town': forms.TextInput(attrs={
+                'placeholder': gettext_lazy("Enter town or city"),
+                'autocomplete': 'address-level2',
+            }),
+            'address': forms.TextInput(attrs={
+                'placeholder': gettext_lazy("Enter street address"),
+                'autocomplete': 'street-address',
+            }),
+            'phone_num': forms.TextInput(attrs={
+                'type': 'tel',
+                'inputmode': 'tel',
+                'autocomplete': 'tel',
+                'placeholder': gettext_lazy("Enter phone number"),
+            }),
+            'courier_company': forms.TextInput(attrs={
+                'placeholder': gettext_lazy("Enter courier company"),
+            }),
+            'courier_office': forms.TextInput(attrs={
+                'placeholder': gettext_lazy("Enter courier office"),
+            }),
+        }

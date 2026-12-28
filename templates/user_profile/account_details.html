@@ -42,11 +42,7 @@
                                     <span class="default-badge">{% trans "Default" %}</span>
                                 {% endif %}
                                 <p>
-                                    {% if address.courier_company and address.courier_office %}
-                                        {{ address.country }}, {{ address.town }}, {{ address.courier_company }} {% trans "office" %}: {{ address.courier_office }}
-                                    {% else %}
-                                        {{ address.get_full_address }}
-                                    {% endif %}
+                                    {{ address.get_display_address }}
                                 </p>
                                 <p class="address-phone">{{ address.phone_num }}</p>
                             </div>

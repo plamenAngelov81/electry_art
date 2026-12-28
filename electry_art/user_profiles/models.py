@@ -3,6 +3,7 @@ from django.db import models
 from django.core.validators import MinLengthValidator
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.utils.translation import gettext, gettext_lazy
 
 
 class UserProfile(AbstractUser):
@@ -147,10 +148,30 @@ class Address(models.Model):
         office = (self.courier_office or '').strip()
         errors = {}
         if not street and not (company and office):
-            errors['address'] = 'Enter a street address or both courier company and office.'
+            errors['address'] = ValidationError(
+                gettext_lazy("Enter a street address or both courier company and office."),
+                code="missing_destination",
+            )
         if bool(company) != bool(office):
             field = 'courier_office' if company else 'courier_company'
-            errors[field] = 'Courier company and courier office must be provided together.'
+            errors[field] = ValidationError(
+                gettext_lazy("Courier company and courier office must be provided together."),
+                code="incomplete_courier",
+            )
+        if street and company and office:
+            errors['address'] = ValidationError(
+                gettext_lazy("Choose either a street address or a courier office, not both."),
+                code="multiple_destinations",
+            )
+        phone = self.phone_num or ""
+        if phone and (
+            any(char not in "+0123456789 " for char in phone)
+            or not any(char in "0123456789" for char in phone)
+        ):
+            errors['phone_num'] = ValidationError(
+                gettext_lazy("Invalid phone number format"),
+                code="invalid_phone",
+            )
         if errors:
             raise ValidationError(errors)
 
@@ -163,3 +184,12 @@ class Address(models.Model):
             return f'{self.country}, {self.town}, {self.courier_company} office: {self.courier_office}'
 
         return f'{self.country}, {self.town}, {self.address}'
+
+    @property
+    def get_display_address(self):
+        # Localize UI labels without changing the address stored in orders.
+        if self.courier_company and self.courier_office:
+            office_label = gettext("office")
+            return f'{self.country}, {self.town}, {self.courier_company} {office_label}: {self.courier_office}'
+
+        return self.get_full_address

@@ -1,0 +1,246 @@
+/* Shared visual style for delivery address creation, editing and deletion. */
+.address-card {
+    --address-dark: #2b2017;
+    --address-panel: #36291e;
+    --address-border: #6a5643;
+    --address-text: #f3eee7;
+    --address-muted: #d3c4b5;
+    --address-accent: #d5a05b;
+    --address-accent-hover: #e4b575;
+    --address-danger: #f56555;
+    --address-danger-hover: #ff887a;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    margin: 3rem auto;
+    padding: 2rem;
+    color: var(--address-text);
+    background-color: var(--address-dark);
+    border: 1px solid var(--address-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(43, 32, 23, 0.18);
+}
+
+.address-card * {
+    box-sizing: border-box;
+}
+
+.address-card h1 {
+    margin: 0 0 2rem;
+    color: var(--address-text);
+    text-align: center;
+    font-size: 2rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.address-card .address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.address-card .address-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.address-card .address-form label {
+    font-weight: 600;
+    color: var(--address-text);
+    overflow-wrap: anywhere;
+}
+
+.address-card .address-form input:not([type="checkbox"]):not([type="hidden"]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem;
+    background: var(--address-panel);
+    border: 1px solid var(--address-border);
+    border-radius: 10px;
+    color: var(--address-text);
+    font: inherit;
+    line-height: 1.5;
+}
+
+.address-card .address-form input::placeholder {
+    color: var(--address-muted);
+    opacity: 1;
+}
+
+.address-card .address-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+}
+
+.address-card .address-checkbox input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--address-accent);
+    cursor: pointer;
+}
+
+.address-card .address-checkbox label {
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.address-card .helptext {
+    color: var(--address-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.address-card .errorlist,
+.address-card .address-warning {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: #fff0ed;
+    color: #8b2920;
+    border: 1px solid #dbb2a9;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.address-card .errorlist {
+    padding-left: 2rem;
+    list-style: disc;
+}
+
+.address-card .address-form input[aria-invalid="true"] {
+    border-color: #ffb4ad;
+}
+
+.address-card .address-warning {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.address-card .address-preview {
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--address-border);
+    border-radius: 10px;
+    background: var(--address-panel);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.address-card .address-preview p {
+    margin: 0 0 0.5rem;
+}
+
+.address-card .address-preview p:last-child {
+    margin-bottom: 0;
+}
+
+.address-card .address-preview-default {
+    font-weight: 600;
+    color: var(--address-accent);
+}
+
+.address-card .address-phone {
+    color: var(--address-muted);
+}
+
+.address-card .address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-top: 0;
+}
+
+.address-card .address-primary,
+.address-card .address-secondary,
+.address-card .address-danger {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--address-border);
+    border-radius: 10px;
+    background: var(--address-dark);
+    color: var(--address-text);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.address-card .address-primary {
+    background: var(--address-accent);
+    border-color: var(--address-accent);
+    color: var(--address-dark);
+}
+
+.address-card .address-primary:hover {
+    background: var(--address-accent-hover);
+}
+
+.address-card .address-secondary:hover {
+    background: var(--address-panel);
+}
+
+.address-card .address-danger {
+    background: var(--address-danger);
+    border-color: var(--address-danger);
+    color: var(--address-dark);
+}
+
+.address-card .address-danger:hover {
+    background: var(--address-danger-hover);
+}
+
+.address-card :focus-visible {
+    outline: 2px solid var(--address-accent-hover);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .address-card {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    .address-card h1 {
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+    }
+
+    .address-card .address-form {
+        gap: 1.25rem;
+    }
+
+    .address-card .address-actions {
+        flex-direction: column;
+    }
+
+    .address-card .address-primary,
+    .address-card .address-secondary,
+    .address-card .address-danger {
+        flex: auto;
+        width: 100%;
+    }
+}

@@ -156,7 +156,7 @@ class CheckoutView(LoginRequiredMixin, View):
             return redirect("cart_view")
 
         if not request.user.addresses.exists():
-            return redirect("address_add")
+            return redirect(f"{reverse('address_add')}?from=checkout")
 
         checkout_token(
             request, new_if_paid=True,
@@ -192,7 +192,7 @@ class CheckoutView(LoginRequiredMixin, View):
             return redirect("cart_view")
 
         if not request.user.addresses.exists():
-            return redirect("address_add")
+            return redirect(f"{reverse('address_add')}?from=checkout")
 
         form = CheckoutForm(request.POST, user=request.user)
 
@@ -1697,7 +1697,8 @@ class FailedOrderEmailDetailView(OrderEmailSuperuserMixin, generic.DetailView):
 class MarkOrderEmailManuallySentView(OrderEmailSuperuserMixin, View):
     http_method_names = ["post"]
 
-    def post(self, request, pk):
+    @staticmethod
+    def post(request, pk):
         with transaction.atomic():
             task = get_object_or_404(
                 OrderEmailOutbox.objects.select_for_update(),

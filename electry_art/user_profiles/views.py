@@ -474,11 +474,56 @@ class SuperuserPanelView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         return context
 
 
-class AddressCreateView(LoginRequiredMixin, generic.CreateView):
+def _log_address_event(request, event, address_id):
+    user_id = request.user.pk
+    ip = _client_ip(request)
+    transaction.on_commit(
+        lambda: audit_logger.info(
+            "%s user_id=%s address_id=%s ip=%s", event, user_id, address_id, ip
+        )
+    )
+
+
+class AddressBreadcrumbMixin:
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['breadcrumbs'] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Profile Details"), reverse_lazy('account_details')),
+            Breadcrumbs.item(self.breadcrumb_title),
+        ]
+        context['cancel_url'] = reverse_lazy('account_details')
+        return context
+
+
+@method_decorator(never_cache, name='dispatch')
+class AddressCreateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.CreateView):
     model = Address
     form_class = AddressForm
     template_name = 'user_profile/address_create.html'
-    success_url = reverse_lazy('account_details')
+    breadcrumb_title = gettext_lazy("Add Delivery Address")
+
+    def from_checkout(self):
+        # Use a fixed return target, never a user-supplied redirect URL.
+        return self.request.GET.get('from') == 'checkout'
+
+    def get_success_url(self):
+        if self.from_checkout():
+            return reverse_lazy('checkout')
+        return reverse_lazy('account_details')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.from_checkout():
+            has_addresses = self.request.user.addresses.exists()
+            context['cancel_url'] = reverse_lazy('checkout' if has_addresses else 'cart_view')
+            context['breadcrumbs'] = [
+                Breadcrumbs.home(),
+                Breadcrumbs.item(gettext_lazy("Cart"), reverse_lazy('cart_view')),
+                Breadcrumbs.item(gettext_lazy("Checkout"), reverse_lazy('checkout') if has_addresses else ''),
+                Breadcrumbs.item(self.breadcrumb_title),
+            ]
+        return context
 
     def form_valid(self, form):
         # Lock the owner row: serialize changes to defaults for this user.
@@ -486,17 +531,23 @@ class AddressCreateView(LoginRequiredMixin, generic.CreateView):
             UserModel.objects.select_for_update().get(pk=self.request.user.pk)
             form.instance.user = self.request.user
             existing = Address.objects.filter(user=self.request.user)
-            # First-ever address is always default; later ones are opt-in.
+            # The first current address is always default; later ones are opt-in.
             form.instance.is_default = not existing.exists() or form.cleaned_data['is_default']
             if form.instance.is_default:
                 existing.filter(is_default=True).update(is_default=False)
-            return super().form_valid(form)
+            response = super().form_valid(form)
+            _log_address_event(self.request, "ADDRESS_CREATED", self.object.pk)
+
+        messages.success(self.request, gettext("Delivery address added successfully."))
+        return response
 
 
-class AddressUpdateView(LoginRequiredMixin, generic.UpdateView):
+@method_decorator(never_cache, name='dispatch')
+class AddressUpdateView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.UpdateView):
     model = Address
     form_class = AddressForm
     template_name = 'user_profile/address_edit.html'
+    breadcrumb_title = gettext_lazy("Edit Delivery Address")
     success_url = reverse_lazy('account_details')
 
     def get_queryset(self):
@@ -505,20 +556,38 @@ class AddressUpdateView(LoginRequiredMixin, generic.UpdateView):
     def form_valid(self, form):
         with transaction.atomic():
             UserModel.objects.select_for_update().get(pk=self.request.user.pk)
-            # Re-fetch the object under the lock to avoid stale updates.
-            current = Address.objects.get(pk=self.object.pk, user=self.request.user)
+            # The address may have been deleted after loading the form.
+            current = get_object_or_404(self.get_queryset(), pk=self.object.pk)
             if form.cleaned_data['is_default']:
                 Address.objects.filter(user=self.request.user, is_default=True).exclude(
                     pk=current.pk
                 ).update(is_default=False)
             form.instance.user = self.request.user
-            return super().form_valid(form)
+            response = super().form_valid(form)
+            _log_address_event(self.request, "ADDRESS_UPDATED", self.object.pk)
+
+        messages.success(self.request, gettext("Delivery address updated successfully."))
+        return response
 
 
-class AddressDeleteView(LoginRequiredMixin, generic.DeleteView):
+@method_decorator(never_cache, name='dispatch')
+class AddressDeleteView(LoginRequiredMixin, AddressBreadcrumbMixin, generic.DeleteView):
     model = Address
     template_name = 'user_profile/address_delete.html'
+    breadcrumb_title = gettext_lazy("Delete Address")
+    http_method_names = ['get', 'post', 'head', 'options']
     success_url = reverse_lazy('account_details')
 
     def get_queryset(self):
         return Address.objects.filter(user=self.request.user)
+
+    def form_valid(self, form):
+        with transaction.atomic():
+            UserModel.objects.select_for_update().get(pk=self.request.user.pk)
+            self.object = get_object_or_404(self.get_queryset(), pk=self.object.pk)
+            address_id = self.object.pk
+            response = super().form_valid(form)
+            _log_address_event(self.request, "ADDRESS_DELETED", address_id)
+
+        messages.success(self.request, gettext("Delivery address deleted successfully."))
+        return response
