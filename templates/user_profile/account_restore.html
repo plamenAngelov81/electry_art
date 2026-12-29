@@ -1,19 +1,47 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/users/superuser_panel.css' %}">
-    <section class="super-panel">
-        <h2>Restore account</h2>
-        <p>{{ account.username }} — {{ account.email }}</p>
+    <section class="superuser-dashboard account-recovery" aria-labelledby="recovery-title">
+        <h1 id="recovery-title">{% trans "Restore account" %}</h1>
         {% if restored %}
-            <p>Account restored successfully.</p>
+            <p class="recovery-success" role="status">{% trans "Account restored successfully." %}</p>
+        {% endif %}
+
+        <div class="dashboard-card recovery-account">
+            <dl class="recovery-details">
+                <div>
+                    <dt>{% trans "Username" %}</dt>
+                    <dd>{{ account.username }}</dd>
+                </div>
+                <div>
+                    <dt>{% trans "Email" %}</dt>
+                    <dd>{{ account.email }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        {% if restored %}
+            <div class="recovery-navigation">
+                <a class="dashboard-button" href="{% url 'user_email_search' %}">{% trans "Back to user search" %}</a>
+            </div>
         {% else %}
-            <p>Confirm that you have verified the customer's identity before restoring access.</p>
-            <form method="post">
+            <p class="recovery-warning">{% trans "After restoration, the user will be able to sign in again using their existing password." %}</p>
+            <p class="recovery-note">{% trans "The profile, delivery addresses, cart, liked products and order history will be kept." %}</p>
+
+            <form method="post" action="{% url 'account_restore' account.pk %}" class="recovery-confirm-form">
                 {% csrf_token %}
-                <button type="submit">Confirm restoration</button>
+                {{ form.non_field_errors }}
+                {{ form.confirm.errors }}
+                <div class="recovery-confirm">
+                    {{ form.confirm }}
+                    {{ form.confirm.label_tag }}
+                </div>
+                <div class="recovery-navigation recovery-navigation-pair">
+                    <button class="dashboard-button" type="submit">{% trans "Restore this account" %}</button>
+                    <a class="dashboard-button recovery-secondary" href="{% url 'user_email_search' %}">{% trans "Cancel" %}</a>
+                </div>
             </form>
         {% endif %}
-        <p><a href="{% url 'user_email_search' %}">Back to user search</a></p>
     </section>
 {% endblock %}

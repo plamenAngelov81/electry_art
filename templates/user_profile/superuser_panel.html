@@ -3,59 +3,78 @@
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/users/superuser_panel.css' %}">
 
-    <section class="super-panel">
-        <h2>Welcome, {{ request.user.username }}!</h2>
-        <p class="subtitle">This is your admin panel. You can manage products, users, orders, and more.</p>
-        {% if failed_email_count %}
-            <a class="failed-email-alert" href="{% url 'failed_order_emails' %}">
-                <strong>{% trans "Failed order confirmation emails" %}: {{ failed_email_count }}</strong>
-                <span>{% trans "Manual sending required." %} →</span>
-            </a>
-        {% endif %}
-        <div class="actions-grid">
-            <a href="{% url 'product create' %}" class="action-btn">➕ Create Product</a>
-            <a href="{% url 'photo create' %}" class="action-btn">🖼️ Upload Photo</a>
-            <a href="{% url 'type create' %}" class="action-btn">Create Type</a>
-            <a href="{% url 'color create' %}" class="action-btn">Create Color</a>
-            <a href="{% url 'material create' %}" class="action-btn">Create Material</a>
-            <a href="{% url 'props list' %}" class="action-btn">Properties</a>
-            <a href="{% url 'new order' %}" class="action-btn">New Orders</a>
-            <a href="{% url 'previous-month-orders' %}" class="action-btn">Previous month orders</a>
-            <a href="{% url 'inquiry-list' %}" class="action-btn">Customer Inquiries</a>
+    <section class="superuser-dashboard" aria-labelledby="dashboard-title">
+        <h1 id="dashboard-title">{% trans "SuperUser Panel" %}</h1>
 
-            <form method="get" action="{% url 'product_serial_search' %}" class="action-btn serial-search-form">
-                <input
-                        type="text"
-                        name="serial_number"
-                        placeholder="Product serial num"
-                        class="serial-input"
-                >
-                <button type="submit" class="serial-btn">🔍</button>
-            </form>
+        <div class="dashboard-grid">
+            <section class="dashboard-card" aria-labelledby="dashboard-products">
+                <h2 id="dashboard-products">{% trans "Products" %}</h2>
+                <div class="dashboard-actions">
+                    <a class="dashboard-button" href="{% url 'product create' %}">{% trans "Create Product" %}</a>
+                    <a class="dashboard-button" href="{% url 'photo create' %}">{% trans "Add photos" %}</a>
+                    <a class="dashboard-button" href="{% url 'props list' %}">{% trans "Categories, materials and colors" %}</a>
+                </div>
+            </section>
 
-            <form method="get" action="{% url 'order_serial_search' %}"
-                  class="action-btn serial-search-form"
-                  style="width:100%;box-sizing:border-box;">
-                <input
-                        type="text"
-                        name="serial_number"
-                        placeholder="Order serial number"
-                        class="serial-input"
-                >
-                <button type="submit" class="serial-btn">🔍</button>
-            </form>
-            <form method="post" action="{% url 'user_email_search' %}" class="action-btn serial-search-form">
-                {% csrf_token %}
-                <input
-                        type="email"
-                        name="email"
-                        placeholder="User email"
-                        aria-label="User email"
-                        class="serial-input"
-                        required
-                >
-                <button type="submit" class="serial-btn">🔍</button>
-            </form>
+            <section class="dashboard-card" aria-labelledby="dashboard-search">
+                <h2 id="dashboard-search">{% trans "Search" %}</h2>
+                <div class="dashboard-searches">
+                    <form method="get" action="{% url 'product_serial_search' %}" class="dashboard-search-form">
+                        <label for="dashboard-product-serial">{% trans "Product serial number" %}</label>
+                        <div class="dashboard-search-row">
+                            <input id="dashboard-product-serial" type="text" name="serial_number"
+                                   placeholder="{% trans 'Serial number...' %}" maxlength="20" required>
+                            <button type="submit" class="dashboard-button" aria-label="{% trans 'Search' %}">
+                                <span class="dashboard-search-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <form method="get" action="{% url 'order_serial_search' %}" class="dashboard-search-form">
+                        <label for="dashboard-order-serial">{% trans "Order serial number" %}</label>
+                        <div class="dashboard-search-row">
+                            <input id="dashboard-order-serial" type="text" name="serial_number"
+                                   placeholder="{% trans 'Order serial number...' %}" maxlength="100" required>
+                            <button type="submit" class="dashboard-button" aria-label="{% trans 'Search' %}">
+                                <span class="dashboard-search-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <form method="post" action="{% url 'user_email_search' %}" class="dashboard-search-form">
+                        {% csrf_token %}
+                        <label for="dashboard-user-email">{% trans "User email" %}</label>
+                        <div class="dashboard-search-row">
+                            <input id="dashboard-user-email" type="email" name="email"
+                                   placeholder="{% trans 'Enter email' %}" maxlength="254" required>
+                            <button type="submit" class="dashboard-button" aria-label="{% trans 'Search' %}">
+                                <span class="dashboard-search-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dashboard-card" aria-labelledby="dashboard-orders">
+                <h2 id="dashboard-orders">{% trans "Orders" %}</h2>
+                <div class="dashboard-actions">
+                    <a class="dashboard-button" href="{% url 'new order' %}">{% trans "Orders from the last 7 days" %}</a>
+                    <a class="dashboard-button" href="{% url 'previous-month-orders' %}">{% trans "Orders from the previous month" %}</a>
+                    {% if failed_email_count %}
+                        <a class="failed-email-alert" href="{% url 'failed_order_emails' %}">
+                            <strong>{% trans "Failed order confirmation emails" %}: {{ failed_email_count }}</strong>
+                            <span>{% trans "Manual sending required." %}</span>
+                        </a>
+                    {% else %}
+                        <a class="dashboard-button" href="{% url 'failed_order_emails' %}">{% trans "Failed emails" %}</a>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="dashboard-card" aria-labelledby="dashboard-inquiries">
+                <h2 id="dashboard-inquiries">{% trans "Inquiries" %}</h2>
+                <div class="dashboard-actions">
+                    <a class="dashboard-button" href="{% url 'inquiry-list' %}">{% trans "Customer Inquiries" %}</a>
+                </div>
+            </section>
         </div>
     </section>
 {% endblock %}

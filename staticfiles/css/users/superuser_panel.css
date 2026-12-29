@@ -1,123 +1,424 @@
-/* ---------- Superuser Panel ---------- */
-.super-panel {
-    max-width: 800px;
-    margin: 50px auto;
-    padding: 32px;
-    background: #ffffff;
+/* Shared administrative dashboard, user search and account restoration. */
+.superuser-dashboard {
+    --dashboard-bg: #2b2017;
+    --dashboard-card: #36291e;
+    --dashboard-border: #6a5643;
+    --dashboard-text: #f3eee7;
+    --dashboard-muted: #d3c4b5;
+    --dashboard-gold: #d5a05b;
+    --dashboard-gold-hover: #e4b575;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 1080px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: var(--dashboard-bg);
+    color: var(--dashboard-text);
+    border: 1px solid var(--dashboard-border);
     border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0,0,0,.08);
-    border: 1px solid #eee3d6;
-    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .13);
 }
 
-.super-panel h2 {
-    font-size: 2rem;
-    margin-bottom: 12px;
-    color: #7a5a13;  /* акцент */
-}
-
-.super-panel .subtitle {
-    font-size: 1.05rem;
-    color: #6b6b6b;
-    margin-bottom: 28px;
-}
-
-/* Actions grid */
-.actions-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-}
-
-/* Action buttons */
-.action-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 16px;
-    border-radius: 12px;
-    background: #ffd84a;   /* brand */
-    color: #1a140b;
-    font-weight: 700;
-    font-size: 1.05rem;
-    text-decoration: none;
-    border: 1px solid #e0b934;
-    transition: .2s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,.05);
-}
-
-.action-btn:hover {
-    background: #f1c93f;
-    box-shadow: 0 6px 18px rgba(0,0,0,.12);
-    /*transform: translateY(-2px);*/
-}
-
-/* Serial Number search */
-.serial-search-form {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* беше center */
-    gap: 8px;
-    padding: 14px;
-    border-radius: 12px;
-    background: #ffd84a;
-    border: 1px solid #e0b934;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
-    transition: .2s ease;
-    cursor: default;
-    width: 100%; /* запълва клетката */
+.superuser-dashboard *,
+.superuser-dashboard *::before,
+.superuser-dashboard *::after {
     box-sizing: border-box;
 }
 
-.serial-input {
-    flex: 1;
+.superuser-dashboard h1 {
+    margin: 0 0 1.75rem;
+    color: var(--dashboard-text);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.superuser-dashboard .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.superuser-dashboard .dashboard-card {
     min-width: 0;
-    background: #ffffff;
-    border: none;
-    border-radius: 6px;
-    outline: none;
-    font-size: 0.95rem;
+    padding: 1.5rem;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+    background: var(--dashboard-card);
+}
+
+.superuser-dashboard .dashboard-card h2 {
+    margin: 0 0 1rem;
+    color: var(--dashboard-gold);
+    font-size: 1.3rem;
+    line-height: 1.35;
     font-weight: 700;
-    color: #1a140b;
-    padding: 4px 8px;
 }
 
-.serial-input::placeholder {
-    color: #1a140b;
-    opacity: 0.45;
-    font-weight: 400;
+.superuser-dashboard .dashboard-actions,
+.superuser-dashboard .dashboard-searches {
+    display: grid;
+    gap: .75rem;
 }
 
-.serial-btn {
-    background: transparent;
-    border: 1px solid #cf7f04;
-    color: #1a140b;
-    padding: 7px 8px;
-    border-radius: 8px;
+.superuser-dashboard .dashboard-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: .8rem 1rem;
+    border: 1px solid var(--dashboard-gold);
+    border-radius: 9px;
+    background: var(--dashboard-gold);
+    color: var(--dashboard-bg);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
     cursor: pointer;
-    font-size: 1rem;
-    line-height: 1;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: .2s ease;
+    transition: background-color .15s ease, border-color .15s ease;
 }
 
-.serial-btn:hover {
-    background: rgba(26, 20, 11, 0.1);
+.superuser-dashboard .dashboard-button:hover {
+    background: var(--dashboard-gold-hover);
+    border-color: var(--dashboard-gold-hover);
 }
 
-.super-panel .failed-email-alert {
+.superuser-dashboard .dashboard-search-form {
+    min-width: 0;
+    margin: 0;
+}
+
+.superuser-dashboard .dashboard-search-form label {
+    display: block;
+    margin-bottom: .4rem;
+    color: var(--dashboard-text);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.superuser-dashboard .dashboard-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: .5rem;
+}
+
+.superuser-dashboard .dashboard-search-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: .65rem .8rem;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 9px;
+    background: var(--dashboard-bg);
+    color: var(--dashboard-text);
+    font: inherit;
+}
+
+.superuser-dashboard .dashboard-search-row input::placeholder {
+    color: var(--dashboard-muted);
+    opacity: 1;
+}
+
+.superuser-dashboard .dashboard-search-row button {
+    padding: 0;
+}
+
+.superuser-dashboard .dashboard-search-icon {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.superuser-dashboard .dashboard-search-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.superuser-dashboard .dashboard-search-icon::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 9px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+.superuser-dashboard .failed-email-alert {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px;
-    margin-bottom: 24px;
-    border: 1px solid #d99b9b;
-    border-radius: 12px;
-    background: #fff2f2;
-    color: #991b1b;
+    gap: .35rem;
+    padding: .9rem 1rem;
+    border: 1px solid #e8a499;
+    border-radius: 9px;
+    background: #fff0ed;
+    color: #8d2923;
+    line-height: 1.45;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
-.super-panel .failed-email-alert:hover { background: #ffe4e4; }
-.super-panel .failed-email-alert:focus-visible { outline: 2px solid #991b1b; outline-offset: 3px; }
+
+.superuser-dashboard .failed-email-alert span {
+    font-size: .9rem;
+}
+
+.superuser-dashboard .failed-email-alert:hover {
+    background: #ffdfd9;
+}
+
+.superuser-dashboard .dashboard-button:focus-visible,
+.superuser-dashboard .dashboard-search-row input:focus-visible,
+.superuser-dashboard .failed-email-alert:focus-visible {
+    outline: 2px solid var(--dashboard-gold-hover);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .superuser-dashboard {
+        margin: 2rem auto;
+        padding: 1.25rem;
+    }
+
+    .superuser-dashboard .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .superuser-dashboard {
+        width: calc(100% - 20px);
+        padding: 1rem;
+    }
+
+    .superuser-dashboard h1 {
+        font-size: 1.65rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .superuser-dashboard .dashboard-card {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .superuser-dashboard .dashboard-button {
+        transition: none;
+    }
+}
+
+/* Account search and recovery reuse the dashboard theme and controls. */
+.superuser-dashboard.account-recovery {
+    max-width: 700px;
+}
+
+.account-recovery .recovery-search {
+    margin-bottom: 1.5rem;
+}
+
+.account-recovery .recovery-results {
+    display: grid;
+    gap: 1rem;
+}
+
+.account-recovery .recovery-result-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.account-recovery .recovery-result-header h2 {
+    margin: 0;
+    color: var(--dashboard-text);
+}
+
+.account-recovery .recovery-status {
+    display: inline-block;
+    padding: .35rem .65rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.account-recovery .recovery-status-active {
+    background: #e4f2e7;
+    color: #225b35;
+}
+
+.account-recovery .recovery-status-inactive {
+    background: #694525;
+    color: #ffdcaa;
+}
+
+.account-recovery .recovery-status-unavailable {
+    background: #fff0ed;
+    color: #8d2923;
+}
+
+.account-recovery .recovery-details {
+    display: grid;
+    margin: 0;
+    min-width: 0;
+}
+
+.account-recovery .recovery-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: .6rem 1rem;
+    padding: .85rem 0;
+    border-top: 1px solid var(--dashboard-border);
+    align-items: start;
+}
+
+.account-recovery .recovery-details dt {
+    color: var(--dashboard-gold);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.account-recovery .recovery-details dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--dashboard-text);
+    overflow-wrap: anywhere;
+}
+
+.account-recovery .recovery-result .recovery-details {
+    margin-bottom: .75rem;
+}
+
+.account-recovery .recovery-account {
+    margin-bottom: 1rem;
+}
+
+.account-recovery .recovery-account .recovery-details > div:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.account-recovery .recovery-account .recovery-details > div:last-child {
+    padding-bottom: 0;
+}
+
+.account-recovery .recovery-warning,
+.account-recovery .recovery-note,
+.account-recovery .recovery-success,
+.account-recovery .errorlist {
+    margin: 0 0 1rem;
+    padding: .9rem 1rem;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 9px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.account-recovery .recovery-note {
+    background: var(--dashboard-card);
+    color: var(--dashboard-text);
+}
+
+.account-recovery .recovery-empty,
+.account-recovery .recovery-result .recovery-note {
+    margin-bottom: 0;
+}
+
+.account-recovery .recovery-warning,
+.account-recovery .errorlist {
+    background: #fff0ed;
+    color: #8d2923;
+    border-color: #e8a499;
+}
+
+.account-recovery .errorlist {
+    padding-left: 2rem;
+    font-size: .95rem;
+}
+
+.account-recovery .recovery-success {
+    background: #e4f2e7;
+    color: #225b35;
+    border-color: #b8d7bf;
+}
+
+.account-recovery .recovery-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    margin: 1.5rem 0;
+    min-height: 44px;
+}
+
+.account-recovery .recovery-confirm input {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: .15rem 0 0;
+    accent-color: var(--dashboard-gold);
+    cursor: pointer;
+}
+
+.account-recovery .recovery-confirm input:focus-visible {
+    outline: 2px solid var(--dashboard-gold-hover);
+    outline-offset: 3px;
+}
+
+.account-recovery .recovery-confirm label {
+    min-width: 0;
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.account-recovery .recovery-navigation {
+    display: grid;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+.account-recovery .recovery-navigation-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-recovery .recovery-secondary {
+    background: transparent;
+    border-color: var(--dashboard-border);
+    color: var(--dashboard-text);
+}
+
+.account-recovery .recovery-secondary:hover {
+    background: var(--dashboard-card);
+    border-color: var(--dashboard-gold);
+}
+
+@media (max-width: 480px) {
+    .account-recovery .recovery-details > div,
+    .account-recovery .recovery-navigation-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .account-recovery .recovery-details > div {
+        gap: .25rem;
+    }
+}

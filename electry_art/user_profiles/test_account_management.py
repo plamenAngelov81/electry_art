@@ -264,7 +264,7 @@ class AccountManagementTests(TestCase):
 
         admin_client = Client()
         admin_client.force_login(self.staff)
-        self.assertEqual(admin_client.post(reverse("account_restore", args=[self.user.pk])).status_code, 200)
+        self.assertEqual(admin_client.post(reverse("account_restore", args=[self.user.pk]), {"confirm": "on"}, follow=True).status_code, 200)
         self.user.refresh_from_db()
         self.assertTrue(self.user.is_active)
         # This browser never visited during deactivation; its old hash is revoked.
@@ -288,7 +288,9 @@ class AccountManagementTests(TestCase):
         self.perform("account_deactivate")
         admin_client = Client()
         admin_client.force_login(self.staff)
-        admin_client.post(reverse("account_restore", args=[self.user.pk]))
+        self.assertEqual(admin_client.post(reverse("account_restore", args=[self.user.pk]), {"confirm": "on"}, follow=True).status_code, 200)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.is_active)
         self.assertFalse(reset_client.get(original_path).context["validlink"])
         response = reset_client.post(form_path, {"new_password1": NEW_PASSWORD, "new_password2": NEW_PASSWORD})
         self.assertFalse(response.context["validlink"])
@@ -579,7 +581,7 @@ class AccountClosureConcurrencyTests(TransactionTestCase):
                 try:
                     self.assertTrue(ready.wait(10))
                     self.assertEqual(self.client.post(reverse("account_deactivate"), CONFIRM).status_code, 302)
-                    self.assertEqual(admin_client.post(reverse("account_restore", args=[self.user.pk])).status_code, 200)
+                    self.assertEqual(admin_client.post(reverse("account_restore", args=[self.user.pk]), {"confirm": "on"}, follow=True).status_code, 200)
                 finally:
                     resume.set()
                 response = future.result(timeout=15)

@@ -1,33 +1,62 @@
 {% extends 'base/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block page_content %}
     <link rel="stylesheet" href="{% static 'css/users/superuser_panel.css' %}">
-    <section class="super-panel">
-        <h2>Search users by email</h2>
-        <form method="post" action="{% url 'user_email_search' %}">
+    <section class="superuser-dashboard account-recovery" aria-labelledby="recovery-title">
+        <h1 id="recovery-title">{% trans "Search users by email" %}</h1>
+        <form method="post" action="{% url 'user_email_search' %}" class="dashboard-search-form recovery-search">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Search</button>
+            {{ form.non_field_errors }}
+            {{ form.email.label_tag }}
+            {{ form.email.errors }}
+            <div class="dashboard-search-row">
+                {{ form.email }}
+                <button type="submit" class="dashboard-button" aria-label="{% trans 'Search' %}">
+                    <span class="dashboard-search-icon" aria-hidden="true"></span>
+                </button>
+            </div>
         </form>
+
         {% if searched %}
-            {% for result in results %}
-                <p>{{ result.account.username }} — {{ result.account.email }} —
-                    {% if result.account.is_active %}
-                        Active
-                    {% else %}
-                        Inactive
-                    {% endif %}
-                </p>
-                {% if result.can_restore %}
-                    <a href="{% url 'account_restore' result.account.pk %}">Restore account</a>
-                {% endif %}
-            {% empty %}<p>No matching accounts.</p>
-            {% endfor %}
+            <div class="recovery-results">
+                {% for result in results %}
+                    <section class="dashboard-card recovery-result" aria-labelledby="result-{{ result.account.pk }}">
+                        <div class="recovery-result-header">
+                            <h2 id="result-{{ result.account.pk }}">{% trans "User account" %}</h2>
+                            {% if result.account.is_active %}
+                                <span class="recovery-status recovery-status-active">{% trans "Active" %}</span>
+                            {% elif result.can_restore %}
+                                <span class="recovery-status recovery-status-inactive">{% trans "Deactivated" %}</span>
+                            {% else %}
+                                <span class="recovery-status recovery-status-unavailable">{% trans "Unavailable" %}</span>
+                            {% endif %}
+                        </div>
+                        <dl class="recovery-details">
+                            <div>
+                                <dt>{% trans "Username" %}</dt>
+                                <dd>{{ result.account.username }}</dd>
+                            </div>
+                            <div>
+                                <dt>{% trans "Email" %}</dt>
+                                <dd>{{ result.account.email }}</dd>
+                            </div>
+                        </dl>
+                        {% if result.can_restore %}
+                            <a class="dashboard-button" href="{% url 'account_restore' result.account.pk %}">{% trans "Restore this account" %}</a>
+                        {% elif not result.account.is_active %}
+                            <p class="recovery-note">{% trans "Account cannot be restored." %}</p>
+                        {% endif %}
+                    </section>
+                {% empty %}
+                    <p class="recovery-note recovery-empty" role="status">{% trans "No matching accounts." %}</p>
+                {% endfor %}
+            </div>
         {% endif %}
+
         {% if request.user.is_superuser %}
-            <p>
-                <a href="{% url 'superuser_panel' %}">Back to panel</a>
-            </p>
+            <div class="recovery-navigation">
+                <a class="dashboard-button recovery-secondary" href="{% url 'superuser_panel' %}">{% trans "Back to panel" %}</a>
+            </div>
         {% endif %}
     </section>
 {% endblock %}

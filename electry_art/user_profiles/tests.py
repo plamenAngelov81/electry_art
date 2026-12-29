@@ -247,12 +247,12 @@ class AccountRestoreIssue28Tests(TestCase):
 
     def test_anonymous_denied(self):
         self.assertEqual(self.client.post(self.search, {'email': self.customer.email}).status_code, 302)
-        self.assertEqual(self.client.post(self.restore).status_code, 302)
+        self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}).status_code, 302)
 
     def test_customer_denied(self):
         self.client.force_login(self.other)
         self.assertEqual(self.client.post(self.search, {'email': self.customer.email}).status_code, 403)
-        self.assertEqual(self.client.post(self.restore).status_code, 403)
+        self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}).status_code, 403)
 
     def test_get_does_not_restore(self):
         self.client.force_login(self.staff)
@@ -264,7 +264,7 @@ class AccountRestoreIssue28Tests(TestCase):
         self.client.force_login(self.staff)
         old = self.customer.password
         with self.captureOnCommitCallbacks(execute=True):
-            self.assertEqual(self.client.post(self.restore).status_code, 200)
+            self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}, follow=True).status_code, 200)
         self.customer.refresh_from_db()
         self.assertTrue(self.customer.is_active)
         self.assertEqual(self.customer.password, old)
@@ -273,7 +273,7 @@ class AccountRestoreIssue28Tests(TestCase):
 
     def test_superuser_restores(self):
         self.client.force_login(self.admin)
-        self.assertEqual(self.client.post(self.restore).status_code, 200)
+        self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}, follow=True).status_code, 200)
         self.customer.refresh_from_db()
         self.assertTrue(self.customer.is_active)
 
@@ -281,25 +281,25 @@ class AccountRestoreIssue28Tests(TestCase):
         self.customer.is_staff = True
         self.customer.save(update_fields=['is_staff'])
         self.client.force_login(self.staff)
-        self.assertEqual(self.client.post(self.restore).status_code, 404)
+        self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}).status_code, 404)
 
     def test_unusable_password_blocks_restore(self):
         self.customer.set_unusable_password()
         self.customer.save(update_fields=['password'])
         self.client.force_login(self.admin)
-        self.assertEqual(self.client.post(self.restore).status_code, 403)
+        self.assertEqual(self.client.post(self.restore, {'confirm': 'on'}).status_code, 403)
         self.customer.refresh_from_db()
         self.assertFalse(self.customer.is_active)
 
     def test_active_account_cannot_be_restored(self):
         self.client.force_login(self.admin)
-        self.assertEqual(self.client.post(reverse('account_restore', args=[self.other.pk])).status_code, 403)
+        self.assertEqual(self.client.post(reverse('account_restore', args=[self.other.pk]), {'confirm': 'on'}).status_code, 403)
 
     def test_csrf_required(self):
         from django.test import Client
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.staff)
-        self.assertEqual(client.post(self.restore).status_code, 403)
+        self.assertEqual(client.post(self.restore, {'confirm': 'on'}).status_code, 403)
 
 
 class AccountDeleteIssue28BTests(TestCase):
@@ -370,7 +370,7 @@ class AccountDeleteIssue28BTests(TestCase):
         self.client.post(self.url, self.payload)
         admin_user = User.objects.create_superuser(username='admin28b', email='admin28b@example.com', password='AdminPassword28B!')
         self.client.force_login(admin_user)
-        self.assertEqual(self.client.post(reverse('account_restore', args=[self.user.pk])).status_code, 403)
+        self.assertEqual(self.client.post(reverse('account_restore', args=[self.user.pk]), {'confirm': 'on'}).status_code, 403)
         response = self.client.post(reverse('user_email_search'), {'email': 'delete28b@example.com'})
         self.assertEqual(response.context['results'], [])
 

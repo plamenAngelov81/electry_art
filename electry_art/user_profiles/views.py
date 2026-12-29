@@ -208,14 +208,28 @@ class AccountRecoveryAccessMixin(LoginRequiredMixin, UserPassesTestMixin):
 
     def test_func(self) -> bool:
         user = self.request.user
-        return bool(user.is_active and ( user.is_staff or user.is_superuser))
+        return bool(user.is_active and (user.is_staff or user.is_superuser))
 
     def recovery_queryset(self) -> QuerySet:
         qs = UserProfile.objects.all()
-
         if not self.request.user.is_superuser:
-            qs = qs.filter(is_staff=False,is_superuser=False,)
+            qs = qs.filter(is_staff=False, is_superuser=False)
         return qs
+
+    def recovery_breadcrumbs(self, *, restoring=False):
+        breadcrumbs = [Breadcrumbs.home()]
+        if self.request.user.is_superuser:
+            breadcrumbs.append(
+                Breadcrumbs.item(gettext_lazy("SuperUser Panel"), reverse_lazy('superuser_panel'))
+            )
+        if restoring:
+            breadcrumbs.extend([
+                Breadcrumbs.item(gettext_lazy("Search users by email"), reverse_lazy('user_email_search')),
+                Breadcrumbs.item(gettext_lazy("Restore account")),
+            ])
+        else:
+            breadcrumbs.append(Breadcrumbs.item(gettext_lazy("Search users by email")))
+        return breadcrumbs
 
     @staticmethod
     def can_restore(user: UserProfile) -> bool:
@@ -223,53 +237,133 @@ class AccountRecoveryAccessMixin(LoginRequiredMixin, UserPassesTestMixin):
             not user.is_active
             and user.deleted_at is None
             and user.has_usable_password()
-            and not user.email.lower().endswith(
-                '@deleted.invalid'
-            )
+            and not user.email.lower().endswith('@deleted.invalid')
         )
 
 
 class UserEmailSearchForm(forms.Form):
-    email = forms.EmailField(max_length=254)
+    email = forms.EmailField(
+        max_length=254,
+        label=gettext_lazy("User email"),
+        widget=forms.EmailInput(attrs={
+            'placeholder': gettext_lazy("Enter email"),
+            'autocomplete': 'off',
+        }),
+    )
+
+
+class AccountRestoreForm(forms.Form):
+    confirm = forms.BooleanField(
+        label=gettext_lazy("I confirm that I have verified the customer's identity."),
+        error_messages={'required': gettext_lazy("Please confirm this action.")},
+    )
+
+    def clean_confirm(self):
+        # A nonempty arbitrary string is not an explicit confirmation.
+        if self.data.get(self.add_prefix('confirm')) not in ('on', 'true', 'True', '1', True):
+            raise forms.ValidationError(gettext_lazy("Please confirm this action."), code='required')
+        return self.cleaned_data['confirm']
 
 
 @method_decorator(never_cache, name='dispatch')
+@method_decorator(sensitive_post_parameters('email'), name='dispatch')
 class UserEmailSearchView(AccountRecoveryAccessMixin, View):
     template_name = 'user_profile/user_search_results.html'
 
+    def render_search(self, request, form, *, results=None, searched=False):
+        return render(request, self.template_name, {
+            'form': form,
+            'results': results if results is not None else [],
+            'searched': searched,
+            'breadcrumbs': self.recovery_breadcrumbs(),
+        })
+
     def get(self, request):
-        return render(request, self.template_name, {'form': UserEmailSearchForm()})
+        return self.render_search(request, UserEmailSearchForm())
 
     def post(self, request):
         form = UserEmailSearchForm(request.POST)
         results = []
-        if form.is_valid():
-            users = self.recovery_queryset().filter(email__iexact=form.cleaned_data['email']).order_by('pk')
-            results = [{'account': user, 'can_restore': self.can_restore(user)} for user in users]
-        return render(request, self.template_name, {'form': form, 'results': results, 'searched': form.is_valid()})
+        searched = form.is_valid()
+        if searched:
+            # Keep deleted/anonymized accounts out of search, even if someone
+            # knows their replacement email. The restore guard below is separate.
+            users = self.recovery_queryset().filter(
+                email__iexact=form.cleaned_data['email'],
+                deleted_at__isnull=True,
+            ).exclude(email__iendswith='@deleted.invalid').order_by('pk')
+            for user in users:
+                results.append({'account': user, 'can_restore': self.can_restore(user)})
+                audit_logger.info(
+                    'USER_SEARCH_MATCH actor_id=%s target_user_id=%s ip=%s',
+                    request.user.pk, user.pk, _client_ip(request),
+                )
+        return self.render_search(request, form, results=results, searched=searched)
+
+
+class AccountRestorePageMixin(AccountRecoveryAccessMixin):
+    template_name = 'user_profile/account_restore.html'
+    receipt_session_key = 'account_restore_receipt'
+
+    def render_restore(self, request, account, form=None, *, restored=False):
+        return render(request, self.template_name, {
+            'account': account,
+            'form': form,
+            'restored': restored,
+            'breadcrumbs': self.recovery_breadcrumbs(restoring=True),
+        })
 
 
 @method_decorator(never_cache, name='dispatch')
-class AccountRestoreView(AccountRecoveryAccessMixin, View):
-    template_name = 'user_profile/account_restore.html'
-
+class AccountRestoreView(AccountRestorePageMixin, View):
     def get(self, request, pk):
         account = get_object_or_404(self.recovery_queryset(), pk=pk)
         if not self.can_restore(account):
-            return HttpResponseForbidden('Account cannot be restored.')
-        return render(request, self.template_name, {'account': account})
+            return HttpResponseForbidden(gettext("Account cannot be restored."))
+        return self.render_restore(request, account, AccountRestoreForm())
 
     def post(self, request, pk):
         with transaction.atomic():
             account = get_object_or_404(self.recovery_queryset().select_for_update(), pk=pk)
             if not self.can_restore(account):
-                return HttpResponseForbidden('Account cannot be restored.')
+                return HttpResponseForbidden(gettext("Account cannot be restored."))
+            form = AccountRestoreForm(request.POST)
+            if not form.is_valid():
+                return self.render_restore(request, account, form)
             account.is_active = True
             account.save(update_fields=['is_active'])
             actor_id, target_id, ip = request.user.pk, account.pk, _client_ip(request)
             transaction.on_commit(lambda: audit_logger.info(
                 'ACCOUNT_RESTORED actor_id=%s target_user_id=%s ip=%s', actor_id, target_id, ip))
-        return render(request, self.template_name, {'account': account, 'restored': True})
+        # POST-Redirect-GET: the success page must survive reload and language
+        # switching without submitting the restoration a second time.
+        # Keep only the latest successful restoration for this admin session.
+        request.session[self.receipt_session_key] = {
+            'actor_id': actor_id,
+            'target_id': target_id,
+        }
+        return redirect('account_restore_complete', pk=target_id)
+
+
+@method_decorator(never_cache, name='dispatch')
+class AccountRestoreCompleteView(AccountRestorePageMixin, View):
+    http_method_names = ['get', 'head', 'options']
+
+    def get(self, request, pk):
+        # A URL alone is not proof of a successful restoration by this session.
+        if request.session.get(self.receipt_session_key) != {
+            'actor_id': request.user.pk,
+            'target_id': pk,
+        }:
+            return redirect('user_email_search')
+
+        account = self.recovery_queryset().filter(
+            pk=pk, is_active=True, deleted_at__isnull=True,
+        ).exclude(email__iendswith='@deleted.invalid').first()
+        if account is None or not account.has_usable_password():
+            return redirect('user_email_search')
+
+        return self.render_restore(request, account, restored=True)
 
 
 class AccountDeleteView(AccountActionView):
@@ -500,6 +594,10 @@ class SuperuserPanelView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("SuperUser Panel")),
+        ]
         context["failed_email_count"] = OrderEmailOutbox.objects.filter(
             status=OrderEmailStatus.FAILED,
             manually_sent_at__isnull=True,
