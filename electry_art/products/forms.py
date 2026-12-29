@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy
 
 from electry_art.products.models import Product, ProductPhoto, ProductType, ProductMaterial, ProductColor
 
@@ -53,7 +54,7 @@ class ProductEditForm(BaseCreateForm):
     def clean_product_image(self):
         image = self.cleaned_data.get('product_image')
         if not image:
-            raise forms.ValidationError('A main product image is required.')
+            raise forms.ValidationError(gettext_lazy('A main product image is required.'))
         return image
 
     class Meta(BaseCreateForm.Meta):

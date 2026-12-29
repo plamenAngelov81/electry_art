@@ -3168,9 +3168,10 @@ class OrderEmailManualIssue34Tests(TestCase):
             send.assert_not_called()
         self.assertEqual(self.snapshot(), before)
 
-    def test_outbox_not_registered_in_django_admin(self):
+    def test_outbox_registered_in_django_admin_for_diagnostics(self):
         from django.contrib import admin
-        self.assertFalse(admin.site.is_registered(OrderEmailOutbox))
+        self.assertTrue(admin.site.is_registered(OrderEmailOutbox))
+        self.assertIsNone(admin.site._registry[OrderEmailOutbox].actions)
 
 
 class OrderEmailManualConcurrencyIssue34Tests(TransactionTestCase):

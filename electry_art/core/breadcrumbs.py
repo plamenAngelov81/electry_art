@@ -1,5 +1,5 @@
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy
 
 
 class Breadcrumbs:
@@ -12,7 +12,7 @@ class Breadcrumbs:
 
         Example:
             Breadcrumbs.item(product.name)
-            Breadcrumbs.item(_("Edit"), reverse("product edit", kwargs={"pk": 1}))
+            Breadcrumbs.item(gettext_lazy("Edit"), reverse("product edit", kwargs={"pk": 1}))
         """
         return {
             "title": title,
@@ -23,7 +23,7 @@ class Breadcrumbs:
     def home():
         """Home page."""
         return Breadcrumbs.item(
-            _("Home"),
+            gettext_lazy("Home"),
             reverse("index"),
         )
 
@@ -31,7 +31,7 @@ class Breadcrumbs:
     def products():
         """Products list."""
         return Breadcrumbs.item(
-            _("Products"),
+            gettext_lazy("Products"),
             reverse("product list"),
         )
 
@@ -39,7 +39,7 @@ class Breadcrumbs:
     def wishlist():
         """Wishlist page."""
         return Breadcrumbs.item(
-            _("Wishlist"),
+            gettext_lazy("Likes"),
             reverse("wishlist"),
         )
 
@@ -47,7 +47,7 @@ class Breadcrumbs:
     def search():
         """Search results."""
         return Breadcrumbs.item(
-            _("Search"),
+            gettext_lazy("Search"),
         )
 
     @staticmethod
@@ -58,31 +58,48 @@ class Breadcrumbs:
         ]
 
     @staticmethod
+    def cart():
+        return Breadcrumbs.item(gettext_lazy("Cart"), reverse("cart_view"))
+
+    @staticmethod
+    def checkout_path(*, guest=False):
+        title = gettext_lazy("Guest Checkout") if guest else gettext_lazy("Checkout")
+        return [
+            Breadcrumbs.home(),
+            Breadcrumbs.cart(),
+            Breadcrumbs.item(title),
+        ]
+
+    @staticmethod
+    def order_history():
+        return Breadcrumbs.item(gettext_lazy("My Orders"), reverse("order_history"))
+
+    @staticmethod
     def support():
         return Breadcrumbs.item(
-            _("Support Center"),
+            gettext_lazy("Support Center"),
             reverse("site-support-index"),
         )
 
     @staticmethod
     def terms():
-        return Breadcrumbs.item(_("Terms"))
+        return Breadcrumbs.item(gettext_lazy("Terms"))
 
     @staticmethod
     def delivery():
-        return Breadcrumbs.item(_("Delivery"))
+        return Breadcrumbs.item(gettext_lazy("Delivery"))
 
     @staticmethod
     def returns():
-        return Breadcrumbs.item(_("Returns"))
+        return Breadcrumbs.item(gettext_lazy("Returns"))
 
     @staticmethod
     def privacy():
-        return Breadcrumbs.item(_("Privacy"))
+        return Breadcrumbs.item(gettext_lazy("Privacy"))
 
     @staticmethod
     def cookie_policy():
-        return Breadcrumbs.item(_("Cookies"))
+        return Breadcrumbs.item(gettext_lazy("Cookies"))
 
     @staticmethod
     def site_support_path():
@@ -93,12 +110,12 @@ class Breadcrumbs:
 
     @staticmethod
     def inquiry():
-        return Breadcrumbs.item((_('Inquiry')))
+        return Breadcrumbs.item(gettext_lazy('Inquiry'))
 
     @staticmethod
     def inquiry_create():
-        return Breadcrumbs.item((_('Inquiry create')))
+        return Breadcrumbs.item(gettext_lazy("Send an Inquiry"))
 
     @staticmethod
     def inquiry_details():
-        return Breadcrumbs.item((_('Inquiry Details')))
+        return Breadcrumbs.item(gettext_lazy('Inquiry Details'))

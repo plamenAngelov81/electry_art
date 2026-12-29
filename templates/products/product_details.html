@@ -14,7 +14,8 @@
             <div class="pd-gallery">
                 <div class="pd-main">
                     {% if object.product_image %}
-                        <img id="mainImage" src="{{ object.product_image.url }}" alt="{{ object.name }}">
+                        <img id="mainImage" src="{{ object.product_image.url }}" alt="{{ object.name }}"
+                             data-fallback-alt="{% trans 'Product image' %}">
                     {% else %}
                         <div class="pd-empty">
                             <em>{% trans "No main image available." %}</em>

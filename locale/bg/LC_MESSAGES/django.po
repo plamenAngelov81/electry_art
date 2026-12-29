@@ -26,16 +26,20 @@ msgstr "English"
 msgid "Bulgarian"
 msgstr "Български"
 
-#: .\templates\base\base.html:162 .\templates\base\base.html:167
+#: templates/base/base.html:13
+#: templates/base/base.html:18
 msgid "Electry Art"
 msgstr "Electry Art"
 
-#: .\templates\base\base.html:174 .\templates\base\base.html:195
-#: electry_art/user_profiles/views.py:653
+#: electry_art/core/breadcrumbs.py:62
+#: electry_art/user_profiles/views.py:669
+#: templates/base/base.html:25
+#: templates/base/base.html:64
 msgid "Cart"
 msgstr "Количка"
 
-#: .\templates\base\base.html:180
+#: electry_art/core/breadcrumbs.py:42
+#: templates/base/base.html:32
 msgid "Likes"
 msgstr "Харесвания"
 
@@ -43,890 +47,1168 @@ msgstr "Харесвания"
 msgid "Log out"
 msgstr "Изход"
 
+#: electry_art/user_profiles/views.py:62
+#: templates/base/base.html:70
+#: templates/user_passwords/password_reset_complete.html:14
 #: templates/user_profile/account_create.html:19
 #: templates/user_profile/account_login.html:8
 #: templates/user_profile/account_login.html:15
-#: templates/base/base.html:70
-#: templates/user_passwords/password_reset_complete.html:14
 msgid "Sign In"
 msgstr "Вход"
 
+#: electry_art/user_profiles/views.py:82
+#: templates/base/base.html:71
 #: templates/user_profile/account_create.html:15
 #: templates/user_profile/account_login.html:20
-#: templates/base/base.html:71
 msgid "Register"
 msgstr "Регистрация"
 
-#: .\templates\base\base.html:228 .\templates\base\base.html:247
+#: templates/base/base.html:99
+#: templates/base/base.html:122
 msgid "Industrial"
 msgstr "Индустриални"
 
-#: .\templates\base\base.html:230
+#: templates/base/base.html:101
 msgid "industrial 1"
 msgstr "индустриално 1"
 
-#: .\templates\base\base.html:231
+#: templates/base/base.html:102
 msgid "industrial 2"
 msgstr "индустриално 2"
 
-#: .\templates\base\base.html:232
+#: templates/base/base.html:103
 msgid "industrial 3"
 msgstr "индустриално 3"
 
-#: .\templates\base\base.html:233
+#: templates/base/base.html:104
 msgid "industrial 4"
 msgstr "индустриално 4"
 
-#: .\templates\base\base.html:234
+#: templates/base/base.html:105
 msgid "industrial 5"
 msgstr "индустриално 5"
 
-#: .\templates\base\base.html:239
+#: templates/base/base.html:110
 msgid "Art"
 msgstr "Арт"
 
-#: .\templates\base\base.html:242
+#: templates/base/base.html:112
 #: templates/products/index_1_0.html:94
 #: templates/products/index_1_0.html:95
 msgid "Keychains"
 msgstr "Ключодържатели"
 
-#: .\templates\base\base.html:243
+#: templates/base/base.html:113
 #: templates/products/index_1_0.html:87
 #: templates/products/index_1_0.html:88
 msgid "Icons"
 msgstr "Икони"
 
-#: .\templates\base\base.html:244
+#: templates/base/base.html:114
 #: templates/products/index_1_0.html:101
 #: templates/products/index_1_0.html:102
 msgid "Wood Carving"
 msgstr "Дърворезба"
 
-#: .\templates\base\base.html:245
+#: templates/base/base.html:117
 #: templates/products/index_1_0.html:115
 #: templates/products/index_1_0.html:116
 msgid "Mechanical Stands"
 msgstr "Механични стойки"
 
-#: .\templates\base\base.html:246
+#: templates/base/base.html:120
 msgid "Table Decorations"
 msgstr "Декорации за маса"
 
-#: .\templates\base\base.html:253
+#: templates/base/base.html:128
 msgid "Search products..."
 msgstr "Търсене на продукти..."
 
-#: .\templates\base\base.html:267
+#: templates/base/base.html:146
 msgid "About us"
 msgstr "За нас"
 
-#: .\templates\base\base.html:268
+#: templates/base/base.html:147
 msgid "We make custom wood carvings, CNC and laser projects."
 msgstr "Изработваме персонализирани дърворезби, CNC и лазерни проекти."
 
-#: .\templates\base\base.html:272
+#: templates/base/base.html:151
 msgid "Get in touch"
 msgstr "Свържете се с нас"
 
-#: .\templates\base\base.html:273
 #: electry_art/orders/forms.py:7
 #: electry_art/user_profiles/forms.py:339
+#: templates/base/base.html:152
+#: templates/orders/guest_checkout.html:44
+#: templates/orders/order_detail.html:27
+#: templates/orders/order_edit.html:45
 msgid "Phone"
 msgstr "Телефон"
 
-#: electry_art/site_support/forms.py:25
-#: templates/site_support/inquiry_detail.html:12
-#: templates/site_support/inquiry_list.html:20
-#: templates/base/base.html:153
 #: electry_art/orders/forms.py:41
+#: electry_art/site_support/forms.py:25
 #: electry_art/user_profiles/forms.py:28
 #: electry_art/user_profiles/forms.py:180
 #: electry_art/user_profiles/forms.py:288
+#: templates/base/base.html:153
+#: templates/orders/guest_checkout.html:37
+#: templates/orders/order_detail.html:23
+#: templates/orders/order_edit.html:39
+#: templates/site_support/inquiry_detail.html:12
+#: templates/site_support/inquiry_list.html:20
 #: templates/user_profile/account_details.html:25
-#: templates/user_profile/user_search_results.html:40
 #: templates/user_profile/account_restore.html:18
+#: templates/user_profile/user_search_results.html:40
 msgid "Email"
 msgstr "Имейл"
 
-#: .\templates\base\base.html:275
+#: templates/base/base.html:154
 msgid "City"
 msgstr "Град"
 
-#: templates/base/base.html:158 templates/site_support/site_support_index.html:11
+#: electry_art/core/breadcrumbs.py:80
 #: electry_art/site_support/views.py:19
+#: templates/base/base.html:158
+#: templates/site_support/site_support_index.html:11
 msgid "Support Center"
 msgstr "Център за поддръжка"
 
-#: .\templates\base\base.html:283
+#: templates/base/base.html:162
 msgid "Make an inquiry"
 msgstr "Направи запитване"
 
-#: .\templates\base\base.html:289
+#: templates/base/base.html:168
 msgid "Socials"
 msgstr "Социални мрежи"
 
-#: .\templates\base\base.html:291
+#: templates/base/base.html:170
 msgid "Facebook"
 msgstr "Facebook"
 
-#: .\templates\base\base.html:292
+#: templates/base/base.html:171
 msgid "Instagram"
 msgstr "Instagram"
 
-#: .\templates\base\base.html:293
+#: templates/base/base.html:172
 msgid "YouTube"
 msgstr "YouTube"
 
-#: .\templates\base\base.html:297
+#: electry_art/core/breadcrumbs.py:86
+#: templates/base/base.html:177
 msgid "Terms"
 msgstr "Условия"
 
-#: templates/base/base.html:179
+#: electry_art/core/breadcrumbs.py:98
 #: electry_art/site_support/views.py:39
 #: electry_art/site_support/views.py:91
+#: templates/base/base.html:179
 msgid "Privacy"
 msgstr "Поверителност"
 
-#: templates/base/base.html:181
+#: electry_art/core/breadcrumbs.py:94
 #: electry_art/site_support/views.py:34
 #: electry_art/site_support/views.py:82
+#: templates/base/base.html:181
 msgid "Returns"
 msgstr "Връщане"
 
-#: templates/base/base.html:183 templates/site_support/delivery.html:11
+#: electry_art/core/breadcrumbs.py:90
 #: electry_art/site_support/views.py:29
 #: electry_art/site_support/views.py:73
+#: templates/base/base.html:183
+#: templates/site_support/delivery.html:11
 msgid "Delivery"
 msgstr "Доставка"
 
-#: templates/base/base.html:185
+#: electry_art/core/breadcrumbs.py:102
 #: electry_art/site_support/views.py:49
 #: electry_art/site_support/views.py:100
+#: templates/base/base.html:185
 msgid "Cookies"
 msgstr "Бисквитки"
 
-#: .\templates\base\base.html:311
+#: templates/base/base.html:193
 msgid ""
 "&copy; 2025 Electry Art Woodcarving & CNC Machining. All rights reserved."
 msgstr ""
 "&copy; 2025 Electry Art Дърворезба и CNC обработка. Всички права запазени."
 
-
 #. Site Support
 #. 1. Тerm of use
-#: templates/site_support/terms.html:11
 #: electry_art/site_support/views.py:24
 #: electry_art/site_support/views.py:64
+#: templates/site_support/terms.html:11
 msgid "Terms of Use"
 msgstr "Условия за ползване"
 
+#: templates/site_support/terms.html:14
 msgid "Please read these Terms of Use carefully before using our website and services."
 msgstr "Моля, прочетете внимателно тези Условия за ползване, преди да използвате нашия уебсайт и услуги."
 
+#: templates/site_support/cookie_policy.html:18
+#: templates/site_support/cookie_policy.html:123
+#: templates/site_support/delivery.html:17
+#: templates/site_support/delivery.html:125
 #: templates/site_support/inquiry_form.html:47
+#: templates/site_support/privacy.html:15
+#: templates/site_support/privacy.html:129
+#: templates/site_support/returns.html:15
+#: templates/site_support/returns.html:118
+#: templates/site_support/terms.html:19
+#: templates/site_support/terms.html:138
 msgid "← Back to Support Center"
 msgstr "← Обратно към Центъра за поддръжка"
 
+#: templates/site_support/cookie_policy.html:25
+#: templates/site_support/delivery.html:23
+#: templates/site_support/privacy.html:21
+#: templates/site_support/returns.html:21
+#: templates/site_support/terms.html:26
 msgid "On this page"
 msgstr "На тази страница"
 
+#: templates/site_support/cookie_policy.html:27
+#: templates/site_support/cookie_policy.html:40
+#: templates/site_support/privacy.html:23
+#: templates/site_support/privacy.html:39
+#: templates/site_support/returns.html:23
+#: templates/site_support/returns.html:38
+#: templates/site_support/terms.html:28
+#: templates/site_support/terms.html:45
 msgid "1. Overview"
 msgstr "1. Общ преглед"
 
+#: templates/site_support/terms.html:29
+#: templates/site_support/terms.html:52
 msgid "2. Eligibility"
 msgstr "2. Право на ползване"
 
+#: templates/site_support/terms.html:30
+#: templates/site_support/terms.html:59
 msgid "3. Orders"
 msgstr "3. Поръчки"
 
+#: templates/site_support/terms.html:31
+#: templates/site_support/terms.html:68
 msgid "4. Pricing & Payments"
 msgstr "4. Цени и плащания"
 
+#: templates/site_support/terms.html:33
+#: templates/site_support/terms.html:87
 msgid "6. Returns & Refunds"
 msgstr "6. Връщане и възстановяване"
 
+#: templates/site_support/terms.html:34
+#: templates/site_support/terms.html:95
 msgid "7. Content & Intellectual Property"
 msgstr "7. Съдържание и интелектуална собственост"
 
+#: templates/site_support/terms.html:35
+#: templates/site_support/terms.html:103
 msgid "8. Privacy"
 msgstr "8. Поверителност"
 
+#: templates/site_support/terms.html:36
+#: templates/site_support/terms.html:113
 msgid "9. Limitation of Liability"
 msgstr "9. Ограничаване на отговорността"
 
+#: templates/site_support/terms.html:37
+#: templates/site_support/terms.html:120
 msgid "10. Changes to the Terms"
 msgstr "10. Промени в условията"
 
+#: templates/site_support/terms.html:38
+#: templates/site_support/terms.html:127
 msgid "11. Contact"
 msgstr "11. Контакт"
 
+#: templates/site_support/terms.html:47
 msgid "These Terms of Use govern your access to and use of the ElectryArt website and services. By using this website, you agree to these terms."
 msgstr "Тези Условия за ползване уреждат достъпа и използването на уебсайта и услугите на ElectryArt. С използването на този уебсайт вие се съгласявате с тези условия."
 
+#: templates/site_support/terms.html:54
 msgid "You must be able to enter into a legally binding agreement to use this website and place orders."
 msgstr "Трябва да имате възможност да сключвате правно обвързващо споразумение, за да използвате този уебсайт и да правите поръчки."
 
+#: templates/site_support/terms.html:61
 msgid "Placing an order means you submit a request to purchase products from ElectryArt."
 msgstr "С подаването на поръчка вие заявявате желание да закупите продукти от ElectryArt."
 
+#: templates/site_support/terms.html:62
 msgid "We may contact you if we need additional information to complete your order."
 msgstr "Можем да се свържем с вас, ако е необходима допълнителна информация за завършване на поръчката."
 
+#: templates/site_support/terms.html:63
 msgid "We reserve the right to refuse or cancel an order in certain cases (e.g., product availability)."
 msgstr "Запазваме си правото да откажем или отменим поръчка в определени случаи (напр. наличност на продукта)."
 
+#: templates/site_support/terms.html:70
 msgid "Prices are listed on the product pages and may change without prior notice."
 msgstr "Цените са посочени на страниците на продуктите и могат да бъдат променяни без предварително уведомление."
 
+#: templates/site_support/terms.html:71
 msgid "Payment methods are shown during checkout."
 msgstr "Методите на плащане се показват по време на финализиране на поръчката."
 
+#: templates/site_support/terms.html:72
 msgid "If a payment is unsuccessful, the order may not be completed."
 msgstr "Ако плащането не бъде успешно, поръчката може да не бъде завършена."
 
+#: templates/site_support/terms.html:79
 msgid "Delivery details, costs, and estimated delivery times are described in our Delivery page."
 msgstr "Детайли за доставката, разходи и приблизителни срокове са описани на страницата за доставка."
 
+#: templates/site_support/terms.html:82
 msgid "Read our Delivery policy →"
 msgstr "Прочетете нашата политика за доставка →"
 
+#: templates/site_support/terms.html:88
 msgid "Returns and refunds are described in our Returns page."
 msgstr "Връщането и възстановяването на суми са описани на страницата за връщане."
 
+#: templates/site_support/terms.html:90
 msgid "Read our Returns policy →"
 msgstr "Прочетете нашата политика за връщане →"
 
+#: templates/site_support/terms.html:97
 msgid "All content on this website (images, text, designs) is owned by ElectryArt or used with permission."
 msgstr "Цялото съдържание на този уебсайт (изображения, текст, дизайн) е собственост на ElectryArt или се използва с разрешение."
 
+#: templates/site_support/terms.html:98
 msgid "You may not copy, reproduce, or distribute content without written permission."
 msgstr "Нямате право да копирате, възпроизвеждате или разпространявате съдържание без писмено разрешение."
 
+#: templates/site_support/terms.html:105
 msgid "We respect your privacy. Please review our Privacy Policy for details about how we collect and use data."
 msgstr "Ние уважаваме вашата поверителност. Моля, прегледайте нашата Политика за поверителност за повече информация относно събирането и използването на данни."
 
+#: templates/site_support/terms.html:108
 msgid "Read our Privacy policy →"
 msgstr "Прочетете нашата политика за поверителност →"
 
+#: templates/site_support/terms.html:115
 msgid "To the maximum extent permitted by law, ElectryArt is not liable for indirect or consequential damages resulting from the use of this website or the purchase of products."
 msgstr "В максималната степен, позволена от закона, ElectryArt не носи отговорност за непреки или последващи вреди, произтичащи от използването на този уебсайт или закупуването на продукти."
 
+#: templates/site_support/terms.html:122
 msgid "We may update these Terms of Use from time to time. The latest version will be available on this page."
 msgstr "Възможно е периодично да актуализираме тези Условия за ползване. Най-новата версия ще бъде достъпна на тази страница."
 
+#: templates/site_support/terms.html:129
 msgid "If you have questions about these terms, you can contact us via our Inquiry form."
 msgstr "Ако имате въпроси относно тези условия, можете да се свържете с нас чрез формата за запитване."
 
+#: templates/site_support/cookie_policy.html:117
+#: templates/site_support/delivery.html:120
+#: templates/site_support/privacy.html:111
+#: templates/site_support/privacy.html:124
+#: templates/site_support/returns.html:113
+#: templates/site_support/terms.html:132
 msgid "Send an Inquiry →"
 msgstr "Изпрати запитване →"
 
 #. 2. Delivery
+#: templates/site_support/delivery.html:13
 msgid "Information about shipping methods, processing times, delivery fees, and tracking."
 msgstr "Информация за методи на доставка, срокове за обработка, такси и проследяване."
 
+#: templates/site_support/delivery.html:25
+#: templates/site_support/delivery.html:39
 msgid "1. Order Processing"
 msgstr "1. Обработка на поръчка"
 
+#: templates/site_support/delivery.html:26
+#: templates/site_support/delivery.html:49
 msgid "2. Delivery Methods"
 msgstr "2. Методи на доставка"
 
+#: templates/site_support/delivery.html:27
+#: templates/site_support/delivery.html:65
 msgid "3. Delivery Time"
 msgstr "3. Срок на доставка"
 
+#: templates/site_support/delivery.html:28
+#: templates/site_support/delivery.html:75
 msgid "4. Delivery Fees"
 msgstr "4. Такси за доставка"
 
+#: templates/site_support/delivery.html:29
+#: templates/site_support/delivery.html:85
 msgid "5. Tracking"
 msgstr "5. Проследяване"
 
+#: templates/site_support/delivery.html:30
+#: templates/site_support/delivery.html:93
 msgid "6. Failed Delivery / Wrong Address"
 msgstr "6. Неуспешна доставка / Грешен адрес"
 
+#: templates/site_support/delivery.html:31
+#: templates/site_support/delivery.html:102
 msgid "7. Damaged Package"
 msgstr "7. Повредена пратка"
 
+#: templates/site_support/delivery.html:32
+#: templates/site_support/delivery.html:115
 msgid "8. Contact"
 msgstr "8. Контакт"
 
+#: templates/site_support/delivery.html:41
 msgid "Orders are processed after payment confirmation (if applicable)."
 msgstr "Поръчките се обработват след потвърждение на плащането (ако е приложимо)."
 
+#: templates/site_support/delivery.html:42
 msgid "Processing time depends on product availability and workload."
 msgstr "Времето за обработка зависи от наличността на продукта и текущата натовареност."
 
+#: templates/site_support/delivery.html:43
 msgid "If we need additional details, we may contact you before shipping."
 msgstr "Ако са ни необходими допълнителни данни, може да се свържем с вас преди изпращането."
 
+#: templates/site_support/delivery.html:45
 msgid "Typical processing time:"
 msgstr "Обичайно време за обработка:"
 
+#: templates/site_support/delivery.html:45
 msgid "1–3 business days (example)."
 msgstr "1–3 работни дни (примерно)."
 
+#: templates/site_support/delivery.html:51
 msgid "We offer delivery through courier services and/or pickup points, depending on your location."
 msgstr "Предлагаме доставка чрез куриерски услуги и/или до пунктове за получаване в зависимост от вашето местоположение."
 
+#: templates/site_support/delivery.html:55
 msgid "Courier to address"
 msgstr "Куриер до адрес"
 
+#: templates/site_support/delivery.html:55
 msgid "home/office delivery."
 msgstr "доставка до дом/офис."
 
+#: templates/site_support/delivery.html:56
 msgid "Pickup point / locker"
 msgstr "Пункт за получаване / шкаф"
 
+#: templates/site_support/delivery.html:56
 msgid "collect your package at a convenient location."
 msgstr "получете пратката си на удобно за вас място."
 
+#: templates/site_support/delivery.html:60
 msgid "Available methods are shown during checkout based on your address."
 msgstr "Наличните методи се показват по време на финализиране на поръчката според вашия адрес."
 
+#: templates/site_support/delivery.html:67
 msgid "Estimated delivery time starts after the order is processed and shipped."
 msgstr "Очакваният срок за доставка започва след обработката и изпращането на поръчката."
 
+#: templates/site_support/delivery.html:68
 msgid "Delivery time may vary during holidays or peak periods."
 msgstr "Срокът за доставка може да варира по време на празници или натоварени периоди."
 
+#: templates/site_support/delivery.html:71
 msgid "Estimated delivery:"
 msgstr "Очаквана доставка:"
 
+#: templates/site_support/delivery.html:71
 msgid "1–5 business days (example)."
 msgstr "1–5 работни дни (примерно)."
 
+#: templates/site_support/delivery.html:77
 msgid "Delivery fees depend on your location, shipping method, and order size/weight."
 msgstr "Таксите за доставка зависят от вашето местоположение, избрания метод на доставка и размера/теглото на поръчката."
 
+#: templates/site_support/delivery.html:78
 msgid "The exact fee is shown at checkout before you confirm the order."
 msgstr "Точната такса се показва при финализиране на поръчката, преди да я потвърдите."
 
+#: templates/site_support/delivery.html:81
 msgid "Free delivery:"
 msgstr "Безплатна доставка:"
 
+#: templates/site_support/delivery.html:81
 msgid "available for orders above a certain amount (optional)."
 msgstr "налична за поръчки над определена сума (по избор)."
 
+#: templates/site_support/delivery.html:87
 msgid "When available, we provide tracking information after the order is shipped."
 msgstr "Когато е налично, предоставяме информация за проследяване след изпращането на поръчката."
 
+#: templates/site_support/delivery.html:88
 msgid "You can check status via the courier tracking page."
 msgstr "Можете да проверите статуса чрез страницата за проследяване на куриера."
 
+#: templates/site_support/delivery.html:95
 msgid "Please ensure your delivery address and phone number are correct."
 msgstr "Моля, уверете се, че адресът за доставка и телефонният ви номер са правилни."
 
+#: templates/site_support/delivery.html:96
 msgid "If a package is returned due to incorrect address or failed delivery attempts, we will contact you."
 msgstr "Ако пратката бъде върната поради грешен адрес или неуспешни опити за доставка, ще се свържем с вас."
 
+#: templates/site_support/delivery.html:97
 msgid "Additional shipping costs may apply for resending the package."
 msgstr "При повторно изпращане на пратката може да се начислят допълнителни разходи за доставка."
 
+#: templates/site_support/delivery.html:104
 msgid "If the package is visibly damaged, please take photos and contact us as soon as possible."
 msgstr "Ако пратката е видимо повредена, моля, направете снимки и се свържете с нас възможно най-скоро."
 
+#: templates/site_support/delivery.html:105
 msgid "Keep the packaging until the issue is resolved (couriers may request inspection)."
 msgstr "Запазете опаковката, докато проблемът бъде решен (куриерите може да изискат проверка)."
 
+#: templates/site_support/delivery.html:109
 msgid "If you received a damaged product, please also review our"
 msgstr "Ако сте получили повреден продукт, моля, прегледайте и нашата"
 
+#: templates/site_support/delivery.html:110
 msgid "Returns policy"
 msgstr "политика за връщане"
 
+#: templates/site_support/delivery.html:117
 msgid "If you have questions about delivery, you can contact us via our Inquiry form."
 msgstr "Ако имате въпроси относно доставката, можете да се свържете с нас чрез формата за запитване."
 
 #. Returns
+#: templates/site_support/returns.html:11
 msgid "Returns & Refunds"
 msgstr "Връщане и възстановяване"
 
+#: templates/site_support/returns.html:12
 msgid "Information about returns, refunds, and how to report a problem with an order."
 msgstr "Информация относно връщанията, възстановяването на суми и как да съобщите за проблем с поръчка."
 
+#: templates/site_support/returns.html:24
+#: templates/site_support/returns.html:43
 msgid "2. Return Eligibility"
 msgstr "2. Условия за връщане"
 
+#: templates/site_support/returns.html:25
+#: templates/site_support/returns.html:52
 msgid "3. Return Period"
 msgstr "3. Срок за връщане"
 
+#: templates/site_support/returns.html:26
+#: templates/site_support/returns.html:58
 msgid "4. How to Request a Return"
 msgstr "4. Как да заявите връщане"
 
+#: templates/site_support/returns.html:27
+#: templates/site_support/returns.html:72
 msgid "5. Return Shipping"
 msgstr "5. Връщане на пратка"
 
+#: templates/site_support/returns.html:28
+#: templates/site_support/returns.html:81
 msgid "6. Refunds"
 msgstr "6. Възстановяване на суми"
 
+#: templates/site_support/returns.html:29
+#: templates/site_support/returns.html:91
 msgid "7. Damaged / Wrong Item"
 msgstr "7. Повреден / грешен продукт"
 
+#: templates/site_support/returns.html:30
+#: templates/site_support/returns.html:104
 msgid "8. Exceptions"
 msgstr "8. Изключения"
 
+#: templates/site_support/returns.html:39
 msgid "We want you to be satisfied with your order. If you need to return a product, please follow the steps below. This page describes the general return process and refund handling."
 msgstr "Искаме да сте доволни от вашата поръчка. Ако желаете да върнете продукт, моля следвайте стъпките по-долу. Тази страница описва общия процес за връщане и възстановяване на суми."
 
+#: templates/site_support/returns.html:45
 msgid "The product should be returned in good condition (unless it arrived damaged)."
 msgstr "Продуктът трябва да бъде върнат в добро състояние (освен ако не е получен повреден)."
 
+#: templates/site_support/returns.html:46
 msgid "Where applicable, return the product with its original packaging and all included items."
 msgstr "Когато е приложимо, върнете продукта с оригиналната опаковка и всички включени аксесоари."
 
+#: templates/site_support/returns.html:47
 msgid "We may refuse returns if the product is used, damaged after delivery, or incomplete."
 msgstr "Можем да откажем връщане, ако продуктът е използван, повреден след доставката или непълен."
 
+#: templates/site_support/returns.html:53
 msgid "You can request a return within a specific period after delivery (example: 14 days). The exact return period may depend on your location and the type of product."
 msgstr "Можете да заявите връщане в определен срок след доставката (например: 14 дни). Точният срок може да зависи от вашето местоположение и вида на продукта."
 
+#: templates/site_support/returns.html:54
 msgid "Return request period:"
 msgstr "Срок за заявка за връщане:"
 
+#: templates/site_support/returns.html:54
 msgid "14 days after delivery (example)."
 msgstr "14 дни след доставката (примерно)."
 
+#: templates/site_support/returns.html:60
 msgid "Submit a return request via our Inquiry form."
 msgstr "Подайте заявка за връщане чрез формата за запитване."
 
+#: templates/site_support/returns.html:61
 msgid "Include your order number and a short description of the issue."
 msgstr "Посочете номера на поръчката и кратко описание на проблема."
 
+#: templates/site_support/returns.html:62
 msgid "If the product is damaged or incorrect, attach photos (recommended)."
 msgstr "Ако продуктът е повреден или грешен, приложете снимки (препоръчително)."
 
+#: templates/site_support/returns.html:63
 msgid "We will reply with instructions and the return address (if applicable)."
 msgstr "Ще ви отговорим с инструкции и адрес за връщане (ако е приложимо)."
 
+#: templates/site_support/returns.html:67
 msgid "Open Inquiry form →"
 msgstr "Отвори форма за запитване →"
 
+#: templates/site_support/returns.html:74
 msgid "Return shipping costs may be paid by the customer unless the return is due to our mistake (wrong/damaged item)."
 msgstr "Разходите за връщане могат да бъдат за сметка на клиента, освен ако връщането е поради наша грешка (грешен/повреден продукт)."
 
+#: templates/site_support/returns.html:75
 msgid "Please use secure packaging to prevent damage during shipping."
 msgstr "Моля, използвайте сигурна опаковка, за да предотвратите повреди по време на транспортиране."
 
+#: templates/site_support/returns.html:76
 msgid "Keep the shipping receipt / tracking number until the return is completed."
 msgstr "Запазете документа за изпращане / номера за проследяване, докато връщането бъде завършено."
 
+#: templates/site_support/returns.html:83
 msgid "After receiving and inspecting the returned product, we will confirm the return status."
 msgstr "След получаване и проверка на върнатия продукт ще потвърдим статуса на връщането."
 
+#: templates/site_support/returns.html:84
 msgid "Approved refunds are issued to the original payment method when possible."
 msgstr "Одобрените възстановявания се извършват по първоначалния метод на плащане, когато е възможно."
 
+#: templates/site_support/returns.html:85
 msgid "Refund processing time depends on the payment provider/bank."
 msgstr "Времето за обработка на възстановяването зависи от доставчика на плащането/банката."
 
+#: templates/site_support/returns.html:87
 msgid "Refund processing time:"
 msgstr "Срок за възстановяване:"
 
+#: templates/site_support/returns.html:87
 msgid "3–10 business days (example)."
 msgstr "3–10 работни дни (примерно)."
 
+#: templates/site_support/returns.html:93
 msgid "If your package arrived damaged, take photos of the packaging and the product."
 msgstr "Ако пратката е пристигнала повредена, направете снимки на опаковката и продукта."
 
+#: templates/site_support/returns.html:94
 msgid "If you received a wrong item, please contact us with your order number."
 msgstr "Ако сте получили грешен продукт, моля свържете се с нас, като посочите номера на поръчката."
 
+#: templates/site_support/returns.html:95
 msgid "We will provide a solution (replacement, partial refund, or full refund depending on the case)."
 msgstr "Ще предложим решение (замяна, частично или пълно възстановяване според случая)."
 
+#: templates/site_support/returns.html:99
 msgid "You may also review our"
 msgstr "Можете също да прегледате нашата"
 
+#: templates/site_support/returns.html:99
 msgid "Delivery page"
 msgstr "страница за доставка"
 
+#: templates/site_support/returns.html:99
 msgid "for shipping details."
 msgstr "за повече информация относно доставката."
 
+#: templates/site_support/returns.html:105
 msgid "Some products may not be eligible for return (example: custom-made/personalized items), unless they arrive damaged or incorrect."
 msgstr "Някои продукти може да не подлежат на връщане (например: изработени по поръчка/персонализирани), освен ако не са получени повредени или грешни."
 
+#: templates/site_support/returns.html:106
 msgid "If you are unsure, contact us before placing an order."
 msgstr "Ако не сте сигурни, свържете се с нас преди да направите поръчка."
 
+#: templates/site_support/returns.html:111
 msgid "If you have questions about returns, refunds, or a specific order, contact us via our Inquiry form."
 msgstr "Ако имате въпроси относно връщания, възстановявания или конкретна поръчка, свържете се с нас чрез формата за запитване."
 
+#: templates/site_support/returns.html:31
+#: templates/site_support/returns.html:110
 msgid "9. Contact"
 msgstr "9. Контакт"
 
 #. Privacy Policy
+#: templates/site_support/privacy.html:11
 msgid "Privacy Policy"
 msgstr "Политика за поверителност"
 
+#: templates/site_support/privacy.html:12
 msgid "This policy explains what data we collect, why we collect it, and how we protect it."
 msgstr "Тази политика обяснява какви данни събираме, защо ги събираме и как ги защитаваме."
 
+#: templates/site_support/privacy.html:24
+#: templates/site_support/privacy.html:44
 msgid "2. What Data We Collect"
 msgstr "2. Какви данни събираме"
 
+#: templates/site_support/privacy.html:25
+#: templates/site_support/privacy.html:54
 msgid "3. Why We Use Your Data"
 msgstr "3. Защо използваме вашите данни"
 
+#: templates/site_support/privacy.html:26
+#: templates/site_support/privacy.html:64
 msgid "4. Legal Basis (GDPR)"
 msgstr "4. Правно основание (GDPR)"
 
+#: templates/site_support/privacy.html:27
+#: templates/site_support/privacy.html:75
 msgid "5. Sharing Your Data"
 msgstr "5. Споделяне на данни"
 
+#: templates/site_support/privacy.html:28
+#: templates/site_support/privacy.html:86
 msgid "6. Storage & Security"
 msgstr "6. Съхранение и сигурност"
 
+#: templates/site_support/privacy.html:29
+#: templates/site_support/privacy.html:95
 msgid "7. Data Retention"
 msgstr "7. Срок на съхранение"
 
+#: templates/site_support/privacy.html:30
+#: templates/site_support/privacy.html:100
 msgid "8. Your Rights"
 msgstr "8. Вашите права"
 
+#: templates/site_support/privacy.html:31
+#: templates/site_support/privacy.html:116
 msgid "9. Cookies"
 msgstr "9. Бисквитки"
 
+#: templates/site_support/privacy.html:40
 msgid "ElectryArt respects your privacy and is committed to protecting your personal data. This Privacy Policy applies when you visit our website, create an account, place an order, or contact us via our Inquiry form."
 msgstr "ElectryArt уважава вашата поверителност и се ангажира да защитава вашите лични данни. Тази политика се прилага, когато посещавате нашия уебсайт, създавате акаунт, правите поръчка или се свързвате с нас чрез формата за запитване."
 
+#: templates/site_support/privacy.html:46
 msgid "Account data:"
 msgstr "Данни за акаунт:"
 
+#: templates/site_support/privacy.html:46
 msgid "name, email, password (stored securely), and optional profile details."
 msgstr "име, имейл, парола (съхранявана сигурно) и допълнителни профилни данни."
 
+#: templates/site_support/privacy.html:47
 msgid "Order data:"
 msgstr "Данни за поръчка:"
 
+#: templates/site_support/privacy.html:47
 msgid "billing/shipping details, ordered products, order status, and communications."
 msgstr "данни за фактуриране/доставка, поръчани продукти, статус на поръчката и комуникация."
 
+#: templates/site_support/privacy.html:48
 msgid "Contact data:"
 msgstr "Данни за контакт:"
 
+#: templates/site_support/privacy.html:48
 msgid "information you provide in inquiries (messages, attachments, etc.)."
 msgstr "информация, която предоставяте чрез запитвания (съобщения, прикачени файлове и др.)."
 
+#: templates/site_support/privacy.html:49
 msgid "Technical data:"
 msgstr "Технически данни:"
 
+#: templates/site_support/privacy.html:49
 msgid "IP address, browser/device info, and basic usage logs (for security and performance)."
 msgstr "IP адрес, информация за браузър/устройство и базови логове за използване (за сигурност и производителност)."
 
+#: templates/site_support/privacy.html:56
 msgid "To create and manage your account."
 msgstr "За създаване и управление на вашия акаунт."
 
+#: templates/site_support/privacy.html:57
 msgid "To process orders, deliver products, and provide customer support."
 msgstr "За обработка на поръчки, доставка на продукти и предоставяне на клиентска поддръжка."
 
+#: templates/site_support/privacy.html:58
 msgid "To communicate with you about your order or inquiry."
 msgstr "За комуникация с вас относно вашата поръчка или запитване."
 
+#: templates/site_support/privacy.html:59
 msgid "To improve website security and prevent fraud/abuse."
 msgstr "За подобряване на сигурността на уебсайта и предотвратяване на измами или злоупотреби."
 
+#: templates/site_support/privacy.html:65
 msgid "We process personal data based on one or more of the following legal grounds:"
 msgstr "Обработваме лични данни на базата на едно или повече от следните правни основания:"
 
+#: templates/site_support/privacy.html:67
 msgid "Contract:"
 msgstr "Договор:"
 
+#: templates/site_support/privacy.html:67
 msgid "processing necessary to fulfill an order or provide services."
 msgstr "обработка, необходима за изпълнение на поръчка или предоставяне на услуга."
 
+#: templates/site_support/privacy.html:68
 msgid "Legitimate interests:"
 msgstr "Легитимен интерес:"
 
+#: templates/site_support/privacy.html:68
 msgid "security, fraud prevention, service improvement."
 msgstr "сигурност, предотвратяване на измами, подобряване на услугата."
 
+#: templates/site_support/privacy.html:69
 msgid "Legal obligation:"
 msgstr "Правно задължение:"
 
+#: templates/site_support/privacy.html:69
 msgid "compliance with accounting or legal requirements (where applicable)."
 msgstr "спазване на счетоводни и правни изисквания (когато е приложимо)."
 
+#: templates/site_support/privacy.html:70
 msgid "Consent:"
 msgstr "Съгласие:"
 
+#: templates/site_support/privacy.html:70
 msgid "when you explicitly agree (for example, optional marketing communications)."
 msgstr "когато изрично се съгласите (например за маркетинг комуникации)."
 
+#: templates/site_support/privacy.html:76
 msgid "We do not sell your personal data. We may share data only when necessary to operate our services, such as:"
 msgstr "Ние не продаваме вашите лични данни. Може да ги споделяме само когато е необходимо за предоставяне на услугите ни, например:"
 
+#: templates/site_support/privacy.html:78
 msgid "Delivery providers / couriers:"
 msgstr "Куриерски услуги:"
 
+#: templates/site_support/privacy.html:78
 msgid "for shipping and delivery."
 msgstr "за доставка на поръчките."
 
+#: templates/site_support/privacy.html:79
 msgid "Payment providers:"
 msgstr "Платежни оператори:"
 
+#: templates/site_support/privacy.html:79
 msgid "to process payments (we do not store full card details)."
 msgstr "за обработка на плащания (не съхраняваме пълни данни за карти)."
 
+#: templates/site_support/privacy.html:80
 msgid "IT/hosting providers:"
 msgstr "IT/хостинг доставчици:"
 
+#: templates/site_support/privacy.html:80
 msgid "to host and maintain the website."
 msgstr "за поддръжка и хостинг на сайта."
 
+#: templates/site_support/privacy.html:82
 msgid "When we use third parties, we aim to work with partners that follow appropriate security and privacy standards."
 msgstr "Когато използваме трети страни, се стремим да работим с партньори, които спазват подходящи стандарти за сигурност и защита на личните данни."
 
+#: templates/site_support/privacy.html:88
 msgid "We use technical and organizational measures to protect your data."
 msgstr "Използваме технически и организационни мерки за защита на вашите данни."
 
+#: templates/site_support/privacy.html:89
 msgid "Passwords are stored securely (hashed) and are not readable by us."
 msgstr "Паролите се съхраняват сигурно (хеширани) и не са четими от нас."
 
+#: templates/site_support/privacy.html:90
 msgid "Access to personal data is limited to authorized persons only."
 msgstr "Достъпът до лични данни е ограничен само до оторизирани лица."
 
+#: templates/site_support/privacy.html:96
 msgid "We keep personal data only for as long as needed for the purposes described above, including legal and accounting obligations. Retention periods may vary depending on the type of data and the context (account, order, inquiry)."
 msgstr "Съхраняваме личните данни само толкова дълго, колкото е необходимо за целите, описани по-горе, включително за изпълнение на правни и счетоводни задължения. Сроковете за съхранение могат да варират в зависимост от вида на данните и контекста (акаунт, поръчка, запитване)."
 
+#: templates/site_support/privacy.html:101
 msgid "Depending on your location and applicable law (including GDPR), you may have the right to:"
 msgstr "В зависимост от вашето местоположение и приложимото законодателство (включително GDPR), може да имате право да:"
 
+#: templates/site_support/privacy.html:103
 msgid "Request access to your personal data."
 msgstr "Да поискате достъп до личните си данни."
 
+#: templates/site_support/privacy.html:104
 msgid "Request correction of inaccurate or incomplete data."
 msgstr "Да поискате корекция на неточни или непълни данни."
 
+#: templates/site_support/privacy.html:105
 msgid "Request deletion of data (where applicable)."
 msgstr "Да поискате изтриване на данни (когато е приложимо)."
 
+#: templates/site_support/privacy.html:106
 msgid "Object to or restrict processing in certain situations."
 msgstr "Да възразите или ограничите обработката в определени случаи."
 
+#: templates/site_support/privacy.html:107
 msgid "Request data portability (where applicable)."
 msgstr "Да поискате преносимост на данните (когато е приложимо)."
 
+#: templates/site_support/privacy.html:109
 msgid "To exercise your rights, contact us via the Inquiry form."
 msgstr "За да упражните правата си, свържете се с нас чрез формата за запитване."
 
+#: templates/site_support/privacy.html:117
 msgid "Our website may use cookies to ensure proper functionality, improve performance, and enhance user experience. You can control cookies through your browser settings."
 msgstr "Нашият уебсайт може да използва бисквитки, за да осигури правилно функциониране, да подобри производителността и да подобри потребителското изживяване. Можете да управлявате бисквитките чрез настройките на вашия браузър."
 
-msgid "You can control cookies through your browser settings."
-msgstr "Можете да контролирате бисквитките чрез настройките на вашия браузър."
-
+#: templates/site_support/privacy.html:122
 msgid "If you have questions about this Privacy Policy or how we handle your data, contact us via our Inquiry form."
 msgstr "Ако имате въпроси относно тази политика или обработката на вашите данни, свържете се с нас чрез формата за запитване."
 
+#: templates/site_support/privacy.html:32
+#: templates/site_support/privacy.html:121
 msgid "10. Contact"
 msgstr "10. Контакт"
 
 #. Cookies
+#: templates/site_cookies/cookie_notice.html:14
+#: templates/site_support/cookie_policy.html:11
 msgid "Cookie Policy"
 msgstr "Политика за бисквитките"
 
+#: templates/site_support/cookie_policy.html:13
 msgid "This policy explains how ElectryArt uses cookies and what role they play in the proper operation of the website."
 msgstr "Тази политика обяснява как ElectryArt използва бисквитки и каква е тяхната роля за правилното функциониране на уебсайта."
 
+#: templates/site_support/cookie_policy.html:28
+#: templates/site_support/cookie_policy.html:50
 msgid "2. What Cookies Are"
 msgstr "2. Какво представляват бисквитките"
 
+#: templates/site_support/cookie_policy.html:29
+#: templates/site_support/cookie_policy.html:57
 msgid "3. What Cookies We Use"
 msgstr "3. Какви бисквитки използваме"
 
+#: templates/site_support/cookie_policy.html:30
+#: templates/site_support/cookie_policy.html:78
 msgid "4. Why We Use Cookies"
 msgstr "4. Защо използваме бисквитки"
 
+#: templates/site_support/cookie_policy.html:31
+#: templates/site_support/cookie_policy.html:92
 msgid "5. Third-Party, Analytics, and Marketing Cookies"
 msgstr "5. Бисквитки на трети страни, анализ и маркетинг"
 
+#: templates/site_support/cookie_policy.html:32
+#: templates/site_support/cookie_policy.html:102
 msgid "6. Managing Cookies"
 msgstr "6. Управление на бисквитките"
 
+#: templates/site_support/cookie_policy.html:33
+#: templates/site_support/cookie_policy.html:112
 msgid "7. Contact"
 msgstr "7. Контакт"
 
+#: templates/site_support/cookie_policy.html:42
 msgid "ElectryArt uses only necessary cookies required for the proper operation, security, and basic functionality of the website."
 msgstr "ElectryArt използва само необходимите бисквитки, нужни за правилната работа, сигурността и основната функционалност на уебсайта."
 
+#: templates/site_support/cookie_policy.html:45
 msgid "We do not use advertising, marketing, or analytics cookies."
 msgstr "Не използваме рекламни, маркетингови или аналитични бисквитки."
 
+#: templates/site_support/cookie_policy.html:52
 msgid "Cookies are small text files stored in your browser when you visit a website. They help the website recognize your browser, maintain your session, and support essential features."
 msgstr "Бисквитките са малки текстови файлове, които се съхраняват във вашия браузър, когато посещавате уебсайт. Те помагат на сайта да разпознае вашия браузър, да поддържа сесията ви и да осигурява основни функционалности."
 
+#: templates/site_support/cookie_policy.html:59
 msgid "ElectryArt uses only necessary cookies such as:"
 msgstr "ElectryArt използва само необходимите бисквитки като:"
 
+#: templates/site_support/cookie_policy.html:63
 msgid "Session cookies"
 msgstr "Сесийни бисквитки"
 
+#: templates/site_support/cookie_policy.html:64
 msgid "used to maintain secure sign-in and session state while you browse the website."
 msgstr "използват се за поддържане на сигурен вход и сесия, докато разглеждате сайта."
 
+#: templates/site_support/cookie_policy.html:67
 msgid "Security cookies"
 msgstr "Бисквитки за сигурност"
 
+#: templates/site_support/cookie_policy.html:68
 msgid "used to help protect forms, prevent abuse, and improve website security."
 msgstr "използват се за защита на формите, предотвратяване на злоупотреби и подобряване на сигурността."
 
+#: templates/site_support/cookie_policy.html:71
 msgid "Cookie notice preference"
 msgstr "Предпочитание за бисквитки"
 
+#: templates/site_support/cookie_policy.html:72
 msgid "used to remember that you have acknowledged the cookie notice."
 msgstr "използва се, за да запомни, че сте приели известието за бисквитки."
 
+#: templates/site_support/cookie_policy.html:80
 msgid "These cookies are used only to support the core operation of the website, including:"
 msgstr "Тези бисквитки се използват само за поддържане на основната работа на уебсайта, включително:"
 
+#: templates/site_support/cookie_policy.html:83
 msgid "secure sign-in and account access"
 msgstr "сигурен вход и достъп до акаунта"
 
+#: templates/site_support/cookie_policy.html:84
 msgid "session management"
 msgstr "управление на сесията"
 
+#: templates/site_support/cookie_policy.html:85
 msgid "shopping cart functionality"
 msgstr "функционалност на количката"
 
+#: templates/site_support/cookie_policy.html:86
 msgid "protection against malicious or fraudulent activity"
 msgstr "защита срещу злонамерени или измамни действия"
 
+#: templates/site_support/cookie_policy.html:87
 msgid "remembering that the cookie notice has been accepted"
 msgstr "запомняне, че известието за бисквитки е прието"
 
+#: templates/site_support/cookie_policy.html:94
 msgid "ElectryArt does not use cookies for advertising, marketing, profiling, or visitor analytics."
 msgstr "ElectryArt не използва бисквитки за реклама, маркетинг, профилиране или анализ на посетители."
 
+#: templates/site_support/cookie_policy.html:97
 msgid "If this changes in the future, this policy will be updated accordingly."
 msgstr "Ако това се промени в бъдеще, тази политика ще бъде актуализирана."
 
+#: templates/site_support/cookie_policy.html:104
 msgid "You can control or delete cookies through your browser settings."
 msgstr "Можете да управлявате или изтривате бисквитките чрез настройките на вашия браузър."
 
+#: templates/site_support/cookie_policy.html:107
 msgid "Please note that disabling necessary cookies may affect the proper operation of the website, including sign-in, forms, and shopping cart functionality."
 msgstr "Моля, имайте предвид, че изключването на необходимите бисквитки може да повлияе на правилната работа на сайта, включително вход, формуляри и количката."
 
+#: templates/site_support/cookie_policy.html:114
 msgid "If you have any questions about this Cookie Policy, you can contact us through our Inquiry form."
 msgstr "Ако имате въпроси относно тази политика за бисквитките, можете да се свържете с нас чрез формата за запитване."
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:21
 msgid "No main image available."
 msgstr "Няма налично основно изображение."
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:29
 msgid "Main photo"
 msgstr "Основна снимка"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:70
 msgid "In stock"
 msgstr "В наличност"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:72
 msgid "Out of stock"
 msgstr "Изчерпан"
 
-#: templates/products/product_details.html
+#: templates/orders/new_orders.html:54
+#: templates/orders/order_detail.html:125
+#: templates/orders/previous_month_orders.html:54
+#: templates/products/get_props.html:22
+#: templates/products/get_props.html:35
+#: templates/products/get_props.html:49
 #: templates/products/photo_details.html:28
+#: templates/products/product_details.html:78
+#: templates/products/product_edit.html:12
+#: templates/products/type_edit.html:9
 msgid "Edit"
 msgstr "Редактирай"
 
-#: templates/products/product_details.html
-msgid "Add to cart"
-msgstr "Добави в количката"
-
-#: templates/products/product_details.html
+#: electry_art/products/models.py:126
+#: templates/products/product_details.html:110
 msgid "Serial Number"
 msgstr "Сериен номер"
 
-#: templates/products/product_details.html
-#: electry_art/products/models.py:156
+#: electry_art/products/models.py:157
+#: templates/products/product_details.html:111
 msgid "Color"
 msgstr "Цвят"
 
-#: templates/products/product_details.html
-#: electry_art/products/models.py:148
+#: electry_art/products/models.py:149
+#: templates/products/product_details.html:112
 msgid "Material"
 msgstr "Материал"
 
-#: templates/products/product_details.html
+#: electry_art/products/models.py:165
+#: templates/products/product_details.html:113
 msgid "Size"
 msgstr "Размер"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:114
 msgid "Weight"
 msgstr "Тегло"
 
-#: templates/products/product_details.html
+#: electry_art/products/models.py:142
+#: templates/products/product_details.html:121
 msgid "Description"
 msgstr "Описание"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:128
 msgid "Product video"
 msgstr "Видео на продукта"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:132
 msgid "YouTube video player"
 msgstr "YouTube видео плейър"
 
-#: templates/products/product_details.html
+#: templates/products/product_details.html:147
 msgid "Related Products"
 msgstr "Свързани продукти"
 
-#: templates/products/search_results.html:18 templates/products/wishlist.html:21
-#: templates/products/product_details.html
+#: templates/products/product_details.html:156
+#: templates/products/search_results.html:18
+#: templates/products/wishlist.html:21
 msgid "No image"
 msgstr "Няма изображение"
 
 #######################################################################
 
 #: templates/products/wishlist.html:9
-#: templates/users/wish_list.html
 msgid "My Wishlist"
 msgstr "Моят списък с любими"
 
+#: templates/cart/cart.html:76
 #: templates/products/wishlist.html:34
-#: templates/users/wish_list.html
 msgid "Remove"
 msgstr "Премахни"
 
-#: templates/products/get_all_products.html:112 templates/products/wishlist.html:45
-#: templates/users/wish_list.html
+#: templates/products/get_all_products.html:112
+#: templates/products/wishlist.html:45
 msgid "PREV"
 msgstr "НАЗАД"
 
-#: templates/products/get_all_products.html:117 templates/products/wishlist.html:50
-#: templates/users/wish_list.html
+#: templates/products/get_all_products.html:117
+#: templates/products/wishlist.html:50
 msgid "PAGE"
 msgstr "СТРАНИЦА"
 
-#: templates/products/get_all_products.html:122 templates/products/wishlist.html:55
-#: templates/users/wish_list.html
+#: templates/products/get_all_products.html:122
+#: templates/products/wishlist.html:55
 msgid "NEXT"
 msgstr "НАПРЕД"
 
 #: templates/products/wishlist.html:62
-#: templates/users/wish_list.html
 msgid "You haven't liked any products yet."
 msgstr "Все още не сте харесали продукти."
 
 #: templates/products/wishlist.html:63
-#: templates/users/wish_list.html
 msgid "Browse Products"
 msgstr "Разгледай продуктите"
 
-#: electry_art/products/models.py
+#: electry_art/products/models.py:76
 msgid "A category with this English name already exists."
 msgstr "Вече съществува категория с това английско име."
 
-#: electry_art/products/models.py
+#: electry_art/products/models.py:81
 msgid "A category with this Bulgarian name already exists."
 msgstr "Вече съществува категория с това българско име."
 
+#: templates/products/type_create.html:5
 msgid "Create Subcategory"
 msgstr "Създай категория"
 
-#: electry_art/cart/views.py:130
-#: electry_art/cart/views.py:135
-#: electry_art/cart/views.py:164
+#: electry_art/cart/views.py:133
+#: electry_art/cart/views.py:138
+#: electry_art/cart/views.py:167
 msgid "Quantity must be a positive whole number within the supported range."
 msgstr "Количеството трябва да бъде положително цяло число в допустимия диапазон."
 
@@ -947,15 +1229,18 @@ msgstr "Тук се показват само имейлите, които тр�
 msgid "Back to admin panel"
 msgstr "Назад към административния панел"
 
-#: templates/orders/failed_order_emails.html:13 templates/orders/failed_order_email_detail.html:11
+#: templates/orders/failed_order_email_detail.html:11
+#: templates/orders/failed_order_emails.html:13
 msgid "Attempts"
 msgstr "Опити"
 
-#: templates/orders/failed_order_emails.html:14 templates/orders/failed_order_email_detail.html:12
+#: templates/orders/failed_order_email_detail.html:12
+#: templates/orders/failed_order_emails.html:14
 msgid "Last error"
 msgstr "Последна грешка"
 
-#: templates/orders/failed_order_emails.html:15 templates/orders/failed_order_email_detail.html:13
+#: templates/orders/failed_order_email_detail.html:13
+#: templates/orders/failed_order_emails.html:15
 msgid "Last attempt"
 msgstr "Последен опит"
 
@@ -972,14 +1257,18 @@ msgstr "Няма неуспешно изпратени имейли, изиск�
 msgid "Pagination"
 msgstr "Странициране"
 
-#: templates/products/search_results.html:30
 #: templates/orders/failed_order_emails.html:24
+#: templates/orders/new_orders.html:64
+#: templates/orders/previous_month_orders.html:64
+#: templates/products/search_results.html:30
 #: templates/site_support/inquiry_list.html:44
 msgid "Previous"
 msgstr "Предишна"
 
-#: templates/products/search_results.html:34
 #: templates/orders/failed_order_emails.html:26
+#: templates/orders/new_orders.html:70
+#: templates/orders/previous_month_orders.html:70
+#: templates/products/search_results.html:34
 #: templates/site_support/inquiry_list.html:48
 msgid "Next"
 msgstr "Следваща"
@@ -993,6 +1282,8 @@ msgid "Back to failed emails"
 msgstr "Назад към неуспешно изпратените имейли"
 
 #: templates/orders/failed_order_email_detail.html:9
+#: templates/orders/stripe_payment_cancel.html:18
+#: templates/orders/stripe_payment_success.html:18
 msgid "Order number"
 msgstr "Номер на поръчката"
 
@@ -1024,88 +1315,85 @@ msgstr "Копирайте оригиналния имейл и го изпра�
 msgid "Mark as manually sent"
 msgstr "Отбележи като изпратен ръчно"
 
-
-#: templates/orders/stripe_payment_success.html
+#: electry_art/orders/views.py:1322
+#: templates/orders/stripe_payment_success.html:9
 msgid "Payment successful"
 msgstr "Успешно плащане!"
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/orders/stripe_payment_success.html:10
 msgid "Thank you for your order!"
 msgstr "Благодарим Ви за поръчката!"
 
-
-#: templates/orders/stripe_payment_success.html
+#: electry_art/orders/views.py:1323
+#: templates/orders/stripe_payment_success.html:13
 msgid "Payment is being processed"
 msgstr "Плащането се обработва"
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/orders/stripe_payment_success.html:14
 msgid "Your payment has not yet been confirmed. Please refresh this page later to check its status."
 msgstr "Плащането Ви все още не е потвърдено. Моля, презаредете страницата по-късно, за да проверите статуса му."
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/orders/stripe_payment_success.html:21
 msgid "Paid amount"
 msgstr "Платена сума"
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/orders/stripe_payment_success.html:27
 msgid "You will receive an order confirmation by email."
 msgstr "Ще получите потвърждение на поръчката по имейл."
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/orders/stripe_payment_cancel.html:31
+#: templates/orders/stripe_payment_success.html:32
 msgid "View order"
 msgstr "Преглед на поръчката"
 
-
-#: templates/orders/stripe_payment_success.html
+#: templates/cart/cart.html:92
+#: templates/orders/stripe_payment_success.html:34
 msgid "Continue shopping"
 msgstr "Продължи пазаруването"
 
+#: electry_art/core/breadcrumbs.py:75
 #: templates/base/base.html:43
 #: templates/user_profile/account_details.html:73
 msgid "My Orders"
 msgstr "Моите поръчки"
 
-#: templates/user_profile/account_edit.html:9
+#: electry_art/user_profiles/views.py:139
 #: templates/base/base.html:44
 #: templates/user_profile/account_details.html:66
-#: electry_art/user_profiles/views.py:123
+#: templates/user_profile/account_edit.html:9
 msgid "Edit Profile"
 msgstr "Редактиране на профила"
 
+#: electry_art/user_profiles/views.py:428
+#: electry_art/user_profiles/views.py:455
 #: templates/base/base.html:45
 #: templates/user_passwords/change_password.html:9
 #: templates/user_passwords/change_password.html:14
 #: templates/user_profile/account_details.html:67
-#: electry_art/user_profiles/views.py:412
-#: electry_art/user_profiles/views.py:439
 msgid "Change Password"
 msgstr "Смяна на паролата"
 
+#: electry_art/user_profiles/views.py:239
+#: electry_art/user_profiles/views.py:615
 #: templates/base/base.html:48
 #: templates/user_profile/account_details.html:70
 #: templates/user_profile/superuser_panel.html:7
-#: electry_art/user_profiles/views.py:223
-#: electry_art/user_profiles/views.py:599
 msgid "SuperUser Panel"
 msgstr "Административен панел"
 
-#: templates/base/base.html
+#: templates/base/base.html:173
 msgid "TikTok"
 msgstr "TikTok"
 
-#: templates/base/base.html
+#: templates/base/base.html:83
 msgid "Language"
 msgstr "Език"
 
-#: templates/base/base.html
+#: templates/base/base.html:129
 msgid "Search products"
 msgstr "Търсене на продукти"
 
-#: templates/base/base.html
+#: templates/base/base.html:154
 msgid "Gabrovo, Bulgaria"
 msgstr "Габрово, България"
 
@@ -1113,50 +1401,54 @@ msgstr "Габрово, България"
 msgid "Breadcrumb"
 msgstr "Навигационна пътека"
 
+#: electry_art/core/breadcrumbs.py:34
 #: templates/user_profile/superuser_panel.html:11
 msgid "Products"
 msgstr "Продукти"
 
-#: templates/site_cookies/cookie_notice.html:5
+#: templates/site_cookies/cookie_notice.html:7
 msgid "Cookie notice"
 msgstr "Известие за бисквитки"
 
-#: templates/site_cookies/cookie_notice.html:8
+#: templates/site_cookies/cookie_notice.html:10
 msgid "ElectryArt uses only necessary cookies for the proper operation of the website. More information can be found in our"
 msgstr "ElectryArt използва само необходимите бисквитки за правилното функциониране на уебсайта. Повече информация можете да намерите в нашата"
 
-#: templates/site_cookies/cookie_notice.html:18
+#: templates/site_cookies/cookie_notice.html:20
 msgid "I understand"
 msgstr "Разбирам"
 
-#: templates/404.html:5
+#: templates/404.html:9
 msgid "Page not found"
 msgstr "Страницата не е намерена"
 
-#: templates/404.html:7
+#: templates/404.html:10
 msgid "The page you’re looking for doesn’t exist or has been moved."
 msgstr "Страницата, която търсите, не съществува или е преместена."
 
-#: templates/404.html:11
+#: templates/404.html:14
 msgid "Back to home"
 msgstr "Към началната страница"
 
-#: templates/404.html:14
+#: templates/404.html:17
 msgid "Browse products"
 msgstr "Разгледайте продуктите"
-
 
 #: templates/cart/cart.html:9
 msgid "My Shopping Cart"
 msgstr "Моята количка"
 
-#: templates/cart/cart.html:26 electry_art/cart/views.py:5 electry_art/cart/views.py:62 electry_art/cart/views.py:105 electry_art/cart/views.py:108 electry_art/cart/views.py:178
-#: electry_art/products/models.py:263 templates/products/photo_details.html:65
+#: electry_art/products/models.py:263
+#: templates/cart/cart.html:26
+#: templates/orders/order_detail.html:83
+#: templates/orders/order_edit.html:101
+#: templates/products/photo_details.html:65
 msgid "Product"
 msgstr "Продукт"
 
 #: templates/cart/cart.html:27
 #: templates/orders/checkout.html:81
+#: templates/orders/guest_checkout.html:73
 msgid "Qty"
 msgstr "Количество"
 
@@ -1164,16 +1456,24 @@ msgstr "Количество"
 msgid "Price"
 msgstr "Цена"
 
-#: templates/cart/cart.html:29 templates/cart/cart.html:87
+#: templates/cart/cart.html:29
+#: templates/cart/cart.html:87
 #: templates/orders/checkout.html:93
+#: templates/orders/guest_checkout.html:83
+#: templates/orders/history.html:18
+#: templates/orders/order_detail.html:88
+#: templates/orders/order_edit.html:106
 msgid "Total"
 msgstr "Общо"
 
 #: templates/cart/cart.html:30
+#: templates/orders/history.html:20
+#: templates/orders/new_orders.html:27
+#: templates/orders/previous_month_orders.html:27
 msgid "Actions"
 msgstr "Действия"
 
-#: templates/cart/cart.html:62 electry_art/cart/views.py:152
+#: templates/cart/cart.html:62
 msgid "Update"
 msgstr "Обнови"
 
@@ -1185,17 +1485,21 @@ msgstr "Не е включен"
 msgid "Remove item"
 msgstr "Премахни продукта"
 
-#: templates/cart/cart.html:97 templates/cart/cart.html:99
+#: templates/cart/cart.html:97
+#: templates/cart/cart.html:99
 #: templates/orders/checkout.html:58
+#: templates/orders/guest_checkout.html:58
 msgid "Place Order"
 msgstr "Направи поръчка"
 
 #: templates/cart/cart.html:106
 #: templates/orders/checkout.html:98
+#: templates/orders/guest_checkout.html:87
 msgid "Your cart is empty."
 msgstr "Вашата количка е празна."
 
 #: templates/cart/cart.html:107
+#: templates/orders/history.html:61
 msgid "Start Shopping"
 msgstr "Започни пазаруването"
 
@@ -1207,21 +1511,20 @@ msgstr "В момента продуктът не е наличен. Моля, �
 msgid "Remove unavailable products before placing an order. You may contact us about a custom request."
 msgstr "Премахнете неналичните продукти, преди да направите поръчка. Можете да се свържете с нас за индивидуална заявка."
 
-#: electry_art/cart/views.py:31
-#: electry_art/cart/views.py:80
+#: electry_art/cart/views.py:32
+#: electry_art/cart/views.py:82
 msgid "A deleted product was removed from your cart."
 msgstr "Изтрит продукт беше премахнат от вашата количка."
 
-#: electry_art/cart/views.py:174
-#: electry_art/cart/views.py:184
+#: electry_art/cart/views.py:177
+#: electry_art/cart/views.py:187
 msgid "This product cannot be updated while unavailable."
 msgstr "Количеството на този продукт не може да бъде променено, докато не е наличен."
 
-#: electry_art/cart/views.py:111
+#: electry_art/cart/views.py:114
 #, python-format
 msgid "Product '%(product_name)s' is currently not available."
 msgstr "Продуктът „%(product_name)s“ в момента не е наличен."
-
 
 #: templates/orders/checkout.html:49
 msgid "The selected address will be used for this order."
@@ -1241,11 +1544,13 @@ msgid "Add new address"
 msgstr "Добави нов адрес"
 
 #: templates/orders/checkout.html:65
+#: templates/orders/guest_checkout.html:65
 msgid "Your cart"
 msgstr "Вашата количка"
 
+#: electry_art/core/breadcrumbs.py:66
+#: electry_art/user_profiles/views.py:670
 #: templates/orders/checkout.html:10
-#: electry_art/user_profiles/views.py:654
 msgid "Checkout"
 msgstr "Оформяне на поръчка"
 
@@ -1253,37 +1558,52 @@ msgstr "Оформяне на поръчка"
 msgid "You are ordering as <strong>%(email)s</strong>"
 msgstr "Правите поръчка като <strong>%(email)s</strong>"
 
+#: templates/orders/guest_checkout.html:11
 msgid "No account needed. Enter your details and place the order."
 msgstr "Не е необходим акаунт. Въведете данните си и направете поръчката."
 
+#: templates/orders/guest_checkout.html:24
 msgid "Delivery details"
 msgstr "Данни за доставка"
 
+#: electry_art/core/breadcrumbs.py:66
+#: templates/orders/guest_checkout.html:10
 msgid "Guest Checkout"
 msgstr "Поръчка като гост"
 
 #: electry_art/orders/forms.py:6
+#: templates/orders/guest_checkout.html:30
+#: templates/orders/order_edit.html:33
 msgid "Full name"
 msgstr "Име и фамилия"
 
 #: electry_art/orders/forms.py:42
+#: templates/orders/guest_checkout.html:51
+#: templates/orders/new_orders.html:22
+#: templates/orders/order_detail.html:36
+#: templates/orders/previous_month_orders.html:22
 msgid "Address"
 msgstr "Адрес"
 
+#: templates/orders/stripe_payment_cancel.html:14
 msgid "The payment was cancelled and the order has not been paid."
 msgstr "Плащането е отменено и поръчката не е платена."
 
+#: templates/orders/stripe_payment_cancel.html:23
 msgid "You can return later and complete the payment."
 msgstr "Можете да се върнете по-късно и да завършите плащането."
 
+#: electry_art/orders/views.py:1382
+#: templates/orders/stripe_payment_cancel.html:11
 msgid "Payment Cancelled"
 msgstr "Плащането е отменено"
 
+#: templates/orders/stripe_payment_cancel.html:37
 msgid "Back to Cart"
 msgstr "Обратно към количката"
 
-#: electry_art/user_profiles/models.py:172
 #: electry_art/orders/forms.py:13
+#: electry_art/user_profiles/models.py:172
 msgid "Invalid phone number format"
 msgstr "Невалиден формат на телефонния номер"
 
@@ -1295,39 +1615,44 @@ msgstr "Адрес за доставка"
 msgid "Enter your delivery address"
 msgstr "Въведете адреса си за доставка"
 
-#: electry_art/orders/views.py:110
+#: electry_art/orders/views.py:111
 msgid "The cart or delivery address has changed. Please start checkout again."
 msgstr "Количката или адресът за доставка са променени. Моля, започнете оформянето на поръчката отново."
 
-#: electry_art/orders/views.py:124
+#: electry_art/orders/views.py:125
 msgid "Your payment is being prepared. Please try again shortly."
 msgstr "Плащането Ви се подготвя. Моля, опитайте отново след малко."
 
-#: electry_art/orders/views.py:126
+#: electry_art/orders/views.py:127
 msgid "A previous payment attempt could not be completed. Please contact support."
 msgstr "Предишният опит за плащане не можа да бъде завършен. Моля, свържете се с нас."
 
-#: electry_art/orders/views.py:290
-#: electry_art/orders/views.py:641
+#: electry_art/orders/views.py:293
+#: electry_art/orders/views.py:667
 msgid "Some products are no longer available."
 msgstr "Някои продукти вече не са налични."
 
-#: electry_art/orders/views.py:303
-#: electry_art/orders/views.py:655
+#: electry_art/orders/views.py:306
+#: electry_art/orders/views.py:681
 msgid "One or more products are no longer offered."
 msgstr "Един или повече продукти вече не се предлагат."
 
-#: electry_art/orders/views.py:405
-#: electry_art/orders/views.py:775
+#: electry_art/orders/views.py:408
+#: electry_art/orders/views.py:801
 msgid "The payment attempt has been superseded. Please try again."
 msgstr "Опитът за плащане е заменен от друг. Моля, опитайте отново."
 
-#: electry_art/orders/views.py:441
-#: electry_art/orders/views.py:811
+#: electry_art/orders/views.py:445
+#: electry_art/orders/views.py:838
 msgid "There was a problem connecting to the payment provider. Please try again."
 msgstr "Възникна проблем при свързването с платежния оператор. Моля, опитайте отново."
 
-#: templates/orders/history.html:43 templates/orders/new_orders.html:24 templates/orders/order_detail.html:45 templates/orders/order_edit.html:63 templates/orders/previous_month_orders.html:24 templates/orders/previous_month_orders.html:40
+#: templates/orders/history.html:43
+#: templates/orders/new_orders.html:24
+#: templates/orders/order_detail.html:45
+#: templates/orders/order_edit.html:63
+#: templates/orders/previous_month_orders.html:24
+#: templates/orders/previous_month_orders.html:40
 msgid "Accepted"
 msgstr "Приета"
 
@@ -1348,20 +1673,32 @@ msgstr "Назад към списъка"
 msgid "Back to Orders"
 msgstr "Назад към поръчките"
 
+#: templates/orders/new_orders.html:80
 #: templates/orders/order_serial_search.html:26
+#: templates/orders/previous_month_orders.html:80
+#: templates/products/get_props.html:58
+#: templates/products/product_serial_search.html:26
 #: templates/site_support/inquiry_list.html:56
 #: templates/user_profile/user_search_results.html:58
 msgid "Back to panel"
 msgstr "Назад към панела"
 
 #: templates/orders/order_edit.html:90
-#: templates/products/create_photo.html:12 templates/products/photo_edit.html:12 templates/products/photo_confirm_delete.html:11
-#: templates/user_profile/account_edit.html:22
+#: templates/products/color_create.html:11
+#: templates/products/create_photo.html:12
+#: templates/products/material_create.html:11
+#: templates/products/photo_confirm_delete.html:11
+#: templates/products/photo_edit.html:12
+#: templates/products/product_create.html:28
+#: templates/products/props_delete.html:10
+#: templates/products/type_create.html:11
+#: templates/products/type_edit.html:10
 #: templates/user_passwords/change_password.html:15
-#: templates/user_profile/_address_form.html:28
-#: templates/user_profile/address_delete.html:26
 #: templates/user_profile/_account_action_form.html:23
+#: templates/user_profile/_address_form.html:28
+#: templates/user_profile/account_edit.html:22
 #: templates/user_profile/account_restore.html:42
+#: templates/user_profile/address_delete.html:26
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -1369,23 +1706,29 @@ msgstr "Отказ"
 msgid "Cancel quantity"
 msgstr "Анулирай количество"
 
-#: electry_art/orders/views.py:1107
+#: electry_art/orders/views.py:1135
 msgid "Cancel quantity cannot be greater than remaining quantity."
 msgstr "Количеството за анулиране не може да надвишава оставащото количество."
 
-#: electry_art/orders/views.py:1105
+#: electry_art/orders/views.py:1133
 msgid "Cancel quantity must be greater than zero."
 msgstr "Количеството за анулиране трябва да бъде по-голямо от нула."
 
-#: electry_art/orders/models.py:14 templates/orders/order_detail.html:85 templates/orders/order_edit.html:103 templates/orders/order_edit.html:146
+#: electry_art/orders/models.py:14
+#: templates/orders/order_detail.html:85
+#: templates/orders/order_edit.html:103
+#: templates/orders/order_edit.html:146
 msgid "Cancelled"
 msgstr "Анулирано"
 
-#: templates/orders/order_detail.html:12 templates/orders/order_edit.html:13
+#: templates/orders/order_detail.html:12
+#: templates/orders/order_edit.html:13
 msgid "Created"
 msgstr "Създадена"
 
-#: templates/orders/new_orders.html:21 templates/orders/order_detail.html:19 templates/orders/previous_month_orders.html:21
+#: templates/orders/new_orders.html:21
+#: templates/orders/order_detail.html:19
+#: templates/orders/previous_month_orders.html:21
 msgid "Customer"
 msgstr "Клиент"
 
@@ -1393,7 +1736,9 @@ msgstr "Клиент"
 msgid "Customer Information"
 msgstr "Информация за клиента"
 
-#: templates/orders/history.html:17 templates/orders/new_orders.html:23 templates/orders/previous_month_orders.html:23
+#: templates/orders/history.html:17
+#: templates/orders/new_orders.html:23
+#: templates/orders/previous_month_orders.html:23
 #: templates/site_support/inquiry_detail.html:17
 #: templates/site_support/inquiry_list.html:22
 msgid "Date"
@@ -1408,11 +1753,12 @@ msgstr "Изтрит продукт"
 msgid "Edit Order %(serial)s"
 msgstr "Редактиране на поръчка %(serial)s"
 
-#: electry_art/orders/views.py:1103
+#: electry_art/orders/views.py:1131
 msgid "Invalid cancel quantity."
 msgstr "Невалидно количество за анулиране."
 
-#: templates/orders/order_detail.html:13 templates/orders/order_edit.html:14
+#: templates/orders/order_detail.html:13
+#: templates/orders/order_edit.html:14
 msgid "Last updated"
 msgstr "Последна промяна"
 
@@ -1428,7 +1774,8 @@ msgstr "Моите поръчки (последните 10)"
 msgid "New"
 msgstr "Нова"
 
-#: templates/orders/new_orders.html:42 templates/orders/new_orders.html:49
+#: templates/orders/new_orders.html:42
+#: templates/orders/new_orders.html:49
 msgid "No"
 msgstr "Не"
 
@@ -1457,7 +1804,8 @@ msgstr "Не е приета"
 msgid "Not Paid"
 msgstr "Неплатена"
 
-#: templates/orders/order_detail.html:55 templates/orders/previous_month_orders.html:49
+#: templates/orders/order_detail.html:55
+#: templates/orders/previous_month_orders.html:49
 msgid "Not Shipped"
 msgstr "Не е изпратена"
 
@@ -1465,12 +1813,14 @@ msgstr "Не е изпратена"
 msgid "Order #"
 msgstr "Поръчка №"
 
+#: electry_art/orders/views.py:498
 #: templates/orders/order_detail.html:9
 #, python-format
 msgid "Order %(serial)s"
 msgstr "Поръчка %(serial)s"
 
-#: templates/orders/order_detail.html:76 templates/orders/order_edit.html:96
+#: templates/orders/order_detail.html:76
+#: templates/orders/order_edit.html:96
 msgid "Order Items"
 msgstr "Артикули в поръчката"
 
@@ -1482,11 +1832,13 @@ msgstr "Търсене на поръчка"
 msgid "Order Status"
 msgstr "Статус на поръчката"
 
-#: templates/orders/new_orders.html:26 templates/orders/order_edit.html:76 templates/orders/previous_month_orders.html:26
+#: templates/orders/new_orders.html:26
+#: templates/orders/order_edit.html:76
+#: templates/orders/previous_month_orders.html:26
 msgid "Order Total"
 msgstr "Обща сума на поръчката"
 
-#: electry_art/orders/views.py:1128
+#: electry_art/orders/views.py:1156
 msgid "Order item quantity cancelled successfully."
 msgstr "Количеството на артикула е анулирано успешно."
 
@@ -1495,7 +1847,8 @@ msgstr "Количеството на артикула е анулирано у�
 msgid "Order serial number..."
 msgstr "Сериен номер на поръчка..."
 
-#: templates/orders/order_detail.html:84 templates/orders/order_edit.html:102
+#: templates/orders/order_detail.html:84
+#: templates/orders/order_edit.html:102
 msgid "Ordered"
 msgstr "Поръчано количество"
 
@@ -1509,7 +1862,8 @@ msgstr "Поръчки от последните 7 дни"
 msgid "Orders from the previous month"
 msgstr "Поръчки от предходния месец"
 
-#: templates/orders/new_orders.html:67 templates/orders/previous_month_orders.html:67
+#: templates/orders/new_orders.html:67
+#: templates/orders/previous_month_orders.html:67
 #: templates/site_support/inquiry_list.html:46
 #, python-format
 msgid "Page %(current)s of %(total)s"
@@ -1519,11 +1873,12 @@ msgstr "Страница %(current)s от %(total)s"
 msgid "Paid"
 msgstr "Платена"
 
-#: electry_art/orders/views.py:982
+#: electry_art/orders/views.py:1010
 msgid "Payment must be confirmed before accepting or shipping this order."
 msgstr "Плащането трябва да бъде потвърдено, преди поръчката да бъде приета или изпратена."
 
-#: templates/orders/order_detail.html:47 electry_art/orders/models.py:270
+#: electry_art/orders/models.py:270
+#: templates/orders/order_detail.html:47
 msgid "Pending"
 msgstr "В изчакване"
 
@@ -1535,7 +1890,8 @@ msgstr "Период"
 msgid "Profile"
 msgstr "Профил"
 
-#: templates/orders/order_detail.html:86 templates/orders/order_edit.html:104
+#: templates/orders/order_detail.html:86
+#: templates/orders/order_edit.html:104
 msgid "Remaining"
 msgstr "Оставащо количество"
 
@@ -1546,11 +1902,16 @@ msgstr "Оставащо количество"
 msgid "Save Changes"
 msgstr "Запази промените"
 
-#: templates/orders/history.html:41 electry_art/orders/models.py:273
+#: electry_art/orders/models.py:273
+#: templates/orders/history.html:41
 msgid "Sent"
 msgstr "Изпратена"
 
-#: templates/orders/new_orders.html:25 templates/orders/order_detail.html:53 templates/orders/order_edit.html:70 templates/orders/previous_month_orders.html:25 templates/orders/previous_month_orders.html:47
+#: templates/orders/new_orders.html:25
+#: templates/orders/order_detail.html:53
+#: templates/orders/order_edit.html:70
+#: templates/orders/previous_month_orders.html:25
+#: templates/orders/previous_month_orders.html:47
 msgid "Shipped"
 msgstr "Изпратена"
 
@@ -1558,7 +1919,10 @@ msgstr "Изпратена"
 msgid "Shipping Address"
 msgstr "Адрес за доставка"
 
-#: templates/orders/history.html:19 templates/orders/order_detail.html:41 templates/orders/order_detail.html:89 templates/orders/order_edit.html:107
+#: templates/orders/history.html:19
+#: templates/orders/order_detail.html:41
+#: templates/orders/order_detail.html:89
+#: templates/orders/order_edit.html:107
 msgid "Status"
 msgstr "Статус"
 
@@ -1578,7 +1942,8 @@ msgstr "Обща сума за всички поръчки"
 msgid "Total amount for the period"
 msgstr "Обща сума за периода"
 
-#: templates/orders/order_detail.html:87 templates/orders/order_edit.html:105
+#: templates/orders/order_detail.html:87
+#: templates/orders/order_edit.html:105
 msgid "Unit Price"
 msgstr "Единична цена"
 
@@ -1586,14 +1951,14 @@ msgstr "Единична цена"
 msgid "View Details"
 msgstr "Преглед на детайли"
 
-#: templates/orders/new_orders.html:40 templates/orders/new_orders.html:47
+#: templates/orders/new_orders.html:40
+#: templates/orders/new_orders.html:47
 msgid "Yes"
 msgstr "Да"
 
 #: templates/orders/history.html:60
 msgid "You haven’t placed any orders yet."
 msgstr "Все още нямате направени поръчки."
-
 
 #: electry_art/orders/models.py:274
 msgid "Failed"
@@ -1757,7 +2122,8 @@ msgstr "Цена ↓"
 msgid "Apply"
 msgstr "Приложи"
 
-#: templates/products/get_all_products.html:53 templates/products/get_all_products.html:55
+#: templates/products/get_all_products.html:53
+#: templates/products/get_all_products.html:55
 msgid "Reset"
 msgstr "Изчисти"
 
@@ -1792,15 +2158,16 @@ msgstr "Няма намерени резултати."
 msgid "All Products"
 msgstr "Всички продукти"
 
-#: electry_art/products/models.py:41 electry_art/products/models.py:208
+#: electry_art/products/models.py:41
+#: electry_art/products/models.py:213
 msgid "Product Image"
 msgstr "Изображение на продукта"
 
-#: electry_art/products/models.py:117
+#: electry_art/products/models.py:118
 msgid "Product Name"
 msgstr "Име на продукта"
 
-#: electry_art/products/models.py:194
+#: electry_art/products/models.py:198
 msgid "Is Available"
 msgstr "Наличен"
 
@@ -1825,11 +2192,11 @@ msgstr "Редактиране на продукт"
 msgid "Add More Photos"
 msgstr "Добави още снимки"
 
-#: templates/products/product_details.html:89
+#: templates/products/product_details.html:90
 msgid "Add"
 msgstr "Добави"
 
-#: templates/products/product_details.html:113
+#: templates/products/product_details.html:114
 msgid "kg"
 msgstr "кг"
 
@@ -1847,6 +2214,7 @@ msgstr "Сериен номер..."
 msgid "No product found for <strong>%(serial_number)s</strong>."
 msgstr "Няма намерен продукт за <strong>%(serial_number)s</strong>."
 
+#: electry_art/core/breadcrumbs.py:50
 #: templates/products/product_serial_search.html:20
 #: templates/user_profile/superuser_panel.html:20
 #: templates/user_profile/superuser_panel.html:27
@@ -1856,19 +2224,19 @@ msgstr "Няма намерен продукт за <strong>%(serial_number)s</s
 msgid "Search"
 msgstr "Търсене"
 
-#: electry_art/products/models.py:134
+#: electry_art/products/models.py:135
 msgid "Type"
 msgstr "Тип"
 
-#: electry_art/products/models.py:204
+#: electry_art/products/models.py:205
 msgid "URL Link"
 msgstr "URL връзка"
 
-#: electry_art/products/models.py:171
+#: electry_art/products/models.py:172
 msgid "Weight (kg)"
 msgstr "Тегло (кг)"
 
-#: electry_art/products/models.py:180
+#: electry_art/products/models.py:181
 msgid "Price (EUR)"
 msgstr "Цена (EUR)"
 
@@ -1876,46 +2244,54 @@ msgstr "Цена (EUR)"
 msgid "Product Properties"
 msgstr "Характеристики на продуктите"
 
-#: templates/products/get_props.html:8
+#: templates/products/get_props.html:16
 msgid "Types"
 msgstr "Типове"
 
-#: templates/products/get_props.html:9
+#: templates/products/get_props.html:17
 msgid "Create type"
 msgstr "Създай тип"
 
-#: templates/products/get_props.html:12 templates/products/get_props.html:19 templates/products/get_props.html:26
+#: templates/products/get_props.html:23
+#: templates/products/get_props.html:37
+#: templates/products/get_props.html:51
 #: templates/products/photo_details.html:33
-#: templates/user_profile/address_delete.html:25
 #: templates/user_profile/account_details.html:54
+#: templates/user_profile/address_delete.html:25
 msgid "Delete"
 msgstr "Изтрий"
 
-#: templates/products/get_props.html:13 templates/products/get_props.html:20 templates/products/get_props.html:27
+#: templates/products/get_props.html:27
+#: templates/products/get_props.html:40
+#: templates/products/get_props.html:54
 msgid "No entries yet."
 msgstr "Все още няма записи."
 
-#: templates/products/get_props.html:15
+#: templates/products/get_props.html:30
 msgid "Colors"
 msgstr "Цветове"
 
-#: templates/products/get_props.html:16
+#: templates/products/get_props.html:31
 msgid "Create color"
 msgstr "Създай цвят"
 
-#: templates/products/get_props.html:22
+#: templates/products/get_props.html:43
 msgid "Materials"
 msgstr "Материали"
 
-#: templates/products/get_props.html:23
+#: templates/products/get_props.html:44
 msgid "Create material"
 msgstr "Създай материал"
 
-#: templates/products/type_create.html:9 templates/products/color_create.html:9 templates/products/material_create.html:9
+#: templates/products/color_create.html:10
+#: templates/products/material_create.html:10
+#: templates/products/type_create.html:10
 msgid "Create"
 msgstr "Създай"
 
-#: templates/products/type_create.html:9 templates/products/color_create.html:9 templates/products/material_create.html:9
+#: templates/products/color_create.html:13
+#: templates/products/material_create.html:13
+#: templates/products/type_create.html:13
 msgid "Back to properties"
 msgstr "Назад към характеристиките"
 
@@ -1931,13 +2307,13 @@ msgstr "Добавяне на материал"
 msgid "Edit property"
 msgstr "Редактиране на характеристика"
 
-#: templates/products/props_delete.html:5
 #: templates/products/photo_confirm_delete.html:6
+#: templates/products/props_delete.html:5
 msgid "Confirm Delete"
 msgstr "Потвърждение за изтриване"
 
-#: templates/products/props_delete.html:7
 #: templates/products/photo_confirm_delete.html:10
+#: templates/products/props_delete.html:9
 msgid "Yes, delete"
 msgstr "Да, изтрий"
 
@@ -1955,7 +2331,8 @@ msgstr "Име"
 msgid "This property cannot be deleted because it is used by one or more products."
 msgstr "Характеристиката не може да бъде изтрита, тъй като се използва от един или повече продукти."
 
-#: templates/products/create_photo.html:6 templates/products/create_photo.html:11
+#: templates/products/create_photo.html:6
+#: templates/products/create_photo.html:11
 msgid "Add Photo"
 msgstr "Добави снимка"
 
@@ -1979,7 +2356,8 @@ msgstr "Информация за снимката"
 msgid "Photo ID"
 msgstr "ID на снимката"
 
-#: electry_art/products/models.py:254 templates/products/photo_details.html:60
+#: electry_art/products/models.py:254
+#: templates/products/photo_details.html:60
 msgid "Photo Name"
 msgstr "Име на снимката"
 
@@ -2016,6 +2394,7 @@ msgstr "Как да върнете поръчка и да получите въ�
 msgid "How we handle and protect your personal data."
 msgstr "Как обработваме и защитаваме вашите лични данни."
 
+#: electry_art/core/breadcrumbs.py:113
 #: electry_art/site_support/views.py:44
 msgid "Inquiry"
 msgstr "Запитване"
@@ -2059,6 +2438,7 @@ msgstr "Клиентски запитвания"
 msgid "Here you can review all messages submitted by customers."
 msgstr "Тук можете да прегледате всички съобщения, изпратени от клиенти."
 
+#: electry_art/core/breadcrumbs.py:121
 #: electry_art/site_support/views.py:138
 #: templates/site_support/inquiry_detail.html:9
 msgid "Inquiry Details"
@@ -2070,6 +2450,7 @@ msgstr "Детайли на запитването"
 msgid "Message"
 msgstr "Съобщение"
 
+#: electry_art/core/breadcrumbs.py:117
 #: electry_art/site_support/views.py:113
 #: templates/site_support/inquiry_form.html:9
 msgid "Send an Inquiry"
@@ -2128,8 +2509,8 @@ msgstr "Нямате акаунт?"
 #: electry_art/user_profiles/forms.py:44
 #: electry_art/user_profiles/forms.py:186
 #: electry_art/user_profiles/forms.py:290
+#: electry_art/user_profiles/views.py:265
 #: templates/user_profile/superuser_panel.html:47
-#: electry_art/user_profiles/views.py:249
 msgid "Enter email"
 msgstr "Въведете имейл"
 
@@ -2176,12 +2557,12 @@ msgstr "Фамилия (незадължително)"
 msgid "Password"
 msgstr "Парола"
 
-#: templates/user_profile/account_edit.html:13
 #: electry_art/user_profiles/forms.py:27
 #: electry_art/user_profiles/forms.py:90
 #: templates/user_profile/account_details.html:21
-#: templates/user_profile/user_search_results.html:36
+#: templates/user_profile/account_edit.html:13
 #: templates/user_profile/account_restore.html:14
+#: templates/user_profile/user_search_results.html:36
 msgid "Username"
 msgstr "Потребителско име"
 
@@ -2195,14 +2576,14 @@ msgstr "Добави адрес"
 msgid "Current password"
 msgstr "Текуща парола"
 
-#: templates/user_profile/account_details.html:77
+#: electry_art/user_profiles/views.py:210
 #: templates/user_profile/account_deactivate.html:8
-#: electry_art/user_profiles/views.py:194
+#: templates/user_profile/account_details.html:77
 msgid "Deactivate account"
 msgstr "Деактивиране на акаунта"
 
-#: templates/user_profile/address_delete.html:15
 #: templates/user_profile/account_details.html:42
+#: templates/user_profile/address_delete.html:15
 msgid "Default"
 msgstr "По подразбиране"
 
@@ -2234,19 +2615,19 @@ msgstr "Начало"
 msgid "Incorrect password."
 msgstr "Неправилна парола."
 
-#: templates/user_profile/account_details.html:78
+#: electry_art/user_profiles/views.py:388
 #: templates/user_profile/account_delete.html:8
-#: electry_art/user_profiles/views.py:372
+#: templates/user_profile/account_details.html:78
 msgid "Permanently delete account"
 msgstr "Окончателно изтриване на акаунта"
 
+#: electry_art/user_profiles/views.py:120
+#: electry_art/user_profiles/views.py:138
+#: electry_art/user_profiles/views.py:175
+#: electry_art/user_profiles/views.py:427
+#: electry_art/user_profiles/views.py:454
+#: electry_art/user_profiles/views.py:639
 #: templates/user_profile/account_details.html:9
-#: electry_art/user_profiles/views.py:104
-#: electry_art/user_profiles/views.py:122
-#: electry_art/user_profiles/views.py:159
-#: electry_art/user_profiles/views.py:411
-#: electry_art/user_profiles/views.py:438
-#: electry_art/user_profiles/views.py:623
 msgid "Profile Details"
 msgstr "Детайли на профила"
 
@@ -2258,7 +2639,7 @@ msgstr "Изисква се само при промяна на имейла."
 msgid "You have no delivery addresses yet."
 msgstr "Все още нямате адреси за доставка."
 
-#: electry_art/user_profiles/views.py:138
+#: electry_art/user_profiles/views.py:154
 msgid "Your profile has been updated successfully."
 msgstr "Вашият профил беше редактиран успешно."
 
@@ -2289,9 +2670,9 @@ msgstr "Потвърдете новата парола"
 msgid "ElectryArt - Password reset"
 msgstr "ElectryArt - Възстановяване на паролата"
 
-#: templates/user_passwords/password_reset_confirm.html:10
 #: electry_art/user_profiles/forms.py:245
-#: electry_art/user_profiles/views.py:547
+#: electry_art/user_profiles/views.py:563
+#: templates/user_passwords/password_reset_confirm.html:10
 msgid "Enter new password"
 msgstr "Въведете новата парола"
 
@@ -2319,8 +2700,8 @@ msgstr "Ако не получите имейл, проверете папкат
 msgid "If you did not request a password reset, you can ignore this email."
 msgstr "Ако не сте заявили възстановяване на паролата, можете да игнорирате този имейл."
 
+#: electry_art/user_profiles/views.py:563
 #: templates/user_passwords/password_reset_confirm.html:18
-#: electry_art/user_profiles/views.py:547
 msgid "Invalid or expired link"
 msgstr "Невалиден или изтекъл линк"
 
@@ -2328,21 +2709,21 @@ msgstr "Невалиден или изтекъл линк"
 msgid "New password"
 msgstr "Нова парола"
 
+#: electry_art/user_profiles/views.py:473
+#: electry_art/user_profiles/views.py:533
+#: electry_art/user_profiles/views.py:566
+#: electry_art/user_profiles/views.py:598
 #: templates/user_passwords/password_reset.html:9
-#: electry_art/user_profiles/views.py:457
-#: electry_art/user_profiles/views.py:517
-#: electry_art/user_profiles/views.py:550
-#: electry_art/user_profiles/views.py:582
 msgid "Password Reset"
 msgstr "Възстановяване на паролата"
 
+#: electry_art/user_profiles/views.py:456
 #: templates/user_passwords/change_pass_successful.html:9
-#: electry_art/user_profiles/views.py:440
 msgid "Password change successful"
 msgstr "Успешна промяна на паролата"
 
+#: electry_art/user_profiles/views.py:534
 #: templates/user_passwords/password_reset_done.html:9
-#: electry_art/user_profiles/views.py:518
 msgid "Password reset request received"
 msgstr "Заявката за възстановяване е получена"
 
@@ -2388,13 +2769,13 @@ msgstr "Вече можете да влезете с новата си паро�
 msgid "Your password was changed."
 msgstr "Вашата парола беше променена успешно."
 
+#: electry_art/user_profiles/views.py:599
 #: templates/user_passwords/password_reset_complete.html:9
-#: electry_art/user_profiles/views.py:583
 msgid "Your password was reset"
 msgstr "Паролата ви беше възстановена"
 
+#: electry_art/user_profiles/views.py:651
 #: templates/user_profile/address_create.html:8
-#: electry_art/user_profiles/views.py:635
 msgid "Add Delivery Address"
 msgstr "Добавяне на адрес за доставка"
 
@@ -2422,25 +2803,25 @@ msgstr "Куриерската фирма и офисът трябва да бъ
 msgid "Courier office (optional)"
 msgstr "Офис на куриер (незадължително)"
 
+#: electry_art/user_profiles/views.py:722
 #: templates/user_profile/address_delete.html:8
-#: electry_art/user_profiles/views.py:706
 msgid "Delete Address"
 msgstr "Изтриване на адрес"
 
-#: electry_art/user_profiles/views.py:671
+#: electry_art/user_profiles/views.py:687
 msgid "Delivery address added successfully."
 msgstr "Адресът за доставка е добавен успешно."
 
-#: electry_art/user_profiles/views.py:720
+#: electry_art/user_profiles/views.py:736
 msgid "Delivery address deleted successfully."
 msgstr "Адресът за доставка е изтрит успешно."
 
-#: electry_art/user_profiles/views.py:698
+#: electry_art/user_profiles/views.py:714
 msgid "Delivery address updated successfully."
 msgstr "Адресът за доставка е редактиран успешно."
 
+#: electry_art/user_profiles/views.py:696
 #: templates/user_profile/address_edit.html:8
-#: electry_art/user_profiles/views.py:680
 msgid "Edit Delivery Address"
 msgstr "Редактиране на адрес за доставка"
 
@@ -2535,17 +2916,17 @@ msgstr "Изтрий окончателно акаунта ми"
 #: electry_art/user_profiles/forms.py:144
 #: electry_art/user_profiles/forms.py:152
 #: electry_art/user_profiles/forms.py:159
-#: electry_art/user_profiles/views.py:258
-#: electry_art/user_profiles/views.py:264
+#: electry_art/user_profiles/views.py:274
+#: electry_art/user_profiles/views.py:280
 msgid "Please confirm this action."
 msgstr "Моля, потвърдете това действие."
 
-#: electry_art/user_profiles/views.py:166
-#: electry_art/user_profiles/views.py:173
+#: electry_art/user_profiles/views.py:182
+#: electry_art/user_profiles/views.py:189
 msgid "Privileged accounts cannot perform this action here."
 msgstr "Привилегированите акаунти не могат да извършват това действие тук."
 
-#: electry_art/orders/views.py:235
+#: electry_art/orders/views.py:238
 msgid "Select a valid delivery address."
 msgstr "Изберете валиден адрес за доставка."
 
@@ -2553,11 +2934,11 @@ msgstr "Изберете валиден адрес за доставка."
 msgid "Your account cannot be restored. Your saved addresses, shopping cart and liked products will be deleted, and you will lose access to your order history."
 msgstr "Акаунтът ви не може да бъде възстановен. Запазените ви адреси, количката и харесваните продукти ще бъдат изтрити и ще загубите достъп до историята на поръчките си."
 
-#: electry_art/user_profiles/views.py:195
+#: electry_art/user_profiles/views.py:211
 msgid "Your account has been deactivated successfully."
 msgstr "Акаунтът ви е деактивиран успешно."
 
-#: electry_art/user_profiles/views.py:373
+#: electry_art/user_profiles/views.py:389
 msgid "Your account has been permanently deleted successfully."
 msgstr "Акаунтът ви е окончателно изтрит успешно."
 
@@ -2597,13 +2978,13 @@ msgstr "Поръчки"
 msgid "Product serial number"
 msgstr "Сериен номер на продукт"
 
+#: electry_art/user_profiles/views.py:263
 #: templates/user_profile/superuser_panel.html:44
-#: electry_art/user_profiles/views.py:247
 msgid "User email"
 msgstr "Имейл на потребител"
 
-#: electry_art/user_profiles/views.py:322
-#: electry_art/user_profiles/views.py:329
+#: electry_art/user_profiles/views.py:338
+#: electry_art/user_profiles/views.py:345
 #: templates/user_profile/user_search_results.html:47
 msgid "Account cannot be restored."
 msgstr "Акаунтът не може да бъде възстановен."
@@ -2624,7 +3005,7 @@ msgstr "Назад към търсенето на потребители"
 msgid "Deactivated"
 msgstr "Деактивиран"
 
-#: electry_art/user_profiles/views.py:257
+#: electry_art/user_profiles/views.py:273
 msgid "I confirm that I have verified the customer's identity."
 msgstr "Потвърждавам, че съм проверил самоличността на потребителя."
 
@@ -2632,18 +3013,18 @@ msgstr "Потвърждавам, че съм проверил самоличн�
 msgid "No matching accounts."
 msgstr "Няма намерени акаунти."
 
-#: electry_art/user_profiles/views.py:228
+#: electry_art/user_profiles/views.py:244
 #: templates/user_profile/account_restore.html:6
 msgid "Restore account"
 msgstr "Възстановяване на акаунт"
 
-#: templates/user_profile/user_search_results.html:45
 #: templates/user_profile/account_restore.html:41
+#: templates/user_profile/user_search_results.html:45
 msgid "Restore this account"
 msgstr "Възстанови акаунта"
 
-#: electry_art/user_profiles/views.py:227
-#: electry_art/user_profiles/views.py:231
+#: electry_art/user_profiles/views.py:243
+#: electry_art/user_profiles/views.py:247
 #: templates/user_profile/user_search_results.html:6
 msgid "Search users by email"
 msgstr "Търсене на потребители по имейл"
@@ -2659,3 +3040,11 @@ msgstr "Недостъпен"
 #: templates/user_profile/user_search_results.html:25
 msgid "User account"
 msgstr "Потребителски акаунт"
+
+#: templates/orders/checkout.html:76
+msgid "Deleted product"
+msgstr "Изтрит продукт"
+
+#: templates/products/product_details.html:18
+msgid "Product image"
+msgstr "Изображение на продукта"

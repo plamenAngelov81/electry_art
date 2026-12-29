@@ -121,6 +121,32 @@
 
 
 
+.orders-navigation {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.orders-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid #d5a05b;
+    border-radius: 6px;
+    background-color: #f3eee7;
+    color: #2b2017;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+}
+
+.orders-back:hover,
+.orders-back:focus-visible {
+    background-color: #ffcf8a;
+}
+
 @media (max-width: 768px) {
     .orders-container {
         margin: 20px;

@@ -324,6 +324,11 @@ class WishlistView(LoginRequiredMixin, generic.ListView):
     context_object_name = 'wishlist'
     paginate_by = 8
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [Breadcrumbs.home(), Breadcrumbs.wishlist()]
+        return context
+
     def get_queryset(self):
         return Product.objects.filter(likes__user=self.request.user).order_by('-pk')
 
@@ -343,6 +348,7 @@ class SearchView(generic.ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['query'] = self.request.GET.get('q', '')
+        context["breadcrumbs"] = Breadcrumbs.products_path() + [Breadcrumbs.search()]
         return context
 
 

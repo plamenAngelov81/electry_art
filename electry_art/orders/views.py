@@ -1,4 +1,4 @@
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 from datetime import timedelta, date
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
@@ -30,6 +30,7 @@ from ..products.models import Product
 from electry_art.cart.signals import checkout_completed
 import logging
 from electry_art.core.audit import audit_event, Actor, mask_email
+from electry_art.core.breadcrumbs import Breadcrumbs
 from ..products.product_mixins.product_mixins import SuperuserRequiredMixin
 
 
@@ -168,6 +169,7 @@ class CheckoutView(LoginRequiredMixin, View):
         form = CheckoutForm(user=request.user)
 
         return render(request, "orders/checkout.html", {
+            "breadcrumbs": Breadcrumbs.checkout_path(),
             "form": form,
             "cart": cart,
         })
@@ -212,6 +214,7 @@ class CheckoutView(LoginRequiredMixin, View):
             )
 
             return render(request, "orders/checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(),
                 "form": form,
                 "cart": cart,
             })
@@ -419,6 +422,7 @@ class CheckoutView(LoginRequiredMixin, View):
         except ValidationError as exc:
             form.add_error(None, str(exc))
             return render(request, "orders/checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(),
                 "form": form,
                 "cart": cart,
             })
@@ -441,6 +445,7 @@ class CheckoutView(LoginRequiredMixin, View):
             form.add_error(None, gettext("There was a problem connecting to the payment provider. Please try again."))
 
             return render(request, "orders/checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(),
                 "form": form,
                 "cart": cart,
             })
@@ -463,6 +468,11 @@ class OrderHistoryView(LoginRequiredMixin, generic.ListView):
     template_name = 'orders/history.html'
     context_object_name = 'orders'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [Breadcrumbs.home(), Breadcrumbs.order_history()]
+        return context
+
     def get_queryset(self):
         return (Order.objects
                 .filter(user=self.request.user)
@@ -475,6 +485,20 @@ class OrderDetailView(LoginRequiredMixin, generic.DetailView):
     model = Order
     template_name = "orders/order_detail.html"
     context_object_name = "order"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # This template is also used for administrative order review.
+        # Only the customer-facing version receives breadcrumbs.
+        if not (self.request.user.is_staff or self.request.user.is_superuser):
+            context["breadcrumbs"] = [
+                Breadcrumbs.home(),
+                Breadcrumbs.order_history(),
+                Breadcrumbs.item(
+                    gettext("Order %(serial)s") % {"serial": self.object.order_serial_number}
+                ),
+            ]
+        return context
 
     def get_queryset(self):
         qs = (super().get_queryset().prefetch_related("items__product"))
@@ -536,6 +560,7 @@ class GuestCheckoutView(View):
         )
         form = GuestCheckoutForm()
         return render(request, "orders/guest_checkout.html", {
+            "breadcrumbs": Breadcrumbs.checkout_path(guest=True),
             "form": form,
             "cart_items": ctx["cart_items"],
             "total": ctx["total"],
@@ -575,6 +600,7 @@ class GuestCheckoutView(View):
             )
 
             return render(request, "orders/guest_checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(guest=True),
                 "form": form,
                 "cart_items": ctx["cart_items"],
                 "total": ctx["total"],
@@ -789,6 +815,7 @@ class GuestCheckoutView(View):
         except ValidationError as exc:
             form.add_error(None, str(exc))
             return render(request, "orders/guest_checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(guest=True),
                 "form": form,
                 "cart_items": ctx["cart_items"],
                 "total": ctx["total"],
@@ -810,6 +837,7 @@ class GuestCheckoutView(View):
             )
             form.add_error(None, gettext("There was a problem connecting to the payment provider. Please try again."))
             return render(request, "orders/guest_checkout.html", {
+                "breadcrumbs": Breadcrumbs.checkout_path(guest=True),
                 "form": form,
                 "cart_items": ctx["cart_items"],
                 "total": ctx["total"],
@@ -1288,6 +1316,13 @@ class StripePaymentSuccessView(View):
             return redirect("cart_view")
 
         context = {
+            "breadcrumbs": [
+                Breadcrumbs.home(),
+                Breadcrumbs.item(
+                    gettext_lazy("Payment successful") if order.is_paid
+                    else gettext_lazy("Payment is being processed")
+                ),
+            ],
             "order": order,
             "payment_status": getattr(session, "payment_status", None),
             "payment_confirmed": order.is_paid,
@@ -1341,6 +1376,11 @@ class StripePaymentCancelView(View):
         )
 
         return render(request, self.template_name, {
+            "breadcrumbs": [
+                Breadcrumbs.home(),
+                Breadcrumbs.cart(),
+                Breadcrumbs.item(gettext_lazy("Payment Cancelled")),
+            ],
             "order": order,
         })
 

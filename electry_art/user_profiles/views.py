@@ -55,6 +55,14 @@ class AccountLogin(AnonymousOnlyMixin, LoginView):
     template_name = 'user_profile/account_login.html'
     authentication_form = AccountLoginForm
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Sign In")),
+        ]
+        return context
+
     def post(self, request, *args, **kwargs):
         # AccountLoginForm locks the matching row; keep it locked through login
         # and Django's last_login update as well.
@@ -66,6 +74,14 @@ class AccountRegisterView(AnonymousOnlyMixin, generic.CreateView):
     template_name = 'user_profile/account_create.html'
     form_class = CreateProfileForm
     success_url = reverse_lazy('index')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [
+            Breadcrumbs.home(),
+            Breadcrumbs.item(gettext_lazy("Register")),
+        ]
+        return context
 
     def form_valid(self, form):
         language = getattr(self.request, "LANGUAGE_CODE", None) or translation.get_language()

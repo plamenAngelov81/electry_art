@@ -74,5 +74,11 @@
         {% else %}
             <p>{% trans "No orders from the previous month." %}</p>
         {% endif %}
+
+        {% if request.user.is_superuser and request.user.is_active %}
+            <div class="orders-navigation">
+                <a class="orders-back" href="{% url 'superuser_panel' %}">{% trans "Back to panel" %}</a>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

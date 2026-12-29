@@ -5,12 +5,15 @@ from electry_art.site_support.models import Inquiry
 
 @admin.register(Inquiry)
 class InquiryAdmin(admin.ModelAdmin):
-    list_display = ('email', 'created_at')
+    list_display = ('id', 'email', 'created_at')
     search_fields = ('email', 'message')
     list_filter = ('created_at',)
     ordering = ('-created_at', '-pk')
     fields = ('email', 'message', 'created_at')
     readonly_fields = ('email', 'message', 'created_at')
+    date_hierarchy = 'created_at'
+    list_per_page = 50
+    actions = None
 
     # Inquiries contain customer data. Use the same access policy as the
     # site's inquiry list and preserve the original submitted records.

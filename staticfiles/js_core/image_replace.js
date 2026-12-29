@@ -18,7 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!fullSrc) return;
 
         mainImage.setAttribute("src", fullSrc);
-        mainImage.setAttribute("alt", imgEl.getAttribute("alt") || mainImage.getAttribute("alt") || "Product image");
+        mainImage.setAttribute(
+            "alt",
+            imgEl.getAttribute("alt") || mainImage.getAttribute("alt") || mainImage.dataset.fallbackAlt || ""
+        );
         setActiveThumb(imgEl);
     }
 

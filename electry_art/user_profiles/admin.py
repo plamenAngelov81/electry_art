@@ -13,12 +13,18 @@ class UserProfileAdmin(UserAdmin):
         'last_name',
         'is_staff',
         'is_active',
+        'is_superuser',
+        'date_joined',
+        'last_login',
+        'deleted_at',
     )
 
     list_filter = (
         'is_staff',
         'is_active',
         'is_superuser',
+        'date_joined',
+        'deleted_at',
     )
 
     search_fields = (
@@ -28,9 +34,13 @@ class UserProfileAdmin(UserAdmin):
         'last_name',
     )
 
-    ordering = (
-        'id',
+    ordering = ('id',)
+    readonly_fields = ('date_joined', 'last_login', 'deleted_at')
+    fieldsets = UserAdmin.fieldsets + (
+        ('Account lifecycle', {'fields': ('deleted_at',)}),
     )
+    date_hierarchy = 'date_joined'
+    list_per_page = 50
 
 
 @admin.register(Address)
@@ -53,6 +63,7 @@ class AddressAdmin(admin.ModelAdmin):
         'town',
         'courier_company',
         'is_default',
+        'created_at',
     )
 
     search_fields = (
@@ -69,8 +80,12 @@ class AddressAdmin(admin.ModelAdmin):
     ordering = (
         '-is_default',
         '-created_at',
+        '-id',
     )
 
     readonly_fields = (
         'created_at',
     )
+    list_select_related = ('user',)
+    date_hierarchy = 'created_at'
+    list_per_page = 50

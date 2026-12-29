@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
+from electry_art.core.breadcrumbs import Breadcrumbs
 from electry_art.cart.models import Cart, CartItem
 from electry_art.cart.utils import SessionCart, parse_quantity, MAX_QUANTITY
 from electry_art.products.models import Product
@@ -43,6 +44,7 @@ class UnifiedCartView(AccountWriteLockMixin, View):
                 cart_total += row_total
 
             context = {
+                'breadcrumbs': [Breadcrumbs.home(), Breadcrumbs.cart()],
                 'items': items,
                 'cart_total': cart_total,
                 'checkout_url_name': 'checkout',
@@ -93,6 +95,7 @@ class UnifiedCartView(AccountWriteLockMixin, View):
             cart_total += row_total
 
         context = {
+            'breadcrumbs': [Breadcrumbs.home(), Breadcrumbs.cart()],
             'items': items,
             'cart_total': cart_total,
             'checkout_url_name': 'guest_checkout',
