@@ -10,7 +10,8 @@
             {% trans "Month" %}: {{ prev_month }}/{{ prev_month_year }}
         </p>
 
-        <p><strong>{% trans "Total amount for all orders" %}:</strong> {{ total_revenue|floatformat:2 }} EUR</p>
+        <p><strong>{% trans "Total amount of paid orders" %}:</strong> {{ paid_order_amount|floatformat:2 }} EUR</p>
+        <p><strong>{% trans "Total amount of unpaid orders" %}:</strong> {{ unpaid_order_amount|floatformat:2 }} EUR</p>
 
         {% if orders %}
             <table class="orders-table">

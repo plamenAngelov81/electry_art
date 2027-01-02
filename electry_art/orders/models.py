@@ -160,7 +160,8 @@ class Order(models.Model):
         return sum(
             (
                 item.total_price
-                for item in self.items.filter(status=OrderItemStatus.ACTIVE)
+                for item in self.items.all()
+                if item.status == OrderItemStatus.ACTIVE
             ),
             Decimal("0.00")
         )

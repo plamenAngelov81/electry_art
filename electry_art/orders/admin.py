@@ -48,6 +48,9 @@ class OrderAdmin(admin.ModelAdmin):
     date_hierarchy = "created_at"
     list_per_page = 50
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related("items")
+
     @admin.display(description="Total price (EUR)")
     def total_price(self, obj):
         return obj.total_price if obj and obj.pk else None

@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: electry_art/settings.py:148
+#: electry_art/settings.py:147
 msgid "English"
 msgstr "English"
 
-#: electry_art/settings.py:149
+#: electry_art/settings.py:148
 msgid "Bulgarian"
 msgstr "Български"
 
@@ -1100,9 +1100,9 @@ msgstr "В наличност"
 msgid "Out of stock"
 msgstr "Изчерпан"
 
-#: templates/orders/new_orders.html:54
+#: templates/orders/new_orders.html:55
 #: templates/orders/order_detail.html:125
-#: templates/orders/previous_month_orders.html:54
+#: templates/orders/previous_month_orders.html:55
 #: templates/products/get_props.html:22
 #: templates/products/get_props.html:35
 #: templates/products/get_props.html:49
@@ -1258,16 +1258,16 @@ msgid "Pagination"
 msgstr "Странициране"
 
 #: templates/orders/failed_order_emails.html:24
-#: templates/orders/new_orders.html:64
-#: templates/orders/previous_month_orders.html:64
+#: templates/orders/new_orders.html:65
+#: templates/orders/previous_month_orders.html:65
 #: templates/products/search_results.html:30
 #: templates/site_support/inquiry_list.html:44
 msgid "Previous"
 msgstr "Предишна"
 
 #: templates/orders/failed_order_emails.html:26
-#: templates/orders/new_orders.html:70
-#: templates/orders/previous_month_orders.html:70
+#: templates/orders/new_orders.html:71
+#: templates/orders/previous_month_orders.html:71
 #: templates/products/search_results.html:34
 #: templates/site_support/inquiry_list.html:48
 msgid "Next"
@@ -1315,7 +1315,7 @@ msgstr "Копирайте оригиналния имейл и го изпра�
 msgid "Mark as manually sent"
 msgstr "Отбележи като изпратен ръчно"
 
-#: electry_art/orders/views.py:1322
+#: electry_art/orders/views.py:1319
 #: templates/orders/stripe_payment_success.html:9
 msgid "Payment successful"
 msgstr "Успешно плащане!"
@@ -1324,7 +1324,7 @@ msgstr "Успешно плащане!"
 msgid "Thank you for your order!"
 msgstr "Благодарим Ви за поръчката!"
 
-#: electry_art/orders/views.py:1323
+#: electry_art/orders/views.py:1320
 #: templates/orders/stripe_payment_success.html:13
 msgid "Payment is being processed"
 msgstr "Плащането се обработва"
@@ -1468,8 +1468,8 @@ msgstr "Общо"
 
 #: templates/cart/cart.html:30
 #: templates/orders/history.html:20
-#: templates/orders/new_orders.html:27
-#: templates/orders/previous_month_orders.html:27
+#: templates/orders/new_orders.html:28
+#: templates/orders/previous_month_orders.html:28
 msgid "Actions"
 msgstr "Действия"
 
@@ -1579,9 +1579,9 @@ msgstr "Име и фамилия"
 
 #: electry_art/orders/forms.py:42
 #: templates/orders/guest_checkout.html:51
-#: templates/orders/new_orders.html:22
+#: templates/orders/new_orders.html:23
 #: templates/orders/order_detail.html:36
-#: templates/orders/previous_month_orders.html:22
+#: templates/orders/previous_month_orders.html:23
 msgid "Address"
 msgstr "Адрес"
 
@@ -1593,7 +1593,7 @@ msgstr "Плащането е отменено и поръчката не е п�
 msgid "You can return later and complete the payment."
 msgstr "Можете да се върнете по-късно и да завършите плащането."
 
-#: electry_art/orders/views.py:1382
+#: electry_art/orders/views.py:1379
 #: templates/orders/stripe_payment_cancel.html:11
 msgid "Payment Cancelled"
 msgstr "Плащането е отменено"
@@ -1615,44 +1615,44 @@ msgstr "Адрес за доставка"
 msgid "Enter your delivery address"
 msgstr "Въведете адреса си за доставка"
 
-#: electry_art/orders/views.py:111
+#: electry_art/orders/views.py:112
 msgid "The cart or delivery address has changed. Please start checkout again."
 msgstr "Количката или адресът за доставка са променени. Моля, започнете оформянето на поръчката отново."
 
-#: electry_art/orders/views.py:125
+#: electry_art/orders/views.py:126
 msgid "Your payment is being prepared. Please try again shortly."
 msgstr "Плащането Ви се подготвя. Моля, опитайте отново след малко."
 
-#: electry_art/orders/views.py:127
+#: electry_art/orders/views.py:128
 msgid "A previous payment attempt could not be completed. Please contact support."
 msgstr "Предишният опит за плащане не можа да бъде завършен. Моля, свържете се с нас."
 
-#: electry_art/orders/views.py:293
-#: electry_art/orders/views.py:667
+#: electry_art/orders/views.py:294
+#: electry_art/orders/views.py:668
 msgid "Some products are no longer available."
 msgstr "Някои продукти вече не са налични."
 
-#: electry_art/orders/views.py:306
-#: electry_art/orders/views.py:681
+#: electry_art/orders/views.py:307
+#: electry_art/orders/views.py:682
 msgid "One or more products are no longer offered."
 msgstr "Един или повече продукти вече не се предлагат."
 
-#: electry_art/orders/views.py:408
-#: electry_art/orders/views.py:801
+#: electry_art/orders/views.py:409
+#: electry_art/orders/views.py:802
 msgid "The payment attempt has been superseded. Please try again."
 msgstr "Опитът за плащане е заменен от друг. Моля, опитайте отново."
 
-#: electry_art/orders/views.py:445
-#: electry_art/orders/views.py:838
+#: electry_art/orders/views.py:446
+#: electry_art/orders/views.py:839
 msgid "There was a problem connecting to the payment provider. Please try again."
 msgstr "Възникна проблем при свързването с платежния оператор. Моля, опитайте отново."
 
 #: templates/orders/history.html:43
-#: templates/orders/new_orders.html:24
+#: templates/orders/new_orders.html:25
 #: templates/orders/order_detail.html:45
 #: templates/orders/order_edit.html:63
-#: templates/orders/previous_month_orders.html:24
-#: templates/orders/previous_month_orders.html:40
+#: templates/orders/previous_month_orders.html:25
+#: templates/orders/previous_month_orders.html:41
 msgid "Accepted"
 msgstr "Приета"
 
@@ -1673,9 +1673,9 @@ msgstr "Назад към списъка"
 msgid "Back to Orders"
 msgstr "Назад към поръчките"
 
-#: templates/orders/new_orders.html:80
+#: templates/orders/new_orders.html:81
 #: templates/orders/order_serial_search.html:26
-#: templates/orders/previous_month_orders.html:80
+#: templates/orders/previous_month_orders.html:81
 #: templates/products/get_props.html:58
 #: templates/products/product_serial_search.html:26
 #: templates/site_support/inquiry_list.html:56
@@ -1706,11 +1706,11 @@ msgstr "Отказ"
 msgid "Cancel quantity"
 msgstr "Анулирай количество"
 
-#: electry_art/orders/views.py:1135
+#: electry_art/orders/views.py:1132
 msgid "Cancel quantity cannot be greater than remaining quantity."
 msgstr "Количеството за анулиране не може да надвишава оставащото количество."
 
-#: electry_art/orders/views.py:1133
+#: electry_art/orders/views.py:1130
 msgid "Cancel quantity must be greater than zero."
 msgstr "Количеството за анулиране трябва да бъде по-голямо от нула."
 
@@ -1726,9 +1726,9 @@ msgstr "Анулирано"
 msgid "Created"
 msgstr "Създадена"
 
-#: templates/orders/new_orders.html:21
+#: templates/orders/new_orders.html:22
 #: templates/orders/order_detail.html:19
-#: templates/orders/previous_month_orders.html:21
+#: templates/orders/previous_month_orders.html:22
 msgid "Customer"
 msgstr "Клиент"
 
@@ -1737,8 +1737,8 @@ msgid "Customer Information"
 msgstr "Информация за клиента"
 
 #: templates/orders/history.html:17
-#: templates/orders/new_orders.html:23
-#: templates/orders/previous_month_orders.html:23
+#: templates/orders/new_orders.html:24
+#: templates/orders/previous_month_orders.html:24
 #: templates/site_support/inquiry_detail.html:17
 #: templates/site_support/inquiry_list.html:22
 msgid "Date"
@@ -1753,7 +1753,7 @@ msgstr "Изтрит продукт"
 msgid "Edit Order %(serial)s"
 msgstr "Редактиране на поръчка %(serial)s"
 
-#: electry_art/orders/views.py:1131
+#: electry_art/orders/views.py:1128
 msgid "Invalid cancel quantity."
 msgstr "Невалидно количество за анулиране."
 
@@ -1774,8 +1774,8 @@ msgstr "Моите поръчки (последните 10)"
 msgid "New"
 msgstr "Нова"
 
-#: templates/orders/new_orders.html:42
-#: templates/orders/new_orders.html:49
+#: templates/orders/new_orders.html:43
+#: templates/orders/new_orders.html:50
 msgid "No"
 msgstr "Не"
 
@@ -1788,15 +1788,15 @@ msgstr "Няма намерена поръчка за <strong>%(serial)s</strong
 msgid "No order items found."
 msgstr "Няма артикули в поръчката."
 
-#: templates/orders/new_orders.html:75
+#: templates/orders/new_orders.html:76
 msgid "No orders from the last 7 days."
 msgstr "Няма поръчки за последните 7 дни."
 
-#: templates/orders/previous_month_orders.html:75
+#: templates/orders/previous_month_orders.html:76
 msgid "No orders from the previous month."
 msgstr "Няма поръчки за предходния месец."
 
-#: templates/orders/previous_month_orders.html:42
+#: templates/orders/previous_month_orders.html:43
 msgid "Not Accepted"
 msgstr "Не е приета"
 
@@ -1805,7 +1805,7 @@ msgid "Not Paid"
 msgstr "Неплатена"
 
 #: templates/orders/order_detail.html:55
-#: templates/orders/previous_month_orders.html:49
+#: templates/orders/previous_month_orders.html:50
 msgid "Not Shipped"
 msgstr "Не е изпратена"
 
@@ -1813,7 +1813,7 @@ msgstr "Не е изпратена"
 msgid "Order #"
 msgstr "Поръчка №"
 
-#: electry_art/orders/views.py:498
+#: electry_art/orders/views.py:499
 #: templates/orders/order_detail.html:9
 #, python-format
 msgid "Order %(serial)s"
@@ -1832,13 +1832,13 @@ msgstr "Търсене на поръчка"
 msgid "Order Status"
 msgstr "Статус на поръчката"
 
-#: templates/orders/new_orders.html:26
+#: templates/orders/new_orders.html:27
 #: templates/orders/order_edit.html:76
-#: templates/orders/previous_month_orders.html:26
+#: templates/orders/previous_month_orders.html:27
 msgid "Order Total"
 msgstr "Обща сума на поръчката"
 
-#: electry_art/orders/views.py:1156
+#: electry_art/orders/views.py:1153
 msgid "Order item quantity cancelled successfully."
 msgstr "Количеството на артикула е анулирано успешно."
 
@@ -1862,8 +1862,8 @@ msgstr "Поръчки от последните 7 дни"
 msgid "Orders from the previous month"
 msgstr "Поръчки от предходния месец"
 
-#: templates/orders/new_orders.html:67
-#: templates/orders/previous_month_orders.html:67
+#: templates/orders/new_orders.html:68
+#: templates/orders/previous_month_orders.html:68
 #: templates/site_support/inquiry_list.html:46
 #, python-format
 msgid "Page %(current)s of %(total)s"
@@ -1873,11 +1873,11 @@ msgstr "Страница %(current)s от %(total)s"
 msgid "Paid"
 msgstr "Платена"
 
-#: electry_art/orders/views.py:1010
+#: electry_art/orders/views.py:1007
 msgid "Payment must be confirmed before accepting or shipping this order."
 msgstr "Плащането трябва да бъде потвърдено, преди поръчката да бъде приета или изпратена."
 
-#: electry_art/orders/models.py:270
+#: electry_art/orders/models.py:271
 #: templates/orders/order_detail.html:47
 msgid "Pending"
 msgstr "В изчакване"
@@ -1902,16 +1902,16 @@ msgstr "Оставащо количество"
 msgid "Save Changes"
 msgstr "Запази промените"
 
-#: electry_art/orders/models.py:273
+#: electry_art/orders/models.py:274
 #: templates/orders/history.html:41
 msgid "Sent"
 msgstr "Изпратена"
 
-#: templates/orders/new_orders.html:25
+#: templates/orders/new_orders.html:26
 #: templates/orders/order_detail.html:53
 #: templates/orders/order_edit.html:70
-#: templates/orders/previous_month_orders.html:25
-#: templates/orders/previous_month_orders.html:47
+#: templates/orders/previous_month_orders.html:26
+#: templates/orders/previous_month_orders.html:48
 msgid "Shipped"
 msgstr "Изпратена"
 
@@ -1934,13 +1934,15 @@ msgstr "В тази поръчка няма артикули."
 msgid "Total Amount"
 msgstr "Обща сума"
 
-#: templates/orders/previous_month_orders.html:13
-msgid "Total amount for all orders"
-msgstr "Обща сума за всички поръчки"
-
 #: templates/orders/new_orders.html:13
-msgid "Total amount for the period"
-msgstr "Обща сума за периода"
+#: templates/orders/previous_month_orders.html:13
+msgid "Total amount of paid orders"
+msgstr "Обща сума на платените поръчки"
+
+#: templates/orders/new_orders.html:14
+#: templates/orders/previous_month_orders.html:14
+msgid "Total amount of unpaid orders"
+msgstr "Обща сума на неплатените поръчки"
 
 #: templates/orders/order_detail.html:87
 #: templates/orders/order_edit.html:105
@@ -1951,8 +1953,8 @@ msgstr "Единична цена"
 msgid "View Details"
 msgstr "Преглед на детайли"
 
-#: templates/orders/new_orders.html:40
-#: templates/orders/new_orders.html:47
+#: templates/orders/new_orders.html:41
+#: templates/orders/new_orders.html:48
 msgid "Yes"
 msgstr "Да"
 
@@ -1960,15 +1962,15 @@ msgstr "Да"
 msgid "You haven’t placed any orders yet."
 msgstr "Все още нямате направени поръчки."
 
-#: electry_art/orders/models.py:274
+#: electry_art/orders/models.py:275
 msgid "Failed"
 msgstr "Неуспешно изпращане"
 
-#: electry_art/orders/models.py:271
+#: electry_art/orders/models.py:272
 msgid "Processing"
 msgstr "В обработка"
 
-#: electry_art/orders/models.py:272
+#: electry_art/orders/models.py:273
 msgid "Retry scheduled"
 msgstr "Планиран повторен опит"
 
@@ -2926,7 +2928,7 @@ msgstr "Моля, потвърдете това действие."
 msgid "Privileged accounts cannot perform this action here."
 msgstr "Привилегированите акаунти не могат да извършват това действие тук."
 
-#: electry_art/orders/views.py:238
+#: electry_art/orders/views.py:239
 msgid "Select a valid delivery address."
 msgstr "Изберете валиден адрес за доставка."
 

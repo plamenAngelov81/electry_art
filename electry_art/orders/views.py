@@ -22,6 +22,7 @@ from django.utils import timezone
 from django.contrib import messages
 from .models import Order, OrderItem, OrderItemStatus, OrderEmailOutbox, OrderEmailStatus
 from .email_outbox import enqueue_order_confirmation
+from .reporting import order_amounts
 from .forms import CheckoutForm, GuestCheckoutForm
 from electry_art.cart.models import Cart
 from electry_art.user_profiles.account_lock import lock_active_session_user
@@ -476,7 +477,7 @@ class OrderHistoryView(LoginRequiredMixin, generic.ListView):
     def get_queryset(self):
         return (Order.objects
                 .filter(user=self.request.user)
-                .prefetch_related("items__product")
+                .prefetch_related("items")
                 .order_by("-created_at")[:10]
         )
 
@@ -874,7 +875,7 @@ class Last7DaysOrdersListView(LoginRequiredMixin, UserPassesTestMixin, generic.L
             Order.objects
             .filter(created_at__gte=seven_days_ago)
             .select_related("user")
-            .prefetch_related("items__product")
+            .prefetch_related("items")
             .order_by("-created_at")
         )
 
@@ -887,10 +888,8 @@ class Last7DaysOrdersListView(LoginRequiredMixin, UserPassesTestMixin, generic.L
         context["from_date"] = seven_days_ago.date()
         context["to_date"] = now.date()
 
-        # Total sum for all orders in this period
-        all_orders = self.get_queryset()
-        total_revenue = sum(order.total_price for order in all_orders)
-        context["total_revenue"] = total_revenue
+        # Aggregate the full period, not just the current page.
+        context.update(order_amounts(self.object_list))
 
         return context
 
@@ -935,7 +934,7 @@ class PreviousMonthOrdersListView(LoginRequiredMixin, UserPassesTestMixin, gener
             Order.objects
             .filter(created_at__year=year, created_at__month=month)
             .select_related("user")
-            .prefetch_related("items__product")
+            .prefetch_related("items")
             .order_by("-created_at")
         )
 
@@ -950,10 +949,8 @@ class PreviousMonthOrdersListView(LoginRequiredMixin, UserPassesTestMixin, gener
         context["from_date"] = from_date
         context["to_date"] = to_date
 
-        # Total sum for all orders from last month
-        all_orders = self.get_queryset()
-        total_revenue = sum(order.total_price for order in all_orders)
-        context["total_revenue"] = total_revenue
+        # Aggregate the full period, not just the current page.
+        context.update(order_amounts(self.object_list))
 
         return context
 
