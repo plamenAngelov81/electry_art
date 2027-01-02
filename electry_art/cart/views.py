@@ -1,6 +1,8 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views import View
 from electry_art.core.breadcrumbs import Breadcrumbs
+from electry_art.core.redirects import safe_referer_url
 from electry_art.cart.models import Cart, CartItem
 from electry_art.cart.utils import SessionCart, parse_quantity, MAX_QUANTITY
 from electry_art.products.models import Product
@@ -112,7 +114,7 @@ class AddToCartView(AccountWriteLockMixin, View):
 
         if not product.is_available:
             messages.error(request, gettext("Product '%(product_name)s' is currently not available.") % {"product_name": product.name})
-            return redirect(request.META.get("HTTP_REFERER", "product list"))
+            return redirect(safe_referer_url(request, reverse("product list")))
 
         if request.user.is_authenticated:
             cart, _ = Cart.objects.get_or_create(user=request.user)
@@ -137,7 +139,7 @@ class AddToCartView(AccountWriteLockMixin, View):
             except ValueError:
                 messages.error(request, gettext("Quantity must be a positive whole number within the supported range."))
 
-        return redirect(request.META.get("HTTP_REFERER", "product list"))
+        return redirect(safe_referer_url(request, reverse("product list")))
 
 
 class RemoveFromCartView(AccountWriteLockMixin, View):

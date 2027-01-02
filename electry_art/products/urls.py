@@ -9,7 +9,7 @@ from electry_art.products.views import (
     ProductPropsListView, ProductTypeEditView, ProductTypeDeleteView,
     ProductColorEditView, ProductColorDeleteView,
     ProductMaterialEditView, ProductMaterialDeleteView,
-    ProductDetailsRedirectView, ProductCategoryRedirectView, ProductSerialSearchView,
+    ProductDetailsRedirectView, ProductSerialSearchView,
 )
 
 urlpatterns = [
@@ -49,9 +49,6 @@ urlpatterns = [
 
         # Category (SEO)
         path('category/<slug:type_slug>/', ProductCategoryListView.as_view(), name='product category'),
-
-        # Category (LEGACY name) -> 301 to SEO
-        path('category/<str:category>/', ProductCategoryRedirectView.as_view(), name='product category legacy'),
 
         # Like
         path('<int:pk>/like/', ToggleLikeView.as_view(), name='toggle_like'),

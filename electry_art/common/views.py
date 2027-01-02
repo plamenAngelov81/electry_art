@@ -2,20 +2,14 @@
 from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.views import View
-from django.utils.http import url_has_allowed_host_and_scheme
+
+from electry_art.core.redirects import safe_referer_url
 
 
 class AcceptCookieNoticeView(View):
     @staticmethod
     def post(request, *args, **kwargs):
-        redirect_to = request.META.get("HTTP_REFERER", "/")
-        if not url_has_allowed_host_and_scheme(
-            url=redirect_to,
-            allowed_hosts={request.get_host()},
-            require_https=request.is_secure(),
-        ):
-            redirect_to = "/"
-
+        redirect_to = safe_referer_url(request, "/")
         response = HttpResponseRedirect(redirect_to)
 
         response.set_cookie(

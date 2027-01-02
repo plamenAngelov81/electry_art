@@ -3,14 +3,13 @@ from django.db.models.deletion import ProtectedError
 from django.utils.translation import gettext
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
-from django.http import Http404
 from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy, reverse
-from django.utils.text import slugify
 from django.utils.translation import gettext_lazy
 from django.views import generic, View
 
 from electry_art.core.breadcrumbs import Breadcrumbs
+from electry_art.core.redirects import safe_referer_url
 from electry_art.user_profiles.account_lock import AccountWriteLockMixin
 from electry_art.products.forms import ProductCreateForm, ProductEditForm, PhotoCreateForm, PhotoEditForm, TypeCreateForm, \
     MaterialCreateForm, ColorCreateForm
@@ -292,22 +291,6 @@ class ProductCategoryListView(FilteredProductsBaseView):
         return context
 
 
-class ProductCategoryRedirectView(View):
-    @staticmethod
-    def get(request, *args, **kwargs):
-        old_name = kwargs['category']
-        type_obj = ProductType.objects.filter(name=old_name).first()
-
-        if not type_obj:
-            s = slugify(old_name, allow_unicode=True)
-            type_obj = ProductType.objects.filter(slug=s).first()
-
-        if not type_obj:
-            raise Http404
-
-        return redirect('product category', type_slug=type_obj.slug, permanent=True)
-
-
 class ToggleLikeView(LoginRequiredMixin, AccountWriteLockMixin, View):
     @staticmethod
     def post(request, *args, **kwargs):
@@ -315,7 +298,7 @@ class ToggleLikeView(LoginRequiredMixin, AccountWriteLockMixin, View):
         like, created = Like.objects.get_or_create(user=request.user, product=product)
         if not created:
             like.delete()  # Unlike
-        return redirect(request.META.get('HTTP_REFERER', reverse('product list')))
+        return redirect(safe_referer_url(request, reverse('product list')))
 
 
 class WishlistView(LoginRequiredMixin, generic.ListView):

@@ -1206,9 +1206,9 @@ msgstr "Вече съществува категория с това бълга�
 msgid "Create Subcategory"
 msgstr "Създай категория"
 
-#: electry_art/cart/views.py:133
-#: electry_art/cart/views.py:138
-#: electry_art/cart/views.py:167
+#: electry_art/cart/views.py:135
+#: electry_art/cart/views.py:140
+#: electry_art/cart/views.py:169
 msgid "Quantity must be a positive whole number within the supported range."
 msgstr "Количеството трябва да бъде положително цяло число в допустимия диапазон."
 
@@ -1511,17 +1511,17 @@ msgstr "В момента продуктът не е наличен. Моля, �
 msgid "Remove unavailable products before placing an order. You may contact us about a custom request."
 msgstr "Премахнете неналичните продукти, преди да направите поръчка. Можете да се свържете с нас за индивидуална заявка."
 
-#: electry_art/cart/views.py:32
-#: electry_art/cart/views.py:82
+#: electry_art/cart/views.py:34
+#: electry_art/cart/views.py:84
 msgid "A deleted product was removed from your cart."
 msgstr "Изтрит продукт беше премахнат от вашата количка."
 
-#: electry_art/cart/views.py:177
-#: electry_art/cart/views.py:187
+#: electry_art/cart/views.py:179
+#: electry_art/cart/views.py:189
 msgid "This product cannot be updated while unavailable."
 msgstr "Количеството на този продукт не може да бъде променено, докато не е наличен."
 
-#: electry_art/cart/views.py:114
+#: electry_art/cart/views.py:116
 #, python-format
 msgid "Product '%(product_name)s' is currently not available."
 msgstr "Продуктът „%(product_name)s“ в момента не е наличен."
@@ -2153,8 +2153,8 @@ msgstr "Страница %(number)s от %(total)s"
 msgid "No results found."
 msgstr "Няма намерени резултати."
 
-#: electry_art/products/views.py:37
-#: electry_art/products/views.py:75
+#: electry_art/products/views.py:36
+#: electry_art/products/views.py:74
 msgid "All Products"
 msgstr "Всички продукти"
 
@@ -2327,7 +2327,7 @@ msgstr "Сигурни ли сте, че искате да изтриете: %(n
 msgid "Name"
 msgstr "Име"
 
-#: electry_art/products/views.py:126
+#: electry_art/products/views.py:125
 msgid "This property cannot be deleted because it is used by one or more products."
 msgstr "Характеристиката не може да бъде изтрита, тъй като се използва от един или повече продукти."
 

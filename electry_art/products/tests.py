@@ -300,3 +300,54 @@ class ProductPhotoTests(ProductFixtureMixin, TestCase):
             self.assertRedirects(response, reverse('product details', kwargs={'slug': self.product.slug}), fetch_redirect_response=False)
             self.assertFalse(ProductPhoto.objects.filter(pk=self.photo.pk).exists())
             self.assertTrue(storage.exists(name))
+
+
+class ProductCategorySlugRoutingTests(ProductFixtureMixin, TestCase):
+    def setUp(self):
+        self.prepare_products()
+        self.product = self.make_product()
+        self.other_category = make_category('Other category', 'Друга категория')
+        self.other_product = self.make_product('OTHER-CATEGORY-44', type_id=self.other_category.pk)
+
+    def test_category_slug_lists_only_its_products_in_both_languages(self):
+        for language in ('en', 'bg'):
+            with self.subTest(language=language), override(language):
+                url = reverse('product category', kwargs={'type_slug': self.category.slug})
+                response = self.client.get(url, secure=True)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.context['current_type'].pk, self.category.pk)
+                self.assertEqual([product.pk for product in response.context['products']], [self.product.pk])
+
+    def test_category_url_survives_rename_in_both_languages(self):
+        original_slug = self.category.slug
+        self.category.name_en = 'Renamed icons'
+        self.category.name_bg = 'Преименувани икони'
+        self.category.save()
+        self.category.refresh_from_db()
+        self.assertEqual(self.category.slug, original_slug)
+        for language in ('en', 'bg'):
+            with self.subTest(language=language), override(language):
+                response = self.client.get(reverse('product category', kwargs={'type_slug': original_slug}), secure=True)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.context['current_type'].pk, self.category.pk)
+                self.assertEqual([product.pk for product in response.context['products']], [self.product.pk])
+
+    def test_unknown_category_slug_returns_404(self):
+        with override('en'):
+            url = reverse('product category', kwargs={'type_slug': 'not-an-existing-category-44'})
+            self.assertEqual(self.client.get(url, secure=True).status_code, 404)
+
+    def test_legacy_category_name_route_is_retired(self):
+        from django.urls import NoReverseMatch
+        with override('en'):
+            with self.assertRaises(NoReverseMatch):
+                reverse('product category legacy', kwargs={'category': 'Other category'})
+            self.assertEqual(self.client.get('/en/products/category/Other%20category/', secure=True).status_code, 404)
+            self.assertEqual(self.client.get('/en/products/category/Icons/', secure=True).status_code, 404)
+
+    def test_legacy_product_detail_redirect_is_preserved(self):
+        for language in ('en', 'bg'):
+            with self.subTest(language=language), override(language):
+                url = reverse('product details legacy', kwargs={'pk': self.product.pk})
+                target = reverse('product details', kwargs={'slug': self.product.slug})
+                self.assertRedirects(self.client.get(url, secure=True), target, status_code=301, fetch_redirect_response=False)
